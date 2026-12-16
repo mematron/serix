@@ -1,3 +1,4 @@
+Muse independent run, Chromium (playwright), Dec 16, 2026: full studio UI regression.
 Browser UI export/import 1: 3 bytes, exact Python match
 Browser UI export/import 2: 9 bytes, exact Python match
 Browser UI export/import 3: 4 bytes, exact Python match

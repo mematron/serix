@@ -1,0 +1,2 @@
+Control loaded: data:text/html,<html><body>SERIX control</body></html>
+Control failed: Page.goto: Page crashed

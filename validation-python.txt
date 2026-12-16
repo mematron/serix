@@ -1,1 +1,2 @@
-Python: 1511 round trips; 9 renamed/reordered geometry tests; 4 invalid inputs; 6 damaged or foreign geometry tests passed.
+256 byte mappings, 128 paired leaf states, 256 distinct numeric transforms, safe radius bound verified.
+Python: 1511 valid UTF-8 round trips; all 256 byte values exercised including checksum bytes; 9 renamed/reordered cases; 4 invalid payload cases; 12 damaged or foreign SVG cases rejected.

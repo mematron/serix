@@ -1,0 +1,16 @@
+Rendered short 16 pairs
+Rendered sentences 12 pairs
+Rendered multilingual 12 pairs
+Rendered whitespace 8 pairs
+Rendered paragraphs 6 pairs
+Traceback (most recent call last):
+  File "/workspace/scratch/5c2f221f01b8/serix15/measure_silhouette.py", line 93, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/5c2f221f01b8/serix15/measure_silhouette.py", line 71, in main
+    u=edit(t);im=render(t);im2=render(u);a,ink,ratio=hull_mask(im);a2,ink2,ratio2=hull_mask(im2)
+                                                     ^^^^^^^^^^^^^
+  File "/workspace/scratch/5c2f221f01b8/serix15/measure_silhouette.py", line 46, in hull_mask
+    assert len(xs)>2
+           ^^^^^^^^^
+AssertionError

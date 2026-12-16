@@ -1,0 +1,9 @@
+Native DOM case 1: 3 bytes exact
+Native DOM case 2: 9 bytes exact
+Native DOM case 3: 3 bytes exact
+Native DOM case 4: 6 bytes exact
+Native DOM case 5: 22 bytes exact
+Native DOM case 6: 65536 bytes exact
+Native DOM case 7: 65536 bytes exact
+207 native DOMParser cross-engine cases, renamed/reordered and five invalid inputs passed.
+Native DOM test status: 0

@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
  page.click('#left');page.click('#left');page.click('#left');assert '0x63' in page.inner_text('#position')
  page.click('#root');assert 'Bytes 1–7' in page.inner_text('#position')
  # Compare deterministic generated files across engines on seeded strings.
- r=random.Random(1414);cases=[''.join(chr(r.choice([r.randrange(128),r.randrange(0xE000,0x110000)])) for _ in range(r.randrange(1,25))) for _ in range(200)]
+ r=random.Random(1515);cases=[''.join(chr(r.choice([r.randrange(128),r.randrange(0xE000,0x110000)])) for _ in range(r.randrange(1,25))) for _ in range(200)]
  for s in cases:
   f=page.evaluate('(t)=>fold(enc.encode(t))',s)
   assert f==fold(s.encode()) and page.evaluate('(s)=>dec.decode(unfold(s))',f)==s

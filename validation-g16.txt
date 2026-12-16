@@ -1,3 +1,11 @@
+ASCIISuperuser.ttf: OK
+README.md: OK
+SERIX_G16.html: OK
+SERIX_v1.2_Revised.pdf: OK
+glyphs.json: OK
+results.txt: OK
+serix.py: OK
+verify.py: OK
 Font derivation matches every record.
 52 unique masks. 6,656 basis tests, 3,328 random tests and 676 letter pairs passed.
 {
