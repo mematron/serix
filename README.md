@@ -16,7 +16,7 @@ I am an artist first. SERIX grew from my interest in the relationship between fo
 
 **G16.** An experimental computational alphabet from my 52 original SERIX glyphs. Their geometry defines data patterns and reversible operations on a 16 by 16 grid. Changing the order of operations can change the result. G16 remains a separate classical experiment.
 
-[The folding tool](index.html) | [G16 playground](g16.html) | [Paper and addendum](SERIX_White_Paper_v1.5_Addendum.pdf) | [White paper PDF](SERIX_White_Paper.pdf) | [Addendum PDF](SERIX_White_Paper_v1.5_Addendum.pdf) | [Reference downloads](downloads/SERIX_v1.5_Reference.zip)
+[The folding tool](index.html) | [G16 playground](g16.html) | [Paper and addendum](paper.html) | [White paper PDF](SERIX_White_Paper.pdf) | [Addendum PDF](SERIX_White_Paper_v1.5_Addendum.pdf) | [Reference downloads](downloads/SERIX_v1.5_Reference.zip)
 
 Created by Jason German (aka Mematron).
 
