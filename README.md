@@ -89,6 +89,6 @@ See SPECIFICATION.md, catalog.json, the validation logs, and MUSE_REVIEW.md. The
 
 ## Archive and publication
 
-Archive the new candidate beside the earlier incompatible profiles. [1.4 archive and paper](legacy-1.4/index.html); [1.3 archive](legacy-1.3/index.html). Each decoder reads its own format. Recover old text using its own decoder and refold if conversion is desired.
+Earlier incompatible profiles (1.3, 1.4) are kept in this repository under legacy-1.3/ and legacy-1.4/ for reproducibility; the site presents only the current version. Each decoder reads its own format. Recover old text using its own decoder and refold if conversion is desired.
 
 Extract the complete deployment ZIP into a staging directory and preserve its relative paths. The inner reference ZIP excludes nested ZIP downloads and is for reproducibility, not as a complete website. Retain existing repository history, license and unrelated files. Publish only after the independent browser regression and review pass.
