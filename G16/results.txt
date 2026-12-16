@@ -1,0 +1,48 @@
+Font derivation matches every record.
+52 unique masks. 6,656 basis tests, 3,328 random tests and 676 letter pairs passed.
+{
+  "unchanged": [
+    "Dk",
+    "Dl",
+    "Fl",
+    "Iq",
+    "Jd",
+    "Jh",
+    "Ji",
+    "Jj",
+    "Jn",
+    "Lt",
+    "Pj",
+    "Pl",
+    "Wl"
+  ],
+  "distinct_pair_outputs": 672,
+  "distinct_double_outputs": 15969,
+  "order_changes": 7021,
+  "distance": {
+    "0": 13,
+    "2": 57,
+    "4": 101,
+    "6": 109,
+    "8": 111,
+    "10": 82,
+    "12": 57,
+    "14": 73,
+    "16": 33,
+    "18": 13,
+    "20": 14,
+    "22": 5,
+    "24": 5,
+    "26": 3
+  },
+  "examples": {
+    "a": "00000000040004000600080000005000100093809000920013ff080000000000",
+    "Aa": "00000000002004000600080000005000100893800000024083ff400006000000",
+    "Ba": "00800000040004000600080000005000100091809000820013ff0a0000000000",
+    "ABa": "00800000002004000600080000005000100891800000024083ff020006000000",
+    "BAa": "00000008002004000600080000005000100891800000024083ff420004000000",
+    "Dk": "00000100800080008000800080c080008000f800800084008000cf00001e0000"
+  }
+}
+Substring rotation confirmed 18,278 short programs and 26 length-limit programs. All 26 periods checked.
+18304 JavaScript forward and reverse comparisons passed.
