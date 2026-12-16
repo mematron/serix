@@ -12,13 +12,13 @@ SERIX explores geometry as a medium for storing information and performing compu
 
 ## The shape of things
 
-I am an artist first. SERIX grew from my interest in the relationship between form, information and computational power. I wanted to explore how a symbol could embody the information itself, rather than merely represent it. SERIX comes from [Integument](https://store.steampowered.com/app/2138990/Integument/), my interactive microscope illustration of the creatures that live on the surface of your skin. In that world it is the programming language of the quantum computers hooked up to the Nano Sphere Microscopes, the machines that image those microscopic creatures in real time.
+I am an artist first. SERIX grew from my interest in the relationship between form, information and computational power. I wanted to explore how a symbol could embody the information itself, rather than merely represent it. SERIX comes from [Integument](https://store.steampowered.com/app/2138990/Integument/), my interactive microscope illustration of the creatures that live on the surface of your skin. In that world it is the programming language of the quantum computers attached to the Nano Sphere Microscopes, the machines that image those microscopic creatures in real time.
 
 ## Two implementations, one principle
 
 ### Text Folding
 
-Fold any UTF-8 text up to 65,536 bytes, including multilingual text, emoji and whitespace, into a single composite glyph saved as an SVG. Open the glyph in the live studio, or run `unfold.py`, to recover the original text byte for byte. The recoverable information is encoded in the radial geometry of the glyph, not in hidden metadata. Text Folding is classical vector encoding, not encryption.
+Fold any UTF-8 text up to 65,536 bytes, including multilingual text, emoji and whitespace, into a single composite glyph saved as an SVG. Open the glyph in the live page, or run `unfold.py`, to recover the original text byte for byte. The recoverable information is encoded in the radial geometry of the glyph, not in hidden metadata. Text Folding is classical vector encoding, not encryption.
 
 ### G16
 
@@ -26,7 +26,7 @@ An experimental computational alphabet derived from my 52 original SERIX glyphs.
 
 ## Explore
 
-- [Text Folding Studio](https://mematron.github.io/serix/)
+- [The folding tool](https://mematron.github.io/serix/)
 - [G16 Computational Playground](https://mematron.github.io/serix/g16.html)
 - [Research White Paper](https://mematron.github.io/serix/paper.html)
 - [Source Code and Downloads](https://github.com/mematron/serix)
