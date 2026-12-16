@@ -16,7 +16,7 @@ I am an artist first. SERIX grew from my interest in the relationship between fo
 
 ## Two implementations, one principle
 
-### Text Folding | New in 1.3
+### Text Folding
 
 Fold any UTF-8 text up to 65,536 bytes, including multilingual text, emoji and whitespace, into a single composite glyph saved as an SVG. Open the glyph in the live studio, or run `unfold.py`, to recover the original text byte for byte. The recoverable information is encoded in the radial geometry of the glyph, not in hidden metadata. Text Folding is classical vector encoding, not encryption.
 
