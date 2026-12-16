@@ -24,9 +24,9 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:v
 #studio{--gold:#f4c16b;--mint:#86e1c8}</style></head><body><div class=floor></div><div class=wrap>
 <div class=mast><span>MEMATRON &nbsp;/&nbsp; INTEGUMENT</span><span>SERIX &nbsp;·&nbsp; 1.3</span></div>
 <div class=logo>SERIX</div>
-<p class=tag>Fold text into a glyph.</p>
-<p class=lede>Type anything, in any language, and SERIX 1.3 folds it into a single glyph you can save as an SVG. Open that glyph here and the text comes back out, byte for byte. No server, no account, nothing leaves the page. Below the studio sits G16, the executable alphabet from the white paper: there, a glyph is not storage but a program.</p>
-<div class=chips><span class=chip><b>1.3</b>&nbsp; TEXT FOLDING</span><span class=chip><b>ANY</b>&nbsp; UTF-8 TEXT</span><span class=chip><b>65,536</b>&nbsp; BYTES MAX</span><span class=chip><b>CRC-32</b>&nbsp; CHECKSUM</span><span class=chip><b>G16</b>&nbsp; EXECUTABLE ALPHABET INSIDE</span></div>
+<p class=tag>The shape of information.</p>
+<p class=lede>What if the shape of a symbol could contain information and determine computation? SERIX is my exploration of that possibility. Type something below, fold it into a glyph, then unfold it to recover your exact text.</p>
+</div>
 <div id=studio>
 
 <header><span>MEMATRON &nbsp; / &nbsp; INTEGUMENT</span><span>SERIX &nbsp; 1.3</span></header>
@@ -54,19 +54,14 @@ Every shape can hold a story.</textarea>
 </div>
 
 <section class=panel>
-<div class=kick2>TWO SYSTEMS, ONE ALPHABET</div>
-<h2>What changed in 1.3</h2>
-<p>The G16 grammar from the paper is strict by design: capital letters operate, one small letter at the end is the data, and a plain word like <em>cat</em> is not a legal program. Version 1.3 answers that head-on. It does not execute your text as a program; it folds the text itself into the drawing. The strokes around the ornament carry every byte, whitespace and non-Latin characters included, with a checksum at the end so damage gets caught. The center alone cannot recover the message, and nothing is hidden in metadata: the glyph is the message, worn on its face.</p>
-<p>Independent check, run on this page before it shipped: the sample glyph decodes to its sample text exactly, an exported glyph of mixed Japanese, English and an emoji-era string round-trips through the standalone Python decoder, and the in-page unfold reports an exact match with the checksum verified.</p>
-<p><a class=btn href="SERIX_v1.3.html">Open the studio on its own page</a> <a class=btn href="SERIX_v1.3_Package.zip">Download the 1.3 package (.zip)</a> <a class=btn href="unfold.py">unfold.py</a> <a class=btn href="sample.svg">sample.svg</a></p>
-</section>
-
-<section class=panel>
-<div class=kick2>G16 · THE EXECUTABLE ALPHABET</div>
-<h2>The first SERIX: glyphs that run</h2>
-<p>In G16, uppercase letters are operations and a lowercase letter is the data they act on. A program like ABa loads the drawing of <em>a</em> onto a 16 by 16 grid and transforms it. Every operation preserves the number of lit cells and can be run backwards, so every program undoes itself exactly. The white paper specifies it, two implementations agree on all 18,304 checked programs, and the interactive playground from the paper runs right here.</p>
-<div class=stats><div class=stat><b>52</b><span>UNIQUE MASKS</span></div><div class=stat><b>18,304</b><span>PROGRAMS CHECKED</span></div><div class=stat><b>7,021</b><span>ORDER-SENSITIVE PAIRS</span></div><div class=stat><b>2</b><span>IMPLEMENTATIONS AGREEING</span></div></div>
-<p><a class="btn cy" href="g16.html">Open the G16 playground</a> <a class=btn href="paper.html">Read the white paper here</a> <a class=btn href="SERIX_v1.2_Revised.pdf">Download the paper (PDF)</a></p>
+<div class=kick2>GEOMETRY AS INFORMATION · GEOMETRY AS COMPUTATION</div>
+<h2>Two implementations, one principle</h2>
+<p><strong>Text Folding.</strong> Encode up to 65,536 UTF-8 bytes into a composite SVG glyph and recover the original text exactly. The information is encoded in the geometry, not in metadata.</p>
+<p><strong>G16.</strong> Explore an experimental alphabet of 52 original glyphs whose geometry defines reversible computational operations.</p>
+<p>SERIX is a classical computational experiment. Text Folding is not encryption.</p>
+<p><a class="btn cy" href="g16.html">Explore G16</a> <a class=btn href="paper.html">Read the white paper</a> <a class=btn href="https://github.com/mematron/serix">GitHub</a> <a class=btn href="SERIX_v1.3_Package.zip">Download the 1.3 package (.zip)</a> <a class=btn href="SERIX_v1.3.html">The studio on its own page</a></p>
+<div class=stats><div class=stat><b>52</b><span>UNIQUE MASKS</span></div><div class=stat><b>18,304</b><span>PROGRAMS CHECKED</span></div><div class=stat><b>7,021</b><span>ORDER-SENSITIVE COMPARISONS</span></div></div>
+<p style="margin-bottom:0">Created by Jason German (aka Mematron).<br><em>Shape is syntax. Structure is memory. Transformation is computation.</em></p>
 </section>
 
 <section class=panel>

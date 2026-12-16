@@ -2,6 +2,53 @@
 >
 > **The paper as a page: [mematron.github.io/serix/paper.html](https://mematron.github.io/serix/paper.html)** · **G16 playground: [mematron.github.io/serix/g16.html](https://mematron.github.io/serix/g16.html)**
 
+# SERIX
+
+Geometry as information. Geometry as computation.
+
+SERIX explores geometry as a medium for storing information and performing computation.
+
+[Try SERIX live](https://mematron.github.io/serix/)
+
+## The shape of things
+
+I am an artist first. SERIX grew from my interest in the relationship between form, information and computational power. I wanted to explore how a symbol could embody the information itself, rather than merely represent it.
+
+## Two implementations, one principle
+
+### Text Folding | New in 1.3
+
+Fold any UTF-8 text up to 65,536 bytes, including multilingual text, emoji and whitespace, into a single composite glyph saved as an SVG. Open the glyph in the live studio, or run `unfold.py`, to recover the original text byte for byte. The recoverable information is encoded in the radial geometry of the glyph, not in hidden metadata. Text Folding is classical vector encoding, not encryption.
+
+### G16
+
+An experimental computational alphabet derived from my 52 original SERIX glyphs. Their geometry defines data patterns and reversible operations on a 16 by 16 grid. Changing the order of operations can change the result. G16 is not yet a general-purpose programming language.
+
+## Explore
+
+- [Text Folding Studio](https://mematron.github.io/serix/)
+- [G16 Computational Playground](https://mematron.github.io/serix/g16.html)
+- [Research White Paper](https://mematron.github.io/serix/paper.html)
+- [Source Code and Downloads](https://github.com/mematron/serix)
+
+Created by Jason German (aka Mematron).
+
+Shape is syntax. Structure is memory. Transformation is computation.
+
+## Tested, not promised
+
+Text Folding
+- The supplied sample glyph decodes exactly to its original text.
+- The word `cat` passes browser-based folding, unfolding and checksum verification.
+- A mixed Japanese and English SVG export decodes exactly using the standalone Python decoder.
+
+G16
+- 52 unique geometric masks.
+- 18,304 programs checked across Python and JavaScript.
+- 7,021 order-sensitive comparisons.
+
+## Technical documentation
+
 # SERIX 1.3 • Text folding
 
 Jason German (Mematron) · Integument
