@@ -1,3 +1,7 @@
+> **▶ Live site: [mematron.github.io/serix](https://mematron.github.io/serix/)** — run the G16 playground in your browser, read the white paper as a web page, or download the full package.
+>
+> **The paper as a page: [mematron.github.io/serix/paper.html](https://mematron.github.io/serix/paper.html)**
+
 # SERIX G16 · Proposed computational alphabet 0.1
 
 Original glyphs by Jason German (Mematron) for Integument. This experimental interpretation assigns roles by case. It derives the locations affected by each glyph directly from its contour geometry. The assignment of roles, grid size, traversal and shift rule are design choices. The font contains no preassigned executable semantics.
