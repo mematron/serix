@@ -12,7 +12,7 @@ SERIX explores geometry as a medium for storing information and performing compu
 
 ## The shape of things
 
-I am an artist first. SERIX grew from my interest in the relationship between form, information and computational power. I wanted to explore how a symbol could embody the information itself, rather than merely represent it.
+I am an artist first. SERIX grew from my interest in the relationship between form, information and computational power. I wanted to explore how a symbol could embody the information itself, rather than merely represent it. SERIX comes from Integument, my interactive microscope illustration of the creatures that live on the surface of your skin. In that world it is the language of the quantum computers hooked up to the Nano Sphere Microscopes, the machines that image those microscopic creatures in real time.
 
 ## Two implementations, one principle
 
