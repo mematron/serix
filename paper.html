@@ -1,0 +1,242 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>SERIX · The white paper · Holo-Fractal Symbolism 1.2</title><style>
+*{box-sizing:border-box}body{background:#0a0a13;color:#fff9e9;font:16px/1.65 system-ui;margin:auto;max-width:980px;padding:4vw}
+.fx-scan{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+small,.kick{font:bold 12px monospace;letter-spacing:2.4px;color:#39d5ff}
+.kick2{font:bold 12px monospace;letter-spacing:2.4px;color:#ff2e88}
+h1{font-size:clamp(44px,8vw,84px);margin:8px 0 2px;letter-spacing:-1px;text-shadow:0 0 6px rgba(239,189,94,.85),0 0 26px rgba(239,189,94,.4),3px 3px 0 rgba(255,46,136,.5),-3px -2px 0 rgba(57,213,255,.45)}
+h2{font-size:clamp(24px,4vw,32px);margin:38px 0 8px;text-shadow:0 0 12px rgba(121,222,208,.25)}
+h3{font-size:19px;margin:22px 0 6px;color:#efbd5e}
+p{color:#d8d5e4;max-width:80ch}
+.tag{font:italic 20px Georgia,serif;color:#79ded0}
+a{color:#efbd5e}
+code{overflow-wrap:anywhere;color:#8ee0cb;font-size:14px}
+pre{background:#12101e;border:1px solid #393648;border-radius:8px;padding:14px;overflow-x:auto}
+pre code{font-size:13px;line-height:1.7}
+.panel{padding:22px;border:1px solid #393648;background:linear-gradient(160deg,rgba(25,24,37,.96),rgba(14,13,24,.96));margin:22px 0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{border-bottom:1px solid #393648;padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}
+th{color:#efbd5e;font:700 12px monospace;letter-spacing:1.4px}
+figure{margin:18px 0}
+figure img{max-width:100%;height:auto;border:1px solid #393648;border-radius:8px;display:block}
+figcaption{color:#a49fb8;font-size:14px;margin-top:8px}
+.poster{max-width:430px}
+.grid16{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;background:#12101e;border:1px solid #393648;padding:6px;border-radius:6px}
+.grid16 i{aspect-ratio:1;background:#221f31;border-radius:1px}
+.grid16 i.on{background:#79ded0;box-shadow:0 0 4px rgba(121,222,208,.7)}
+.trace{display:flex;gap:16px;flex-wrap:wrap}
+.trace figure{flex:1 1 200px;margin:6px 0}
+.hist{display:flex;align-items:flex-end;gap:4px;height:170px;margin:18px 0 4px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar::before{content:'';width:100%;height:var(--h);background:linear-gradient(180deg,#39d5ff,#2563eb);border-radius:2px 2px 0 0}
+.bar b{font:700 11px monospace;color:#fff9e9;margin-bottom:4px;order:-1}
+.bar span{font:10px monospace;color:#a49fb8;margin-top:5px}
+.bar:first-child::before{background:linear-gradient(180deg,#efbd5e,#b8860b)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+a.btn{display:inline-block;padding:11px 18px;border-radius:4px;background:#efbd5e;color:#171310;font-weight:bold;text-decoration:none}
+a.btn.ghost{background:transparent;color:#efbd5e;border:1px solid #efbd5e}
+a.btn.cy{background:#39d5ff;color:#0b1420}
+#dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:14px 0}
+#dict button{font:700 19px monospace;padding:9px 0;border:1px solid #514d61;border-radius:5px;background:#242130;color:#fff9e9;cursor:pointer}
+#dict button.op{color:#efbd5e}
+#dict button:hover,#dict button.sel{border-color:#efbd5e;background:#393027}
+#detail{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+#detail .grid16{width:min(320px,80vw)}
+#detail .info{flex:1 1 260px}
+footer{margin:44px 0 10px;padding-top:18px;border-top:1px solid #393648;color:#a49fb8;font-size:14px}
+nav.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+@media(max-width:560px){.panel{padding:15px}.hist{height:130px}}
+</style>
+<div class=fx-scan></div>
+<nav class=top><small>MEMATRON / HOLO-FRACTAL SYMBOLISM</small><small><a href="index.html">← THE PLAYGROUND</a> · <a href="SERIX_v1.2_Revised.pdf">PDF</a></small></nav>
+<div class=kick>HOLO-FRACTAL SYMBOLISM / VERSION 1.2</div>
+<h1>SERIX</h1>
+<div class=tag>Geometric information, recursive storage and executable morphology. “The shape of things.”</div>
+<p>Jason German (Mematron) · Experimental computational specification · Revised 14 December 2026 · Integument / ASCIISuperuser / G16 profile 0.1. This is the paper itself, set as a page: same words, same numbers, with the dictionary and figures made interactive. The <a href="SERIX_v1.2_Revised.pdf">original PDF</a> stays available for download.</p>
+
+<h2>Abstract: when a drawing becomes a rule</h2>
+<p>I am an artist first. When I draw a line, I decide where it begins, what it crosses and what it encloses. With SERIX, I want those decisions to determine what a computer does.</p>
+<p>I call this investigation Holo-Fractal Symbolism (HFS). I started with a question about the shape of things. Could a glyph carry information and also specify how to transform it?</p>
+<p>In the G16 prototype, I use 52 drawings from my ASCIISuperuser font. Lowercase drawings supply data. Uppercase drawings select the cells that can move. The contour count sets the shift along that list. In Aa, fourteen cells change. Reversing the move restores all thirty lit cells to their original positions.</p>
+<p>All 52 sampled patterns differ. Python and JavaScript agreed on all 18,278 programs containing up to two operations. In 7,021 of 8,450 comparisons, exchanging two different operators changed the result. These results apply to this font and sampling rule.</p>
+<p>Version 1.2 names this paper. G16 version 0.1 names the executable rules. Recursive storage and quantum execution remain research directions.</p>
+
+<h2>Origins</h2>
+<h3>A shape that carries its contents</h3>
+<figure><img src="img/notebook.jpg" alt="Jason German's original notebook spread for Fractal Memetic Storage, 28 July 2026"><figcaption>Figure 1. My original notebook spread for Fractal Memetic Storage, 28 July 2026.</figcaption></figure>
+<p>“Information is folded and converted into a glyph. This shape represents or ‘is’ the folded data.”</p>
+<p>On the left page, I drew two units of information folding into a single shape. I put quotation marks around “is.” That word still matters to me. If I erase the first two drawings, what must I leave in the third so someone else can recover them?</p>
+<p>I use the name Fractal Memetic Storage (FMS) for my proposal to retain those relationships through nesting. With SERIX I began with a question I could test more directly. Can I look at a drawing and see where its operation acts? G16 lets me do that at the resolution of a grid. To interpret a typed key, the reader still needs the font and sampling rules or the resulting table.</p>
+
+<h2>Primary artwork</h2>
+<h3>The alphabet of Integument</h3>
+<figure><img class=poster src="img/poster.jpg" alt="Jason German's original SERIX poster for Integument, glyphs numbered 1 through 26"><figcaption>Figure 2. My original SERIX poster for Integument. Numbers 1 through 26 match the uppercase keys A through Z. The font also contains 26 separate lowercase drawings.</figcaption></figure>
+<p>An integument is an organism's outer covering. In my interactive artwork Integument, I imagined the skin as a habitat and SERIX as a language for quantum computers. I made the font so I could type each glyph consistently. I left its computational meaning open. The rules I present here run on a classical computer.</p>
+
+<h2>Architecture</h2>
+<h3>Seven parts of an informational glyph</h3>
+<p>I use seven components to describe an informational glyph, G = (V, E, A, H, T, Γ, R). In G16 I restrict the structure to a chain so I can test how geometry affects a single operation at a time.</p>
+<div class=tblwrap><table>
+<tr><th>Field</th><th>Interpretation for a G16 expression</th></tr>
+<tr><td><b>V</b> · Vertices</td><td>One literal and zero or more operator occurrences. Two uses of A count as two occurrences.</td></tr>
+<tr><td><b>E</b> · Edges</td><td>Each operation consumes the state produced by its right-hand operand. The graph is a chain.</td></tr>
+<tr><td><b>A</b> · Attributes</td><td>Each key selects a mask. Operators also use the source outline's contour count.</td></tr>
+<tr><td><b>H</b> · Hierarchy</td><td>ABa means A(B(a)). Parentheses explain grouping here. They are outside the input grammar.</td></tr>
+<tr><td><b>T</b> · Types</td><td>A literal supplies 256 bits. Each operator maps one 256-bit state to another.</td></tr>
+<tr><td><b>Γ</b> · Geometry</td><td>An ordered grid and an outline determine the participating positions. Contours determine the shift.</td></tr>
+<tr><td><b>R</b> · Recovery</td><td>Retain the sequence and profile to invert a run. Preserve the font for the artwork and source text for provenance.</td></tr>
+</table></div>
+<h3>Compatibility with Version 1.1</h3>
+<p>In Version 1.1 I used Fold(A, B, r) to preserve a left child, a right child and a relation. Unfold returns that triple. I also described optional XOR parity over serialized bytes. Those mechanisms remain separate. G16 accepts neither HFS1 arrays nor the earlier fold syntax. Its reverse operation undoes a permutation of bits.</p>
+<p>A complete archive needs three things. Keep the expression, its versioned interpretation and the original artwork. A final register alone cannot stand in for all three.</p>
+
+<h2>Geometry specification</h2>
+<h3>From a TrueType path to 256 bits</h3>
+<p>I start with the font identified in the reproducibility section and map ASCII A–Z and a–z to outlines through its Unicode table. Use unhinted contours in font coordinates, with y increasing upward and 1,000 units per em. Preserve the original number of closed contours C, including boundaries around holes.</p>
+<p><b>1 · Flatten and center.</b> Expand implied on-curve midpoints between adjacent off-curve controls. Keep straight edges, close each path and sample each quadratic at t = j/16 for j from 0 through 16. For endpoints P and Q and control B: q(t) = (1 − t)²P + 2t(1 − t)B + t²Q. Find the bounding box of the resulting vertices. Let (cx, cy) be its center and S its longer side. Center a square of side S there. This preserves aspect ratio and removes advance width and placement offsets.</p>
+<p><b>2 · Sample the centers.</b> For row r and column c from 0 to 15, with x = cx + (2c − 15)S/32 and y = cy + (15 − 2r)S/32, cast a horizontal ray to the right. Count intersections strictly right of the center. Include the lower endpoint in y and exclude the upper one. Ignore horizontal edges. Add one per upward crossing and subtract one per downward crossing. Set the cell to 1 exactly when the sum is nonzero.</p>
+<p>Read rows from the top and columns from the left. Cell i = 16r + c occupies bit 255 − i. Serialize as 64 lowercase hexadecimal digits with leading zeros.</p>
+
+<h2>Execution specification</h2>
+<h3>One literal, then a chain of moves</h3>
+<p>A lowercase glyph initializes the register. An uppercase glyph rotates the contents of a selected list of cells, leaving every other position alone.</p>
+<pre><code>program  = operator{0,64} literal
+operator = [A-Z]        literal = [a-z]</code></pre>
+<p>Match the entire string. The braces give the inclusive repetition range. Reject whitespace, non-ASCII keys, punctuation, extra literals and missing literals. Case matters. The empty operator sequence returns the literal unchanged.</p>
+<p>Initialize the state with the final letter's mask. Visit the uppercase keys from right to left. For each key, collect the indices of its set mask cells in ascending order as p. Let n be the length of p and C the glyph's original contour count.</p>
+<pre><code>next = copy(state)
+for j = 0 through n − 1
+    next[p[(j + C) mod n]] = state[p[j]]
+state = next</code></pre>
+<p>All reads use the old state. This simultaneous assignment moves zeros as well as ones. Copying directly over cells that remain to be read would destroy information. The result is a 256-bit register. A printed hexadecimal result is a representation of that register.</p>
+<h3>Following a single bit</h3>
+<p>For A, the first nine selected positions are 22, 37, 42, 43, 83, 105, 121, 137 and 140. Cell 37 is at list index 1. The shift of seven takes it to index 8, cell 140. Lowercase a has a one at 37. The output of Aa therefore has a one at 140. A shift of seven advances seven places in the selected list. The physical distance on the grid depends on the drawing.</p>
+
+<h2>Execution trace</h2>
+<h3>What changes when A and B trade places?</h3>
+<p>I start both runs with the same 30 ones in a. B alone changes four cells in a. A alone changes fourteen. After both moves, each output differs from a at sixteen positions. Comparing the two final states directly reveals four differences. Counting the ones would miss every one of them.</p>
+
+<div class="trace">
+ <figure><div class="grid16 "><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption>Input a · 30 ones</figcaption></figure>
+ <figure><div class="grid16 "><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption>ABa · B first, then A</figcaption></figure>
+ <figure><div class="grid16 "><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption>BAa · A first, then B</figcaption></figure>
+</div>
+<p>Expected registers, in order a, ABa and BAa:</p>
+<pre><code>00000000040004000600080000005000100093809000920013ff080000000000
+00800000002004000600080000005000100891800000024083ff020006000000
+00000008002004000600080000005000100891800000024083ff420004000000</code></pre>
+<p>To recover a from ABa, undo A first, then undo B. Forward execution began with B. The inverse must undo the last operation before it can recover the first input. Try it in the <a href="index.html">playground</a>.</p>
+
+<h2>Analysis</h2>
+<h3>What reversibility guarantees</h3>
+<p>Knowing the operation makes it possible to recover the previous register. Knowing only the result leaves the operation uncertain. Each selected index j moves to (j + C) modulo n. Subtracting C modulo n returns j. Every selected index has exactly one destination and one source. All positions outside the selection map to themselves. The resulting permutation is invertible for every 256-bit input.</p>
+<p>Each operation in this font satisfies 0 &lt; C &lt; n. It therefore moves every selected address, even if some bits have the same value. Distinct uppercase masks move distinct address sets. That proves the 26 permutations differ as functions on arbitrary registers.</p>
+<div class=tblwrap><table>
+<tr><th>Operator</th><th>Selected</th><th>Shift</th><th>Applications to restore every input</th></tr>
+<tr><td>A</td><td>33</td><td>7</td><td>33</td></tr>
+<tr><td>B</td><td>34</td><td>8</td><td>17</td></tr>
+<tr><td>D</td><td>30</td><td>4</td><td>15</td></tr>
+<tr><td>T</td><td>45</td><td>10</td><td>9</td></tr>
+</table></div>
+<p>The cycle length of an operator on addresses is n divided by the greatest common divisor of n and C. A particular pattern may repeat sooner.</p>
+<h3>What the inverse cannot tell us</h3>
+<p>A move can leave every visible cell unchanged. If every cycle carries a constant bit, rotation leaves it untouched. For example, Dl and Pl both reproduce lowercase l. An observer given that output cannot determine which expression ran.</p>
+<p>Preserving the number of ones is an invariant of every chain. G16 cannot turn a 30-one pattern into a 31-one pattern, regardless of program length.</p>
+
+<h2>Validation</h2>
+<h3>How I checked the prototype</h3>
+<p>I use the same font for every run. The extractor reproduced all 52 records. I check the forward result separately from the inverse because two matching errors could cancel on a round trip. The checks overlap.</p>
+<div class=tblwrap><table>
+<tr><th>Check</th><th>Cases</th><th>Observed result</th></tr>
+<tr><td>Mask uniqueness</td><td>52</td><td>52 distinct 256-bit samples across both cases.</td></tr>
+<tr><td>Single-bit inputs</td><td>6,656</td><td>Every operator on each of 256 positions preserved the count and reversed exactly.</td></tr>
+<tr><td>Random inputs</td><td>3,328</td><td>128 registers per operator, Python seed 52. All reversed exactly and preserved the count.</td></tr>
+<tr><td>One operator</td><td>676</td><td>663 changed the literal. 13 left it unchanged. There were 672 distinct outputs.</td></tr>
+<tr><td>Two operators</td><td>17,576</td><td>15,969 distinct outputs. All programs reversed to their input.</td></tr>
+<tr><td>Order sensitivity</td><td>8,450</td><td>For each of 325 unordered pairs of different operators and 26 literals, 7,021 swaps changed the output.</td></tr>
+<tr><td>Cross-language</td><td>18,304</td><td>Python and JavaScript agreed on 18,278 short programs and 26 cases at the 64-operator limit. Both recovered every input.</td></tr>
+<tr><td>Invalid sources</td><td>7</td><td>Both evaluators rejected the same seven malformed or overlong strings.</td></tr>
+</table></div>
+<p>All unchanged one-operator programs: <code>Dk Dl Fl Iq Jd Jh Ji Jj Jn Lt Pj Pl Wl</code>. These 13 programs preserve their own input. The 672 unique outputs answer a different question: they count how many distinct patterns the 676 programs produce, including those unchanged cases.</p>
+<p>I also checked all 18,304 outputs by rotating strings of selected bits. All three calculations share a glyph table. The JavaScript test runs under Node with simulated controls. It checks the evaluator only.</p>
+
+<h2>Limits</h2>
+<h3>How much of the pattern moves?</h3>
+<p>For each of the 676 single-operation programs, I count the positions where input and output differ. Eight changed cells was the most common outcome. The gold bar counts the 13 unchanged programs. Every distance is even because each one that disappears must appear elsewhere.</p>
+<div class=hist><div class="bar" style="--h:12%"><b>13</b><span>0</span></div><div class="bar" style="--h:51%"><b>57</b><span>2</span></div><div class="bar" style="--h:91%"><b>101</b><span>4</span></div><div class="bar" style="--h:98%"><b>109</b><span>6</span></div><div class="bar" style="--h:100%"><b>111</b><span>8</span></div><div class="bar" style="--h:74%"><b>82</b><span>10</span></div><div class="bar" style="--h:51%"><b>57</b><span>12</span></div><div class="bar" style="--h:66%"><b>73</b><span>14</span></div><div class="bar" style="--h:30%"><b>33</b><span>16</span></div><div class="bar" style="--h:12%"><b>13</b><span>18</span></div><div class="bar" style="--h:13%"><b>14</b><span>20</span></div><div class="bar" style="--h:5%"><b>5</b><span>22</span></div><div class="bar" style="--h:5%"><b>5</b><span>24</span></div><div class="bar" style="--h:3%"><b>3</b><span>26</span></div></div>
+<p style="text-align:center;color:#a49fb8;font-size:13px">Number of cells changed from the input · bar height is the count of programs</p>
+<h3>Resolution and identity</h3>
+<p>A center sample can miss narrow strokes, detached dots and small holes. Distinct outlines could produce the same mask. A font edit can also change the contour count without changing the sampled pixels. This edition freezes both the geometry and the sampling procedure. It makes no claim of reliable recognition from a photograph or handwritten copy.</p>
+<h3>Capacity and computation</h3>
+<p>A 256-bit register has at most 2 to the power 256 states. The alphabet directly supplies only 26 initial patterns. For a given input with w ones, the number of possible arrangements is at most the binomial coefficient “256 choose w.” The supplied operations may reach a smaller subset.</p>
+<p>A short expression relies on the decoder and glyph table. A compact typed string does not establish a storage gain once those dependencies are counted. G16 offers no arithmetic, conditional branching or mechanism for creating new ones. The current evidence establishes reversible rearrangement.</p>
+<p>The tests cover every program through two operators. At depth 64 I use the same repeated A–Z sequence, cut to 64 letters, with each of the 26 inputs. Coverage above depth two is partial.</p>
+
+<h2>Research questions</h2>
+<h3>Can an output become an instruction?</h3>
+<p>I can pass a result to another operator. What interests me next is whether I can make that result an operator in its own right.</p>
+<p><b>1 · Computational closure.</b> I would use the output's lit cells as the new selection. The grid has no TrueType contours. For a first experiment, I would count connected groups of lit cells, treating cells that share an edge as neighbors. With g groups and n selected cells, I would shift by 1 + ((g − 1) mod (n − 1)) for n ≥ 2. Smaller selections would leave the register unchanged. I would apply this operator to a second register. If I used the generating pattern itself, every selected bit would already be one. Moving them would tell me nothing. I would retain the generator and rule version, then measure recovery and how often a second pattern changes. G16 does not yet perform this step.</p>
+<p><b>2 · Recursive and distributed storage.</b> I want to return to the two drawings in my notebook. I would retain each expression and its relationship to its children, then ask another reader to recover the children and replay the calculation. I would compare the full storage cost with a design that stores repeated subtrees once. For distributed recovery, the earlier xor3 proposal splits padded bytes into X and Y and stores X, Y and their exclusive OR. Any two intact blocks recover the payload if length and identity are known. This guarantee depends on redundancy. A cropped glyph has no corresponding recovery guarantee.</p>
+<p><b>3 · Artwork and quantum experiments.</b> I would use a 16 × 16 grid in Integument to place organisms, then ask artists to predict which positions an edit would change. Separately, I would like to translate the permutations into wire swaps and measure circuit cost. The present work uses neither quantum hardware nor physical holographic storage.</p>
+
+<h2>Glyph dictionary</h2>
+<p>All 52 glyphs, generated from the same glyphs.json the verifier checks. Gold keys are operators: they rotate the cells their mask selects, forward by their contour count. Mint keys are literals: they initialize the register. Select any glyph for its full mask and numbers.</p>
+<div id=dict></div>
+<div id=detail></div>
+
+<h2>Reproducibility</h2>
+<h3>Rebuild and check the prototype</h3>
+<p>Extract the companion ZIP to a working directory. Open SERIX_G16.html locally and compare ABa with BAa. Choose Reverse to see the recovered input. The page embeds its table. It does not need a network connection or a system font installation.</p>
+<p>For this revision I used Python 3.12.16, fontTools 4.61.1 and Node.js 24.24.0. Table-based evaluation requires Python 3.10 or newer. Run the following commands in the extracted directory with Python assertions enabled.</p>
+<pre><code>python serix.py ABa
+python serix.py --test
+python verify.py
+
+python -m pip install fonttools==4.61.1
+python verify.py --font --js</code></pre>
+<p>The verifier rebuilds records in memory, compares them with glyphs.json and tests the embedded JavaScript. Compare the output with results.txt.</p>
+<p><b>Font identity.</b> ASCIISuperuser.ttf, SHA-256 <code>acf912f0658b864eb8857197376c7ff1090e86d5364c2e09d72176d070fc032e</code>. The verifier rejects a different file. A new font version requires a new reference table and new validation.</p>
+<p><b>Known answers.</b> The first line gives Aa and the second gives Dk. Dk is an unchanged case: the output equals the literal k.</p>
+<pre><code>00000000002004000600080000005000100893800000024083ff400006000000
+00000100800080008000800080c080008000f800800084008000cf00001e0000</code></pre>
+<p>The package includes a SHA256SUMS inventory. Check it before editing the files. It records the distributed bytes and provides no independent authentication of authorship.</p>
+<div class=btnrow><a class="btn cy" href="SERIX_v1.2_Revised_Package.zip">Download the package</a><a class="btn ghost" href="SERIX_v1.2_Revised.pdf">The paper as PDF</a></div>
+
+<h2>Provenance</h2>
+<h3>Sources and publication record</h3>
+<p><b>Primary materials.</b> German, Jason (Mematron). Fractal Memetic Storage. Notebook spread, 28 July 2026. In November I described the connection between form and action as “power in the words.” German, Jason. SERIX, Quantum state computer language. Original poster for Integument. I used my original ASCIISuperuser.ttf outlines for the cover and dictionary. German, Jason. Holo-Fractal Symbolism, Versions 1.0 and 1.1, 2026. In this edition I distinguish the original artwork from the experimental choices that give case, sampling and contour count their computational roles.</p>
+<p><b>Selected background reading.</b> Shannon, C. E. (1948). A Mathematical Theory of Communication. Information capacity. McCarthy, J. (1960). Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I. Symbolic evaluation. Mandelbrot, B. B. (1982). The Fractal Geometry of Nature. Multiscale structure. G16 does not measure fractal dimension. Reed, I. S., and Solomon, G. (1960). Polynomial Codes over Certain Finite Fields. Background on coding. The earlier xor3 scheme uses elementary parity. Nielsen, M. A., and Chuang, I. L. (2000). Quantum Computation and Quantum Information. Quantum circuits.</p>
+<p><b>Machine-readable record.</b> For automated use, read the glyphs object in glyphs.json. Each record holds role, path, square, contours, cells and mask. The companion results.txt records the validation run. The revised demo checks recovery before reporting success and rejects overlong expressions. The G16 rules are unchanged.</p>
+<p style="color:#efbd5e;font-size:19px">Shape is syntax. Structure is memory. Transformation is computation.</p>
+
+<footer><p>SERIX · Holo-Fractal Symbolism 1.2 · Jason German aka Mematron · <a href="index.html">Back to the playground</a> · <a href="https://mematron.github.io/portfolio/">Portfolio</a></p></footer>
+
+<script>
+const D = {"A": {"role": "rotate", "contours": 7, "cells": 33, "mask": "00000200043000000000100000400040004f00419040b8409040d84006400000", "ones": 33, "period": 33}, "B": {"role": "rotate", "contours": 8, "cells": 34, "mask": "00f8040800002180014401400120012021002210210018000c0002000a000200", "ones": 34, "period": 17}, "C": {"role": "rotate", "contours": 5, "cells": 42, "mask": "100001fc2200120c02000280028003f0028000800400040000e001201030021c", "ones": 42, "period": 42}, "D": {"role": "rotate", "contours": 4, "cells": 30, "mask": "0800086609200100010001000930090005000100008000820010000c80200400", "ones": 30, "period": 15}, "E": {"role": "rotate", "contours": 4, "cells": 33, "mask": "006001800080208021a0218022b020800088080004400040002000a000900008", "ones": 33, "period": 33}, "F": {"role": "rotate", "contours": 8, "cells": 34, "mask": "0084045c11080008002000200020206000382358011002080204000000000300", "ones": 34, "period": 17}, "G": {"role": "rotate", "contours": 8, "cells": 49, "mask": "3000020000c020c0003003c8110403d421422106130a0fe00100008200820000", "ones": 49, "period": 49}, "H": {"role": "rotate", "contours": 4, "cells": 42, "mask": "0400010822c8004c412c00ac00784006402020021f2200000004001000180000", "ones": 42, "period": 21}, "I": {"role": "rotate", "contours": 6, "cells": 35, "mask": "07e000222f00008041003e0000000400040004000400040044003c0004000300", "ones": 35, "period": 35}, "J": {"role": "rotate", "contours": 5, "cells": 19, "mask": "00800180014000400040000000c000100810000800c800000100010001000000", "ones": 19, "period": 19}, "K": {"role": "rotate", "contours": 5, "cells": 41, "mask": "010001802300210021002000200c222022202220212025202530211021000080", "ones": 41, "period": 41}, "L": {"role": "rotate", "contours": 4, "cells": 24, "mask": "0004000400022016201600080008000000000810201820042020000040400000", "ones": 24, "period": 6}, "M": {"role": "rotate", "contours": 5, "cells": 39, "mask": "00f01800098004e024d200504030402040e03b00002000200000000000000600", "ones": 39, "period": 39}, "N": {"role": "rotate", "contours": 5, "cells": 53, "mask": "01c000000fe03cf0003000184008400040004008200830200fc01ffe08020000", "ones": 53, "period": 53}, "O": {"role": "rotate", "contours": 6, "cells": 30, "mask": "010000fc03080a000204100000000500240024040400040007c0100000000000", "ones": 30, "period": 5}, "P": {"role": "rotate", "contours": 3, "cells": 22, "mask": "00c0020000800100000001000310010005000500010001000900088008000800", "ones": 22, "period": 22}, "Q": {"role": "rotate", "contours": 5, "cells": 38, "mask": "08200ae00240004c0000040007e00080078000e0008020880088008800880040", "ones": 38, "period": 38}, "R": {"role": "rotate", "contours": 6, "cells": 58, "mask": "003803fc8a2042002a2013c0130012001ff81447108440006100010420800000", "ones": 58, "period": 29}, "S": {"role": "rotate", "contours": 7, "cells": 35, "mask": "00e002080400030000e0003000d000d010401860062000000820000010800e00", "ones": 35, "period": 5}, "T": {"role": "rotate", "contours": 10, "cells": 45, "mask": "0dc00cbc01001000100411003900110031003020308030801040104010300018", "ones": 45, "period": 9}, "U": {"role": "rotate", "contours": 7, "cells": 44, "mask": "00e0078020c000c4081c0f0c0004010201020310030003640300030001000100", "ones": 44, "period": 44}, "V": {"role": "rotate", "contours": 9, "cells": 52, "mask": "4000036604310829082d002440240024802080e082248400805060981e000800", "ones": 52, "period": 52}, "W": {"role": "rotate", "contours": 5, "cells": 31, "mask": "000007801040400080e002080b0a080800000100000008220080001f00400000", "ones": 31, "period": 31}, "X": {"role": "rotate", "contours": 7, "cells": 42, "mask": "000000080100012e010031001100490008800480e4808240814081a0c0f00040", "ones": 42, "period": 6}, "Y": {"role": "rotate", "contours": 5, "cells": 38, "mask": "0008002023f022042204021402002200200021000fc004800480005000400020", "ones": 38, "period": 38}, "Z": {"role": "rotate", "contours": 5, "cells": 31, "mask": "0040006102500050001000002000200010000f80004021400040002023184080", "ones": 31, "period": 31}, "a": {"role": "literal", "contours": 2, "cells": 30, "mask": "00000000040004000600080000005000100093809000920013ff080000000000", "ones": 30}, "b": {"role": "literal", "contours": 4, "cells": 46, "mask": "3f801c0006c001a040500020002000004240420023001f0003fe020002000000", "ones": 46}, "c": {"role": "literal", "contours": 4, "cells": 36, "mask": "000001e82800010441200100010011001f8010801080008000f0200820040002", "ones": 36}, "d": {"role": "literal", "contours": 4, "cells": 21, "mask": "0000000000000000000010f018004100200020004000004880200000001f0000", "ones": 21}, "e": {"role": "literal", "contours": 1, "cells": 29, "mask": "008000000000a80084008500140004002a008200420001000100019e00400040", "ones": 29}, "f": {"role": "literal", "contours": 6, "cells": 26, "mask": "0000000003000a00060004000c008600da000200000021800060000e00000000", "ones": 26}, "g": {"role": "literal", "contours": 4, "cells": 29, "mask": "0000000000000400040004000400044004008480dc80450005ff000000000000", "ones": 29}, "h": {"role": "literal", "contours": 5, "cells": 18, "mask": "0000000000000000000004400000010000408d008100d800003c000000000000", "ones": 18}, "i": {"role": "literal", "contours": 5, "cells": 25, "mask": "000000000000300020005000500040008000a0009800a703003c000000000000", "ones": 25}, "j": {"role": "literal", "contours": 4, "cells": 29, "mask": "0800140014001400100018005000740010001800100010001000100016000068", "ones": 29}, "k": {"role": "literal", "contours": 4, "cells": 29, "mask": "00000100800080008000800080c080008000f800800084008000cf00001e0000", "ones": 29}, "l": {"role": "literal", "contours": 2, "cells": 19, "mask": "100010000000080008000800000004001000100010000000200000001700007c", "ones": 19}, "m": {"role": "literal", "contours": 4, "cells": 42, "mask": "00000300008026104700028081908110c300790001001000120017e110000000", "ones": 42}, "n": {"role": "literal", "contours": 4, "cells": 30, "mask": "0000000000000c001c004600820081008080800044007f804407000000000000", "ones": 30}, "o": {"role": "literal", "contours": 4, "cells": 36, "mask": "0000000000000fe018c060400000504010001800100070c01f1f000000000000", "ones": 36}, "p": {"role": "literal", "contours": 4, "cells": 27, "mask": "00f80404080000000000000020000000400042000000260090008000e3c18000", "ones": 27}, "q": {"role": "literal", "contours": 3, "cells": 33, "mask": "0000070000000800002000201fa00020382003a040200020007f002000000000", "ones": 33}, "r": {"role": "literal", "contours": 4, "cells": 50, "mask": "01ffc50861082508510011ff01800a0008000200000004e04000680000002000", "ones": 50}, "s": {"role": "literal", "contours": 6, "cells": 62, "mask": "01c00ff810081e004380006081a081a0c08071c01c4000400040431e6b003800", "ones": 62}, "t": {"role": "literal", "contours": 7, "cells": 34, "mask": "0000197842000000400860006000e000c000c0000000400040006f8020180000", "ones": 34}, "u": {"role": "literal", "contours": 7, "cells": 37, "mask": "000003c00b0000801c309e100220020006000600060006000600021800060000", "ones": 37}, "v": {"role": "literal", "contours": 7, "cells": 34, "mask": "0000000000000f001080104000401940830081808100c39f3800000000000000", "ones": 34}, "w": {"role": "literal", "contours": 5, "cells": 23, "mask": "0000000000001100400083c00840020022400800007000072400000000000000", "ones": 23}, "x": {"role": "literal", "contours": 4, "cells": 26, "mask": "000000000000008020804000100004003f8084008400828f8100000000000000", "ones": 26}, "y": {"role": "literal", "contours": 3, "cells": 27, "mask": "000000800f00008010801200820082008a003c00006024000200020000000000", "ones": 27}, "z": {"role": "literal", "contours": 4, "cells": 27, "mask": "0000000002000600030001104100400062001200020002503910049000000000", "ones": 27}};
+const dictEl = document.getElementById('dict'), det = document.getElementById('detail');
+function grid(hex, color) {
+  const bits = BigInt('0x' + hex).toString(2).padStart(256, '0');
+  let h = '<div class="grid16">';
+  for (const b of bits) h += '<i class="' + (b === '1' ? 'on' : '') + '"' + (b === '1' && color ? ' style="background:' + color + ';box-shadow:0 0 4px ' + color + '"' : '') + '></i>';
+  return h + '</div>';
+}
+function show(ch) {
+  document.querySelectorAll('#dict button').forEach(b => b.classList.toggle('sel', b.textContent === ch));
+  const d = D[ch], op = d.role === 'rotate';
+  det.innerHTML = grid(d.mask, op ? '#efbd5e' : '') + '<div class="info"><h3 style="margin-top:0">' + ch + ' · ' + (op ? 'OPERATOR' : 'LITERAL') + '</h3>' +
+  '<p>' + (op ? 'Rotates ' + d.cells + ' cells forward by ' + d.contours + ' (its contour count). Period ' + d.period + ': that many applications restore every register.'
+              : 'Initializes the register with ' + d.ones + ' ones and ' + (256 - d.ones) + ' zeros.') +
+  '<br>Source contours: ' + d.contours + ' · Mask cells: ' + d.cells + '</p><code>' + d.mask + '</code>' +
+  '<div class="btnrow"><a class="btn ghost" href="index.html">Run it in the playground</a></div></div>';
+}
+for (const ch of Object.keys(D).sort()) {
+  const b = document.createElement('button');
+  b.textContent = ch;
+  if (D[ch].role === 'rotate') b.className = 'op';
+  b.onclick = () => show(ch);
+  dictEl.appendChild(b);
+}
+show('A');
+</script>
+</html>
