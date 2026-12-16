@@ -1,4 +1,4 @@
-> **▶ Live site: [mematron.github.io/serix](https://mematron.github.io/serix/)** — fold text into a glyph in your browser (SERIX 1.3), run the G16 executable alphabet, and read the white paper as a web page.
+> **▶ Live site: [mematron.github.io/serix](https://mematron.github.io/serix/)**: fold text into a glyph in your browser (SERIX 1.3), run the G16 executable alphabet, and read the white paper as a web page.
 >
 > **The paper as a page: [mematron.github.io/serix/paper.html](https://mematron.github.io/serix/paper.html)** · **G16 playground: [mematron.github.io/serix/g16.html](https://mematron.github.io/serix/g16.html)**
 
