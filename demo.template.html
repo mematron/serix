@@ -12,7 +12,7 @@
 <div class="row"><button id="size64">64 KiB sample</button></div>
 <div class="row"><button class="primary" id="fold">Fold text</button><button id="fileIn">Fold UTF-8 file</button><button id="textIn">Fold text file</button><input type="file" id="raw" hidden><input type="file" id="textFile" hidden accept=".txt,.md,.markdown,.json,.csv,.log,.rtf,.docx"></div>
 <div class="rule"></div><span class="small">Encoded glyph</span><p class="count" id="stats">No glyph yet.</p>
-<div class="row"><button id="save" disabled>Download SVG</button><button id="open">Open SVG</button><input id="svgFile" type="file" hidden accept=".svg,image/svg+xml"><button id="unfold" disabled>Unfold</button></div>
+<div class="row"><button id="save" disabled>Download SVG</button><button id="open">Open SVG</button><input id="svgFile" type="file" hidden multiple accept=".svg,image/svg+xml"><button id="unfold" disabled>Unfold</button><button id="nest" disabled>Nest this glyph</button></div>
 <div class="rule"></div><label for="output">Recovered text</label><textarea id="output" readonly rows="4" placeholder="Unfold to recover exact UTF-8."></textarea><p class="count" id="recoveredStats"></p><button id="saveText" disabled>Download recovered bytes</button>
 <p class="status" id="status" role="status" aria-live="polite"></p></section>
 <section class="preview"><span class="small" id="previewTitle">Encoded glyph · actual vector</span><img id="view" alt="Rendered encoded A" hidden><button id="renderLarge" hidden>Render large SVG</button><p id="previewHint" class="count" hidden>The browser may take time to render large files.</p>
@@ -24,7 +24,7 @@ const REF=__REFERENCE__,$=id=>document.getElementById(id);let C=makeMicro52(REF,
 let svg=null,recovered=null,sourceBytes=null,url=null,ticket=0,busy=false;
 let refURL=null;function reference(){if(refURL)URL.revokeObjectURL(refURL);refURL=URL.createObjectURL(new Blob([C.original()],{type:"image/svg+xml"}));$("ref").src=refURL}reference();
 function status(s,e=false){$('status').textContent=s;$('status').className='status'+(e?' err':'')}
-function setBusy(v){busy=v;for(const id of ['carrier','fold','fileIn','textIn','open','size64'])$(id).disabled=v;$('save').disabled=v||!svg;$('unfold').disabled=v||!svg;$('saveText').disabled=v||!recovered}
+function setBusy(v){busy=v;for(const id of ['carrier','fold','fileIn','textIn','open','size64'])$(id).disabled=v;$('save').disabled=v||!svg;$('unfold').disabled=v||!svg;$('nest').disabled=v||!svg;$('saveText').disabled=v||!recovered}
 function count(){const b=C.enc.encode($('source').value);$('inputCount').textContent=b.length.toLocaleString()+' UTF-8 bytes typed'}
 function updatePreview(force=false){
  if(url)URL.revokeObjectURL(url);url=null;$('view').hidden=true;$('view').removeAttribute('src');const large=svg&&svg.length>2000000&&!force;
@@ -42,12 +42,12 @@ async function foldBytes(b){
  catch(e){status(e.message,true)}
  finally{if(t===ticket)setBusy(false)}
 }
-$('source').oninput=count;$('carrier').onchange=()=>{C=makeMicro52(REF,$('carrier').value);reference();svg=null;sourceBytes=null;recovered=null;$('output').value='';$('recoveredStats').textContent='';$('stats').textContent='No glyph yet.';updatePreview();setBusy(false);status('Carrier '+C.glyph+' selected. Fold your text.')};
+$('source').oninput=count;$('carrier').onchange=()=>{C=makeMicro52(REF,$('carrier').value);reference();nestDepth=0;nestedPending=null;svg=null;sourceBytes=null;recovered=null;$('output').value='';$('recoveredStats').textContent='';$('stats').textContent='No glyph yet.';updatePreview();setBusy(false);status('Carrier '+C.glyph+' selected. Fold your text.')};
 
 $('size64').onclick=()=>{$('source').value='x'.repeat(65536);count()};
-$('fold').onclick=()=>{try{const s=$('source').value,b=C.enc.encode(s);if(C.dec.decode(b)!==s)throw Error('Invalid Unicode input');return foldBytes(b)}catch(e){status(e.message,true)}};
+$('fold').onclick=()=>{nestDepth=0;try{const s=$('source').value,b=C.enc.encode(s);if(C.dec.decode(b)!==s)throw Error('Invalid Unicode input');return foldBytes(b)}catch(e){status(e.message,true)}};
 $('fileIn').onclick=()=>$('raw').click();$('open').onclick=()=>$('svgFile').click();
-$('raw').onchange=async()=>{const f=$('raw').files[0];$('raw').value='';if(!f)return;try{const b=new Uint8Array(await f.arrayBuffer());C.dec.decode(b);if(!guardSize(b.length))return;showSource(b);await foldBytes(b)}catch(e){status(e.message,true)}};
+$('raw').onchange=async()=>{const f=$('raw').files[0];$('raw').value='';if(!f)return;nestDepth=0;try{const b=new Uint8Array(await f.arrayBuffer());C.dec.decode(b);if(!guardSize(b.length))return;showSource(b);await foldBytes(b)}catch(e){status(e.message,true)}};
 $('svgFile').onchange=async()=>{const f=$('svgFile').files[0];$('svgFile').value='';if(!f)return;const t=++ticket;setBusy(true);status('Checking SVG geometry…');await defer();
  try{const s=C.dec.decode(new Uint8Array(await f.arrayBuffer()));if(t!==ticket)return;const m=/data-serix="SERIX-MORPH-1\.6-PARAM-MICRO-52-([A-Za-z])"/.exec(s.slice(0,1024));if(!m)throw Error('Unknown profile');const codec=makeMicro52(REF,m[1]),b=codec.unfold(s);C=codec;$('carrier').value=C.glyph;reference();setGlyph(s,b);showSource(b);showRecovered(b)}catch(e){status(e.message,true)}finally{if(t===ticket)setBusy(false)}};
 $('unfold').onclick=async()=>{if(!svg||busy)return;const t=++ticket;setBusy(true);status('Recovering exact vector data…');await defer();try{const b=C.unfold(svg);if(sourceBytes&&(b.length!==sourceBytes.length||!b.every((v,i)=>v===sourceBytes[i])))throw Error('Byte mismatch');showRecovered(b)}catch(e){status(e.message,true)}finally{if(t===ticket)setBusy(false)}};
@@ -87,9 +87,30 @@ async function unzipEntry(u8,path){const v=new DataView(u8.buffer,u8.byteOffset,
  throw Error('word/document.xml was not found in that DOCX file.')}
 async function docxText(buf){const xml=new TextDecoder().decode(await unzipEntry(new Uint8Array(buf),'word/document.xml'));return xml.replace(/<w:tab[^>]*\/>/g,'\t').replace(/<w:br[^>]*\/>/g,'\n').replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim()}
 $('textIn').onclick=()=>$('textFile').click();
-$('textFile').onchange=async()=>{const f=$('textFile').files[0];$('textFile').value='';if(!f)return;try{const name=f.name.toLowerCase();let text;
+$('textFile').onchange=async()=>{const f=$('textFile').files[0];$('textFile').value='';if(!f)return;nestDepth=0;try{const name=f.name.toLowerCase();let text;
  if(name.endsWith('.docx'))text=await docxText(await f.arrayBuffer());
  else{const t=await f.text();text=name.endsWith('.rtf')?rtfText(t):t}
  const b=C.enc.encode(text);if(!guardSize(b.length))return;showSource(b);await foldBytes(b)}catch(e){status(e.message,true)}};
+
+let nestDepth=0;let nestedPending=null;
+function armNested(b){nestedPending=null;let s;try{s=C.dec.decode(b)}catch(e){return}
+ const m=/data-serix="SERIX-MORPH-1\.6-PARAM-MICRO-52-([A-Za-z])"/.exec(s.slice(0,1024));if(!m)return;
+ nestedPending={svg:s,glyph:m[1]};
+ status((nestDepth?'Depth '+nestDepth+'. ':'')+'The recovered content is itself a glyph ('+m[1]+'). Press Unfold to read inside it.')}
+$('svgFile').onchange=async()=>{const fs=[...$('svgFile').files];$('svgFile').value='';if(!fs.length)return;const t=++ticket;setBusy(true);status('Checking SVG geometry\u2026');await defer();
+ try{const parts=[];let firstSvg=null,firstCodec=null;
+  for(const f of fs){const s=C.dec.decode(new Uint8Array(await f.arrayBuffer()));const m=/data-serix="SERIX-MORPH-1\.6-PARAM-MICRO-52-([A-Za-z])"/.exec(s.slice(0,1024));if(!m)throw Error('Unknown profile in '+f.name);const codec=makeMicro52(REF,m[1]);parts.push(codec.unfold(s));if(!firstSvg){firstSvg=s;firstCodec=codec}}
+  if(t!==ticket)return;
+  let total=0;for(const p of parts)total+=p.length;const b=new Uint8Array(total);let o=0;for(const p of parts){b.set(p,o);o+=p.length}
+  C=firstCodec;$('carrier').value=C.glyph;reference();nestDepth=0;
+  if(fs.length===1){setGlyph(firstSvg,b);showSource(b);showRecovered(b)}
+  else{svg=null;sourceBytes=null;recovered=null;updatePreview();showRecovered(b);$('stats').textContent='Chain of '+fs.length+' glyphs read as one \u00b7 '+total.toLocaleString()+' bytes recovered';status('Read '+fs.length+' glyphs as one chain, in the order selected. Each glyph verified exactly as it was read.')}
+  armNested(b);
+ }catch(e){status(e.message,true)}finally{if(t===ticket)setBusy(false)}};
+$('unfold').onclick=async()=>{if(busy)return;
+ if(nestedPending){const p=nestedPending;nestedPending=null;const codec=makeMicro52(REF,p.glyph);const inner=codec.unfold(p.svg);C=codec;$('carrier').value=C.glyph;reference();nestDepth++;setGlyph(p.svg,inner)}
+ if(!svg)return;const t=++ticket;setBusy(true);status('Recovering exact vector data\u2026');await defer();
+ try{const b=C.unfold(svg);if(sourceBytes&&(b.length!==sourceBytes.length||!b.every((v,i)=>v===sourceBytes[i])))throw Error('Byte mismatch');showRecovered(b);armNested(b)}catch(e){status(e.message,true)}finally{if(t===ticket)setBusy(false)}};
+$('nest').onclick=async()=>{if(!svg||busy)return;const b=C.enc.encode(svg);if(!guardSize(b.length))return;nestDepth++;showSource(b);status('Nesting this glyph into a fresh '+C.glyph+'\u2026');await foldBytes(b);status('Nested depth '+nestDepth+'. This glyph carries the whole glyph you had, and that glyph still carries its own content. Unfold peels one layer at a time.')};
 count();foldBytes(C.enc.encode($('source').value));
 </script></body></html>
