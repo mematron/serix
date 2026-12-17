@@ -1,1 +1,0 @@
-Static local navigation targets, PDF and ZIP paths checked. Native rendered UI test remains pending; see validation-browser.txt.
