@@ -235,11 +235,13 @@ function refuseBig(){status('That is too much text for this box. A very large pa
 $('source').addEventListener('paste',e=>{const p=(e.clipboardData||window.clipboardData).getData('text');const el=$('source');const next=el.value.slice(0,el.selectionStart)+p+el.value.slice(el.selectionEnd);if(C.enc.encode(next).length>PASTEMAX){e.preventDefault();refuseBig()}});
 $('source').addEventListener('drop',e=>{const p=e.dataTransfer?e.dataTransfer.getData('text'):'';if(p&&pasteTooBig(p)){e.preventDefault();refuseBig()}});
 count();foldBytes(C.enc.encode($('source').value));
-</script><script>
-/* SERIX Microscopic Inspection Mode: local prototype.
-   Read-only viewer over the existing PARAM-MICRO format. The codec is not
-   touched: everything shown is derived from the encoded SVG itself, diffed
-   against the pristine Library outline from the page's own plan(). */
+</script>
+<script>
+/* SERIX Microscopic Inspection: a reverse-engineering workbench for a glyph.
+   ResEdit's hex editor, Ghidra's labeled structure with cross-references,
+   Instruments' timeline scrubber, pointed at one PARAM-MICRO glyph.
+   Read-only: the codec is untouched, everything derives from the SVG itself
+   diffed against the pristine Library outline from the page's own plan(). */
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
@@ -248,11 +250,12 @@ panel.id='inspector';
 panel.style.cssText='margin:28px 0;padding:20px;border:1px solid #535058;border-radius:10px;background:#101116';
 panel.innerHTML=
  '<h2 style="margin:0 0 6px;color:var(--gold)">Microscopic inspection</h2>'+
- '<p style="margin:0 0 12px;max-width:83ch">The encoded outline and the original outline, overlaid. At actual size they are identical; that invisibility is the design. Dial the magnification up and the offsets grow around each point\'s true position, with the factor always printed. Select a carrier point to read the six bytes it carries. Works on any glyph the studio is holding, folded here or opened from a file. Inspection covers up to 400,000 carrier points.</p>'+
+ '<p style="margin:0 0 12px;max-width:83ch">The encoded outline and the original outline, overlaid. At actual size they are identical; that invisibility is the design. Dial the magnification up and the offsets grow around each point\'s true position, with the factor always printed. Below the outline: the glyph\'s structure, its bytes in hexadecimal, and a timeline of the whole stream. Click anything, a structure row, a byte, the timeline, a point on the outline, and everything else jumps to match. Inspection covers up to 400,000 carrier points.</p>'+
  '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">'+
  '<button id="inspLoad" type="button">Inspect current glyph</button>'+
  '<label style="font-size:13px">Magnification <input id="inspMag" type="range" min="0" max="6" step="1" value="5" style="vertical-align:middle"> <strong id="inspMagLabel"></strong></label>'+
- '<button id="inspAnim" type="button">Animate magnification</button></div>'+
+ '<button id="inspAnim" type="button">Animate magnification</button>'+
+ '<label style="font-size:13px">View <select id="inspZoom"><option value="glyph">Whole glyph</option><option value="120">Close-up 120</option><option value="30">Close-up 30</option><option value="8">Close-up 8</option></select></label></div>'+
  '<div id="inspActual" style="font-size:13px;color:#edbd62;margin-bottom:8px" hidden>Actual size: the two outlines coincide. The largest possible offset is 0.000016777215 font units, far below what an eye or a screen can show. Magnify to see where the information lives.</div>'+
  '<canvas id="inspCanvas" width="880" height="600" style="width:100%;background:#0b0b10;border:1px solid #393648;border-radius:8px"></canvas>'+
  '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0">'+
@@ -261,11 +264,16 @@ panel.innerHTML=
  '<button id="inspGo" type="button">Go</button>'+
  '<button id="inspNext" type="button">Next carrier &rarr;</button>'+
  '<span id="inspStatus" style="font-size:13px;color:#9a97a8"></span></div>'+
+ '<div id="inspStruct" style="font:13px/1.5 ui-monospace,Menlo,monospace;margin:6px 0"></div>'+
+ '<canvas id="inspTime" width="880" height="46" style="width:100%;background:#0b0b10;border:1px solid #393648;border-radius:6px;cursor:crosshair"></canvas>'+
+ '<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><button id="inspPlay" type="button">Play the stream</button><span style="font-size:12px;color:#9a97a8">Drag on the timeline to scrub. Gold is the frame, purple the CRC, mint the message, grey the padding.</span></div>'+
+ '<div id="inspHex" style="font:12.5px/1.5 ui-monospace,Menlo,monospace;color:#e8e6df;overflow-x:auto;white-space:pre;margin:8px 0"></div>'+
  '<div id="inspReadout" style="font:13px/1.55 ui-monospace,Menlo,monospace;color:#e8e6df"></div>';
 const _anchor=document.querySelector('.work');if(_anchor&&_anchor.parentNode)_anchor.parentNode.insertBefore(panel,_anchor.nextSibling);else document.querySelector('main').appendChild(panel);
 
 const AXIS=16777215, CAP=400000;
-let I=null; // {M,glyph,n,yields:[{cmd,coords,ord}],raw,payload,sel,view:{x,y,w,h}}
+const ROLE_COLORS={magic:'#edbd62',padcount:'#e0975a',crc:'#b48ae0',payload:'#79ded0',padding:'#6a6878'};
+let I=null; // {M,glyph,n,yields,raw,payload,plen,sel,bad,view,structSel,playing,timer}
 function parseTok(t){return Number(t.replace('.',''))}
 function countCmds(body){let c=0;for(let i=0;i<body.length;i++){const ch=body.charCodeAt(i);if(ch===77||ch===76||ch===81||ch===90)c++}return c}
 
@@ -293,7 +301,8 @@ function inspExtract(svgStr){
   }
  }
  let payload=null;try{payload=M.unfold(svgStr)}catch(e){}
- return {M,glyph:m[1],n,yields,raw,payload,sel:0,bad};
+ const plen=raw.length-12-raw[3];
+ return {M,glyph:m[1],n,yields,raw,payload,plen,sel:0,bad,structSel:null,playing:false,timer:null,view:null};
 }
 
 function font(v){return v/1e12}
@@ -305,54 +314,118 @@ function dispOf(y){
  const i=y.ord,vx=I.raw[6*i]*65536+I.raw[6*i+1]*256+I.raw[6*i+2],vy=I.raw[6*i+3]*65536+I.raw[6*i+4]*256+I.raw[6*i+5];
  return[2*vx-AXIS,2*vy-AXIS];
 }
-function buildPath(mag,fromYield,toYield){
- let d='',started=false;
- for(let k=fromYield;k<=toYield&&k<I.yields.length;k++){
-  const y=I.yields[k],[dx,dy]=dispOf(y),c=y.coords;
-  const adj=(idx)=>{const isEnd=idx>=c.length-2;const ox=isEnd?dx*mag:0,oy=isEnd?dy*mag:0;return font(c[idx]+ox).toFixed(4)+' '+font(c[idx+1]+oy).toFixed(4)};
-  if(y.cmd==='M'){d+='M'+adj(0);started=true}
-  else if(y.cmd==='L'){d+='L'+adj(0)}
-  else if(y.cmd==='Q'){d+='Q'+font(c[0]).toFixed(4)+' '+font(c[1]).toFixed(4)+' '+adj(2)}
-  else if(y.cmd==='Z'){d+='Z'}
- }
- return d;
-}
-function draw(){
- if(!I)return;
- const cv=$('inspCanvas'),ctx=cv.getContext('2d'),vb=viewBox();
- const W=cv.width,H=cv.height,pad=30;
- const sc=Math.min((W-2*pad)/vb.w,(H-2*pad)/vb.h);
- const ox=pad-vb.x*sc+(W-2*pad-vb.w*sc)/2, oy=pad-vb.y*sc+(H-2*pad-vb.h*sc)/2;
- ctx.clearRect(0,0,W,H);
- const mag=magVal();
- const FULL=20000;
- const selYield=I.yields.findIndex(y=>y.ord===I.sel);
- let winFrom=0,winTo=I.yields.length-1,full=I.n<=FULL;
- if(!full){winFrom=Math.max(0,selYield-500);winTo=Math.min(I.yields.length-1,selYield+500)}
- ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);ctx.lineWidth=1.1/sc+0.6;
- ctx.strokeStyle='#5b587a';ctx.beginPath();
- const orig=new Path2D(buildPath(0,0,I.yields.length-1));ctx.stroke(orig);
- ctx.strokeStyle='#edbd62';ctx.beginPath();
- const mag2=new Path2D(buildPath(mag,full?0:winFrom,full?I.yields.length-1:winTo));ctx.stroke(mag2);
- // selected marker
- const y=I.yields[selYield],[ex,ey]=endpoint(y),[dx,dy]=dispOf(y);
- const mx=font(ex+dx*mag),my=font(ey+dy*mag);
- ctx.strokeStyle='#79ded0';ctx.lineWidth=1.6/sc+0.8;
- ctx.beginPath();ctx.setLineDash([4/sc+2,4/sc+2]);ctx.moveTo(font(ex),font(ey));ctx.lineTo(mx,my);ctx.stroke();ctx.setLineDash([]);
- ctx.beginPath();ctx.arc(font(ex),font(ey),5/sc+2,0,7);ctx.stroke();
- ctx.fillStyle='#79ded0';ctx.beginPath();ctx.arc(mx,my,4/sc+2,0,7);ctx.fill();
- ctx.restore();
- $('inspActual').hidden=mag!==1;
- if(!full)$('inspStatus').textContent='Large fold: showing the magnified outline in a window around the selected carrier. The full original outline is underneath.';
- else $('inspStatus').textContent='';
-}
 function role(b){
- const L=I.payload?I.payload.length:0;
+ const L=I.plen;
+ if(b<3)return 'magic';
+ if(b===3)return 'padcount';
+ if(b<12)return 'crc';
+ if(b<12+L)return 'payload';
+ return 'padding';
+}
+function roleLabel(b){
+ const L=I.plen;
  if(b<3)return "frame magic 'M52'";
  if(b===3)return 'padding count';
  if(b<12)return 'CRC-64 byte '+(b-3)+' of 8';
  if(b<12+L)return 'payload byte '+(b-12);
  return 'zero padding';
+}
+function buildPath(mag,fromYield,toYield){
+ let d='';
+ for(let k=fromYield;k<=toYield&&k<I.yields.length;k++){
+  const y=I.yields[k],[dx,dy]=dispOf(y),c=y.coords;
+  const adj=(idx)=>{const isEnd=idx>=c.length-2;const ox=isEnd?dx*mag:0,oy=isEnd?dy*mag:0;return font(c[idx]+ox).toFixed(4)+' '+font(c[idx+1]+oy).toFixed(4)};
+  if(y.cmd==='M')d+='M'+adj(0);
+  else if(y.cmd==='L')d+='L'+adj(0);
+  else if(y.cmd==='Q')d+='Q'+font(c[0]).toFixed(4)+' '+font(c[1]).toFixed(4)+' '+adj(2);
+  else if(y.cmd==='Z')d+='Z';
+ }
+ return d;
+}
+function selYieldIdx(){return I.yields.findIndex(y=>y.ord===I.sel)}
+function draw(){
+ if(!I)return;
+ const cv=$('inspCanvas'),ctx=cv.getContext('2d');
+ const W=cv.width,H=cv.height,mag=magVal(),zoom=$('inspZoom').value;
+ const sy=selYieldIdx(),sely=I.yields[sy],[sex,sey]=endpoint(sely),[sdx,sdy]=dispOf(sely);
+ let rect;
+ if(zoom==='glyph'){rect=viewBox();const pad=30;rect={x:rect.x-pad,y:rect.y-pad,w:rect.w+2*pad,h:rect.h+2*pad}}
+ else{const size=Number(zoom),cx=font(sex)+font(sdx*mag)/2,cy=font(sey)+font(sdy*mag)/2;rect={x:cx-size/2,y:cy-(size*H/W)/2,w:size,h:size*H/W}}
+ const sc=Math.min(W/rect.w,H/rect.h),ox=(W-rect.w*sc)/2-rect.x*sc,oy=(H-rect.h*sc)/2-rect.y*sc;
+ I.view={sc,ox,oy};
+ ctx.clearRect(0,0,W,H);
+ const FULL=20000,full=I.n<=FULL&&zoom==='glyph';
+ const winFrom=full?0:Math.max(0,sy-500),winTo=full?I.yields.length-1:Math.min(I.yields.length-1,sy+500);
+ ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);ctx.lineWidth=1.1/sc+0.6;
+ ctx.strokeStyle='#5b8bd6';ctx.beginPath();ctx.stroke(new Path2D(buildPath(0,winFrom,winTo)));
+ ctx.strokeStyle='#edbd62';ctx.beginPath();ctx.stroke(new Path2D(buildPath(mag,winFrom,winTo)));
+ // structure region highlight: dots on that region's carriers
+ if(I.structSel){
+  const [b0,b1]=I.structSel;
+  ctx.fillStyle='#ffffff';
+  const step=Math.max(1,Math.ceil((Math.floor(b1/6)-Math.floor(b0/6)+1)/3000));
+  for(const y of I.yields){if(y.ord===null)continue;const bi=y.ord*6;if(bi<b0||bi>b1||(y.ord%step)!==0)continue;
+   const[ex,ey]=endpoint(y),[dx,dy]=dispOf(y);
+   ctx.beginPath();ctx.arc(font(ex+dx*mag),font(ey+dy*mag),2.6/sc+1.2,0,7);ctx.fill()}
+ }
+ const mx=font(sex+sdx*mag),my=font(sey+sdy*mag);
+ ctx.strokeStyle='#79ded0';ctx.lineWidth=1.6/sc+0.8;
+ ctx.beginPath();ctx.setLineDash([4/sc+2,4/sc+2]);ctx.moveTo(font(sex),font(sey));ctx.lineTo(mx,my);ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();ctx.arc(font(sex),font(sey),5/sc+2,0,7);ctx.stroke();
+ ctx.fillStyle='#79ded0';ctx.beginPath();ctx.arc(mx,my,4/sc+2,0,7);ctx.fill();
+ ctx.restore();
+ $('inspActual').hidden=mag!==1;
+ if(!full)$('inspStatus').textContent='Large fold or close-up: showing a window of the outline around the selected carrier.';
+ else $('inspStatus').textContent='';
+}
+function structHtml(){
+ const raw=I.raw,L=I.plen,pad=raw[3];
+ let crcHex='';for(let k=4;k<12;k++)crcHex+=raw[k].toString(16).padStart(2,'0');
+ const rows=[
+  ['Frame magic',"bytes 0 to 2: 'M52'",0,2,'magic'],
+  ['Padding count','byte 3: '+pad+' zero byte'+(pad===1?'':'s')+' at the end',3,3,'padcount'],
+  ['CRC-64','bytes 4 to 11: '+crcHex+(I.payload?' · verified on unfold':''),4,11,'crc'],
+  ['Payload','bytes 12 to '+(12+L-1)+': '+L.toLocaleString()+' bytes',12,12+L-1,'payload'],
+  ['Zero padding','bytes '+(12+L)+' to '+(raw.length-1)+': '+pad+' bytes',12+L,raw.length-1,'padding']];
+ let h='<div style="color:#9a97a8;margin-bottom:4px">STRUCTURE (click a row to jump to it)</div>';
+ for(const [name,desc,b0,b1,r] of rows){
+  if(b1<b0)continue;
+  h+='<div data-b0="'+b0+'" data-b1="'+b1+'" style="cursor:pointer;padding:3px 6px;border-left:3px solid '+ROLE_COLORS[r]+'"><strong style="color:'+ROLE_COLORS[r]+'">'+name+'</strong> <span style="color:#c9c7d5">'+desc+'</span></div>';
+ }
+ return h;
+}
+function hexRender(){
+ if(!I)return;
+ const raw=I.raw,selByte=I.sel*6;
+ const start=Math.max(0,Math.min(raw.length-176,Math.floor(Math.max(0,selByte-80)/16)*16));
+ let h='<div style="color:#9a97a8">HEX (click a byte to jump to its carrier) · stream bytes '+start+' to '+(Math.min(raw.length,start+176)-1)+' of '+(raw.length-1)+'</div>';
+ for(let row=start;row<Math.min(raw.length,start+176);row+=16){
+  h+='\n'+row.toString(16).padStart(6,'0')+'  ';
+  let asc='';
+  for(let k=0;k<16;k++){
+   const b=row+k;
+   if(b>=raw.length){h+='   ';continue}
+   const v=raw[b],r=role(b),sel=b>=selByte&&b<selByte+6;
+   h+='<span data-b="'+b+'" title="'+roleLabel(b)+'" style="cursor:pointer;color:'+ROLE_COLORS[r]+(sel?';background:#2a2f45;font-weight:bold':'')+'">'+v.toString(16).padStart(2,'0')+'</span> ';
+   asc+=(v>=32&&v<127)?String.fromCharCode(v):'·';
+  }
+  h+=' '+asc;
+ }
+ $('inspHex').innerHTML=h;
+}
+function timeDraw(){
+ if(!I)return;
+ const cv=$('inspTime'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,raw=I.raw;
+ ctx.clearRect(0,0,W,H);
+ for(let x=0;x<W;x++){
+  const b=Math.floor((x+0.5)/W*raw.length);
+  ctx.fillStyle=ROLE_COLORS[role(b)];
+  ctx.fillRect(x,0,1,H);
+ }
+ ctx.fillStyle='rgba(11,11,16,0.55)';
+ for(let x=0;x<W;x+=2)ctx.fillRect(x,0,1,H);
+ const selByte=I.sel*6,px=selByte/raw.length*W;
+ ctx.fillStyle='#ffffff';ctx.fillRect(Math.max(0,px-1),0,2,H);
 }
 function readout(){
  if(!I)return;
@@ -363,7 +436,7 @@ function readout(){
  h+='<div>True displacement: dx '+dxf.toExponential(3)+' , dy '+dyf.toExponential(3)+' font units &middot; at &times;'+mag.toLocaleString()+' it appears as '+(dxf*mag).toFixed(4)+', '+(dyf*mag).toFixed(4)+' font units.</div>';
  h+='<table style="border-collapse:collapse;margin-top:8px"><tr><th style="text-align:left;padding:2px 10px 2px 0">stream byte</th><th style="text-align:left;padding:2px 10px 2px 0">role</th><th style="text-align:left;padding:2px 10px 2px 0">hex</th><th style="text-align:left;padding:2px 10px 2px 0">binary</th><th style="text-align:left">char</th></tr>';
  for(let k=0;k<6;k++){const b=bytes[k],bi=6*i+k;
-  h+='<tr><td style="padding:2px 10px 2px 0">'+bi+'</td><td style="padding:2px 10px 2px 0">'+role(bi)+'</td><td style="padding:2px 10px 2px 0">0x'+b.toString(16).padStart(2,'0')+'</td><td style="padding:2px 10px 2px 0">'+b.toString(2).padStart(8,'0')+'</td><td>'+(b>=32&&b<127?("'"+String.fromCharCode(b)+"'"):'&middot;')+'</td></tr>'}
+  h+='<tr><td style="padding:2px 10px 2px 0">'+bi+'</td><td style="padding:2px 10px 2px 0;color:'+ROLE_COLORS[role(bi)]+'">'+roleLabel(bi)+'</td><td style="padding:2px 10px 2px 0">0x'+b.toString(16).padStart(2,'0')+'</td><td style="padding:2px 10px 2px 0">'+b.toString(2).padStart(8,'0')+'</td><td>'+(b>=32&&b<127?("'"+String.fromCharCode(b)+"'"):'&middot;')+'</td></tr>'}
  h+='</table>';
  if(I.payload){
   const L=I.payload.length,start=6*i-12;
@@ -380,37 +453,68 @@ function readout(){
  $('inspReadout').innerHTML=h;
  $('inspTotal').textContent=(I.n-1).toLocaleString();
  $('inspIdx').max=I.n-1;$('inspIdx').value=i;
+ hexRender();timeDraw();
 }
 function escapeHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'\\n').replace(/\r/g,'\\r').replace(/\t/g,'\\t')}
-function select(i,fromGo){if(!I)return;const want=i;I.sel=Math.max(0,Math.min(I.n-1,i));draw();readout();if(fromGo&&want!==I.sel)$('inspStatus').textContent='Carrier '+want.toLocaleString()+' is beyond this glyph: it has '+I.n.toLocaleString()+' carriers, numbered 0 to '+(I.n-1).toLocaleString()+'. Showing carrier '+I.sel.toLocaleString()+'.';}
+function select(i,fromGo){
+ if(!I)return;const want=i;I.sel=Math.max(0,Math.min(I.n-1,i));draw();readout();
+ if(fromGo&&want!==I.sel)$('inspStatus').textContent='Carrier '+want.toLocaleString()+' is beyond this glyph: it has '+I.n.toLocaleString()+' carriers, numbered 0 to '+(I.n-1).toLocaleString()+'. Showing carrier '+I.sel.toLocaleString()+'.';
+}
+function stopPlay(){if(I&&I.timer){clearInterval(I.timer);I.timer=null;I.playing=false;$('inspPlay').textContent='Play the stream'}}
 function inspLoad(svgStr){
- try{I=inspExtract(svgStr);I.sel=0;$('inspMagLabel').textContent='x'+magVal().toLocaleString();draw();readout();
+ try{stopPlay();I=inspExtract(svgStr);I.sel=0;$('inspMagLabel').textContent='x'+magVal().toLocaleString();
+  $('inspStruct').innerHTML=structHtml();draw();readout();
   $('inspStatus').textContent='Inspecting glyph '+I.glyph+': '+I.n.toLocaleString()+' carrier points extracted from the SVG itself.';}
  catch(e){$('inspStatus').textContent=e.message;$('inspReadout').innerHTML=''}
 }
 window.inspLoad=inspLoad;
 $('inspLoad').addEventListener('click',()=>{if(typeof svg==='string'&&svg)inspLoad(svg);else $('inspStatus').textContent='The studio is not holding a glyph yet. Fold or open one first.'});
 $('inspMag').addEventListener('input',()=>{$('inspMagLabel').textContent='x'+magVal().toLocaleString();draw()});
-$('inspPrev').addEventListener('click',()=>select(I.sel-1));
-$('inspNext').addEventListener('click',()=>select(I.sel+1));
-$('inspGo').addEventListener('click',()=>select(Number($('inspIdx').value)||0,true));
+$('inspZoom').addEventListener('change',()=>draw());
+$('inspPrev').addEventListener('click',()=>{stopPlay();select(I.sel-1)});
+$('inspNext').addEventListener('click',()=>{stopPlay();select(I.sel+1)});
+$('inspGo').addEventListener('click',()=>{stopPlay();select(Number($('inspIdx').value)||0,true)});
 $('inspAnim').addEventListener('click',()=>{
  if(!I)return;const target=Number($('inspMag').value),t0=performance.now();
  const step=t=>{const p=Math.min(1,(t-t0)/1400),v=p*target;$('inspMag').value=v;$('inspMagLabel').textContent='x'+Math.round(10**v).toLocaleString();draw();if(p<1)requestAnimationFrame(step)};
  requestAnimationFrame(step);
 });
-$('inspCanvas').addEventListener('click',ev=>{
+$('inspStruct').addEventListener('click',ev=>{
+ const row=ev.target.closest('[data-b0]');if(!row||!I)return;
+ const b0=Number(row.dataset.b0),b1=Number(row.dataset.b1);
+ I.structSel=[b0,b1];select(Math.floor(b0/6));
+});
+$('inspHex').addEventListener('click',ev=>{
+ const sp=ev.target.closest('[data-b]');if(!sp||!I)return;stopPlay();select(Math.floor(Number(sp.dataset.b)/6));
+});
+function timeSeek(ev){
  if(!I)return;
- const cv=$('inspCanvas'),r=cv.getBoundingClientRect(),vb=viewBox();
+ const cv=$('inspTime'),r=cv.getBoundingClientRect();
+ const x=(ev.clientX-r.left)*(cv.width/r.width);
+ const b=Math.max(0,Math.min(I.raw.length-1,Math.floor(x/cv.width*I.raw.length)));
+ select(Math.floor(b/6));
+}
+let timeDrag=false;
+$('inspTime').addEventListener('pointerdown',ev=>{timeDrag=true;stopPlay();timeSeek(ev)});
+$('inspTime').addEventListener('pointermove',ev=>{if(timeDrag)timeSeek(ev)});
+window.addEventListener('pointerup',()=>{timeDrag=false});
+$('inspPlay').addEventListener('click',()=>{
+ if(!I)return;
+ if(I.playing){stopPlay();return}
+ I.playing=true;$('inspPlay').textContent='Pause';
+ const step=Math.max(1,Math.round(I.n/600));
+ I.timer=setInterval(()=>{if(I.sel>=I.n-1){stopPlay();return}select(I.sel+step)},50);
+});
+$('inspCanvas').addEventListener('click',ev=>{
+ if(!I||!I.view)return;
+ const cv=$('inspCanvas'),r=cv.getBoundingClientRect();
  const px=(ev.clientX-r.left)*(cv.width/r.width),py=(ev.clientY-r.top)*(cv.height/r.height);
- const pad=30,W=cv.width,H=cv.height,sc=Math.min((W-2*pad)/vb.w,(H-2*pad)/vb.h);
- const ox=pad-vb.x*sc+(W-2*pad-vb.w*sc)/2,oy=pad-vb.y*sc+(H-2*pad-vb.h*sc)/2;
- const gx=(px-ox)/sc+vb.x,gy=(py-oy)/sc+vb.y,mag=magVal();
+ const gx=(px-I.view.ox)/I.view.sc,gy=(py-I.view.oy)/I.view.sc,mag=magVal();
  let best=-1,bd=1e18;
  for(const y of I.yields){if(y.ord===null)continue;const[ex,ey]=endpoint(y),[dx,dy]=dispOf(y);
   const mx=font(ex+dx*mag),my=font(ey+dy*mag),d=(mx-gx)**2+(my-gy)**2;
   if(d<bd){bd=d;best=y.ord}}
- if(best>=0)select(best);
+ if(best>=0){stopPlay();select(best)}
 });
 // Follow the studio: whenever it takes hold of a glyph, inspect that glyph.
 const _setGlyph=setGlyph;
