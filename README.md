@@ -34,7 +34,7 @@ Python 3 (standard library only) or Node for the JavaScript codec.
 
 ## Downloads
 
-- White paper, new edition: white-paper.html, or SERIX_White_Paper.pdf.
+- White paper: white-paper.html, or SERIX_White_Paper.pdf.
 - Reference package: downloads/SERIX_v1.6_PARAM_MICRO_52_Core.zip, the codec, studio, specification, examples, and validation ledger.
 - The normative format definition is SPECIFICATION.md (SERIX-MORPH-1.6-PARAM-MICRO-52).
 
