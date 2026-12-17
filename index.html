@@ -501,6 +501,7 @@ window.addEventListener('pointerup',()=>{timeDrag=false});
 $('inspPlay').addEventListener('click',()=>{
  if(!I)return;
  if(I.playing){stopPlay();return}
+ if(I.sel>=I.n-1)select(0);
  I.playing=true;$('inspPlay').textContent='Pause';
  const step=Math.max(1,Math.round(I.n/600));
  I.timer=setInterval(()=>{if(I.sel>=I.n-1){stopPlay();return}select(I.sel+step)},50);
