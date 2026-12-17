@@ -30,7 +30,7 @@
 <div class="row"><button class="primary" id="fold">Fold text</button><button id="fileIn">Fold UTF-8 file</button><button id="textIn">Fold text file</button><input type="file" id="raw" hidden><input type="file" id="textFile" hidden accept=".txt,.md,.markdown,.json,.csv,.log,.rtf,.docx"></div>
 <div class="rule"></div><span class="small">Encoded glyph</span><p class="count" id="stats">No glyph yet.</p>
 <div class="row"><button id="save" disabled>Download SVG</button><button id="open">Open SVG</button><input id="svgFile" type="file" hidden multiple accept=".svg,image/svg+xml"><button id="unfold" disabled>Unfold</button><button id="nest" disabled>Nest this glyph</button></div>
-<div class="rule"></div><label for="output">Recovered text</label><textarea id="output" readonly rows="4" placeholder="Unfold to recover exact UTF-8."></textarea><p class="count" id="recoveredStats"></p><button id="saveText" disabled>Download recovered bytes</button>
+<div class="rule"></div><label for="output">Recovered text</label><textarea id="output" readonly rows="4" placeholder="Unfold to recover exact UTF-8."></textarea><p class="count" id="recoveredStats"></p><select id="fmt" aria-label="Recovered file format"><option value="txt">Text (.txt)</option><option value="md">Markdown (.md)</option><option value="rtf">Rich text (.rtf)</option><option value="pdf">PDF (.pdf)</option><option value="raw">Raw bytes</option></select><button id="saveText" disabled>Download recovered</button>
 <p class="status" id="status" role="status" aria-live="polite"></p></section>
 <section class="preview"><span class="small" id="previewTitle">Encoded glyph · actual vector</span><img id="view" alt="Rendered encoded A" hidden><button id="renderLarge" hidden>Render large SVG</button><p id="previewHint" class="count" hidden>The browser may take time to render large files.</p>
 <div class="ref"><img id="ref" alt="Original canonical glyph"><span class="count">Original Library reference</span></div></section></div>
@@ -109,7 +109,7 @@ const REF={"profile_prefix":"SERIX-MORPH-1.6-PARAM-MICRO-52-","catalog_sha256":"
 let svg=null,recovered=null,sourceBytes=null,url=null,ticket=0,busy=false;
 let refURL=null;function reference(){if(refURL)URL.revokeObjectURL(refURL);refURL=URL.createObjectURL(new Blob([C.original()],{type:"image/svg+xml"}));$("ref").src=refURL}reference();
 function status(s,e=false){$('status').textContent=s;$('status').className='status'+(e?' err':'')}
-function setBusy(v){busy=v;for(const id of ['carrier','fold','fileIn','textIn','open','size64'])$(id).disabled=v;$('save').disabled=v||!svg;$('unfold').disabled=v||!svg;$('nest').disabled=v||!svg;$('saveText').disabled=v||!recovered}
+function setBusy(v){busy=v;for(const id of ['carrier','fold','fileIn','textIn','open','size64'])$(id).disabled=v;$('save').disabled=v||!svg;$('unfold').disabled=v||!svg;$('nest').disabled=v||!svg;$('saveText').disabled=v||!recovered;$('fmt').disabled=v||!recovered}
 function count(){const b=C.enc.encode($('source').value);$('inputCount').textContent=b.length.toLocaleString()+' UTF-8 bytes typed'}
 function updatePreview(force=false){
  if(url)URL.revokeObjectURL(url);url=null;$('view').hidden=true;$('view').removeAttribute('src');const large=svg&&svg.length>2000000&&!force;
@@ -197,5 +197,39 @@ $('unfold').onclick=async()=>{if(busy)return;
  if(!svg)return;const t=++ticket;setBusy(true);status('Recovering exact vector data\u2026');await defer();
  try{const b=C.unfold(svg);if(sourceBytes&&(b.length!==sourceBytes.length||!b.every((v,i)=>v===sourceBytes[i])))throw Error('Byte mismatch');showRecovered(b);armNested(b)}catch(e){status(e.message,true)}finally{if(t===ticket)setBusy(false)}};
 $('nest').onclick=async()=>{if(!svg||busy)return;const b=C.enc.encode(svg);if(!guardSize(b.length))return;nestDepth++;showSource(b);status('Nesting this glyph into a fresh '+C.glyph+'\u2026');await foldBytes(b);status('Nested depth '+nestDepth+'. This glyph carries the whole glyph you had, and that glyph still carries its own content. Unfold peels one layer at a time.')};
+
+function recoveredText(){try{return new TextDecoder('utf-8',{fatal:true}).decode(recovered)}catch(e){status('The recovered content is not text, so this format does not apply. Raw bytes will download it exactly as it is.',true);return null}}
+function toRTF(t){let out='{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Helvetica;}}\\f0\\fs22\n';
+ for(const line of t.split('\n')){for(const ch of line){const cp=ch.codePointAt(0);
+  if(ch==='\\')out+='\\\\';else if(ch==='{')out+='\\{';else if(ch==='}')out+='\\}';
+  else if(cp<128)out+=ch;else if(cp<=65535)out+='\\u'+(cp>32767?cp-65536:cp)+'?';else out+='?'}
+  out+='\\par\n'}
+ return out+'}'}
+function toPDF(t){const lines=[];
+ for(const para of t.split('\n')){if(para===''){lines.push('');continue}let s=para;while(s.length>92){let cut=s.lastIndexOf(' ',92);if(cut<20)cut=92;lines.push(s.slice(0,cut));s=s.slice(cut).replace(/^ +/,'')}lines.push(s)}
+ const per=48,pages=[];for(let i=0;i<lines.length;i+=per)pages.push(lines.slice(i,i+per));if(!pages.length)pages.push([]);
+ const esc=s=>{let o='';for(const ch of s){const cp=ch.codePointAt(0);if(ch==='\\')o+='\\\\';else if(ch==='(')o+='\\(';else if(ch===')')o+='\\)';else if(cp>=32&&cp<=126)o+=ch;else if(cp<=255)o+='\\'+cp.toString(8).padStart(3,'0');else o+='?'}return o};
+ const objs=[];objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ let kids='';for(let i=0;i<pages.length;i++)kids+=(4+i*2)+' 0 R ';
+ objs[2]='<< /Type /Pages /Kids ['+kids+'] /Count '+pages.length+' >>';
+ objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+ pages.forEach((pg,i)=>{const po=4+i*2,co=5+i*2;objs[po]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents '+co+' 0 R >>';
+  let stream='BT /F1 10 Tf 14 TL 54 738 Td';pg.forEach((ln,j)=>{stream+=(j?' T*':'')+' ('+esc(ln)+') Tj'});stream+=' ET';objs[co]='<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream'});
+ let pdf='%PDF-1.4\n';const off=[0];for(let i=1;i<objs.length;i++){off[i]=pdf.length;pdf+=i+' 0 obj\n'+objs[i]+'\nendobj\n'}
+ const xref=pdf.length;pdf+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';for(let i=1;i<objs.length;i++)pdf+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+ pdf+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';return pdf}
+$('saveText').onclick=()=>{if(!recovered)return;const f=$('fmt').value;
+ if(f==='raw'){download(recovered,'SERIX-recovered.bin','application/octet-stream');return}
+ const t=recoveredText();if(t===null)return;
+ if(f==='txt')download(t,'SERIX-recovered.txt','text/plain;charset=utf-8');
+ else if(f==='md')download(t,'SERIX-recovered.md','text/markdown;charset=utf-8');
+ else if(f==='rtf')download(toRTF(t),'SERIX-recovered.rtf','application/rtf');
+ else if(f==='pdf')download(toPDF(t),'SERIX-recovered.pdf','application/pdf')};
+
+const PASTEMAX=262144;
+function pasteTooBig(extra){const el=$('source');return C.enc.encode(el.value+extra).length>PASTEMAX}
+function refuseBig(){status('That is too much text for this box. A very large paste can hang or crash the browser, so the box stops at 262,144 bytes. Save the text as a file and use Fold text file instead.',true)}
+$('source').addEventListener('paste',e=>{const p=(e.clipboardData||window.clipboardData).getData('text');const el=$('source');const next=el.value.slice(0,el.selectionStart)+p+el.value.slice(el.selectionEnd);if(C.enc.encode(next).length>PASTEMAX){e.preventDefault();refuseBig()}});
+$('source').addEventListener('drop',e=>{const p=e.dataTransfer?e.dataTransfer.getData('text'):'';if(p&&pasteTooBig(p)){e.preventDefault();refuseBig()}});
 count();foldBytes(C.enc.encode($('source').value));
 </script></body></html>
