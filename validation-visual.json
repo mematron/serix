@@ -1,0 +1,678 @@
+[
+  {
+    "glyph": "A",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999840166,
+      "changed_binary_pixels": 4,
+      "changed_rgba_pixels": 419
+    }
+  },
+  {
+    "glyph": "B",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 202
+    }
+  },
+  {
+    "glyph": "C",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999921765,
+      "changed_binary_pixels": 2,
+      "changed_rgba_pixels": 184
+    }
+  },
+  {
+    "glyph": "D",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999791254,
+      "changed_binary_pixels": 6,
+      "changed_rgba_pixels": 498
+    }
+  },
+  {
+    "glyph": "E",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999787007,
+      "changed_binary_pixels": 5,
+      "changed_rgba_pixels": 531
+    }
+  },
+  {
+    "glyph": "F",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999963078,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 192
+    }
+  },
+  {
+    "glyph": "G",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999972667,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 104
+    }
+  },
+  {
+    "glyph": "H",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999938746,
+      "changed_binary_pixels": 2,
+      "changed_rgba_pixels": 316
+    }
+  },
+  {
+    "glyph": "I",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999958465,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 182
+    }
+  },
+  {
+    "glyph": "J",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999954853,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 238
+    }
+  },
+  {
+    "glyph": "K",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999877575,
+      "changed_binary_pixels": 4,
+      "changed_rgba_pixels": 381
+    }
+  },
+  {
+    "glyph": "L",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 221
+    }
+  },
+  {
+    "glyph": "M",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999966816,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 371
+    }
+  },
+  {
+    "glyph": "N",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 83
+    }
+  },
+  {
+    "glyph": "O",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999962858,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 405
+    }
+  },
+  {
+    "glyph": "P",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999880311,
+      "changed_binary_pixels": 2,
+      "changed_rgba_pixels": 451
+    }
+  },
+  {
+    "glyph": "Q",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 92
+    }
+  },
+  {
+    "glyph": "R",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 207
+    }
+  },
+  {
+    "glyph": "S",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 164
+    }
+  },
+  {
+    "glyph": "T",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999971053,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 141
+    }
+  },
+  {
+    "glyph": "U",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 108
+    }
+  },
+  {
+    "glyph": "V",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999921581,
+      "changed_binary_pixels": 3,
+      "changed_rgba_pixels": 235
+    }
+  },
+  {
+    "glyph": "W",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999959465,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 134
+    }
+  },
+  {
+    "glyph": "X",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999971076,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 244
+    }
+  },
+  {
+    "glyph": "Y",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999890134,
+      "changed_binary_pixels": 4,
+      "changed_rgba_pixels": 189
+    }
+  },
+  {
+    "glyph": "Z",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 165
+    }
+  },
+  {
+    "glyph": "a",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999940565,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 338
+    }
+  },
+  {
+    "glyph": "b",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999971002,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 138
+    }
+  },
+  {
+    "glyph": "c",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999891454,
+      "changed_binary_pixels": 3,
+      "changed_rgba_pixels": 174
+    }
+  },
+  {
+    "glyph": "d",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 282
+    }
+  },
+  {
+    "glyph": "e",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.99985759,
+      "changed_binary_pixels": 3,
+      "changed_rgba_pixels": 427
+    }
+  },
+  {
+    "glyph": "f",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 117
+    }
+  },
+  {
+    "glyph": "g",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999943359,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 253
+    }
+  },
+  {
+    "glyph": "h",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999936265,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 233
+    }
+  },
+  {
+    "glyph": "i",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999943551,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 194
+    }
+  },
+  {
+    "glyph": "j",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 156
+    }
+  },
+  {
+    "glyph": "k",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 94
+    }
+  },
+  {
+    "glyph": "l",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999436302,
+      "changed_binary_pixels": 8,
+      "changed_rgba_pixels": 498
+    }
+  },
+  {
+    "glyph": "m",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999967825,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 244
+    }
+  },
+  {
+    "glyph": "n",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.99995505,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 157
+    }
+  },
+  {
+    "glyph": "o",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999960726,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 204
+    }
+  },
+  {
+    "glyph": "p",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999884279,
+      "changed_binary_pixels": 2,
+      "changed_rgba_pixels": 322
+    }
+  },
+  {
+    "glyph": "q",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 153
+    }
+  },
+  {
+    "glyph": "r",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.99997044,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 115
+    }
+  },
+  {
+    "glyph": "s",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999976932,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 285
+    }
+  },
+  {
+    "glyph": "t",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999891646,
+      "changed_binary_pixels": 3,
+      "changed_rgba_pixels": 64
+    }
+  },
+  {
+    "glyph": "u",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999961784,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 301
+    }
+  },
+  {
+    "glyph": "v",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999961266,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 182
+    }
+  },
+  {
+    "glyph": "w",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 81
+    }
+  },
+  {
+    "glyph": "x",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 108
+    }
+  },
+  {
+    "glyph": "y",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.99991574,
+      "changed_binary_pixels": 2,
+      "changed_rgba_pixels": 195
+    }
+  },
+  {
+    "glyph": "z",
+    "reference_parity": {
+      "iou": 1.0,
+      "changed_binary_pixels": 0,
+      "changed_rgba_pixels": 0
+    },
+    "sentence_vs_library": {
+      "iou": 0.999960336,
+      "changed_binary_pixels": 1,
+      "changed_rgba_pixels": 136
+    }
+  }
+]

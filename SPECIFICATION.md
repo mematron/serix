@@ -1,117 +1,47 @@
-# SERIX-MORPH-1.5
-## Normative vector text-folding profile
+# SERIX-MORPH-1.6-PARAM-MICRO-52
+Normative specification, 16 December 2026  
+Original SERIX concept and artwork: Jason German (Mematron)
 
-Jason German (Mematron) | Version 1.5 candidate
+## Scope and profile identity
 
-This profile is intentionally incompatible with SERIX 1.4 and radial SERIX 1.3. G16 is separate and unchanged. The following specification and the pinned `catalog.json` define the accepted vector structure. No installed font, external lookup of a message, network service, or hidden text is required. Both implementations use the same fixed vocabulary.
+MICRO-52 is the single-glyph precision-outline branch for all 52 case-sensitive Original Library slots (A through Z and a through z). The Original Library remains immutable. Profile identifiers are `SERIX-MORPH-1.6-PARAM-MICRO-52-A`, `...-B`, through `...-z`. The suffix denotes a font slot, not a Latin letter shape. The 52 marker also separates the revised framing from the earlier A-only MICRO format. Those two encodings are intentionally incompatible. The profile is classical exact-vector encoding, not encryption, authentication, compression, or a G16 program.
 
-### 1. Input and integrity
+One encoded writing is a single filled SVG path preserving all of that Library glyph's original contour subpaths. Additional endpoints lie on exact rational subdivisions of original line/quadratic segments before their microscopic displacements. There are no rings, extra paths, hidden text fields, glyph tiles or chains. The tag selects the immutable reference profile and contains no payload bytes.
 
-Accept 1 through 65,536 bytes of strictly valid UTF-8. No Unicode normalization, trimming, translation, dictionary, or compression. All valid Unicode scalar values, control characters, whitespace and byte-order marks are preserved. Reject empty input, invalid UTF-8, overlong encodings and larger inputs. The HTML textarea normalizes typed/imported CR and CRLF for display; exact imported bytes are retained for recovered file download. Reject unpaired JavaScript UTF-16 surrogates at the text-entry interface.
+## Reference and calibration
 
-Append the standard CRC-32/ISO-HDLC of the original bytes as four unsigned big-endian bytes. Parameters: polynomial 0x04C11DB7 (reflected 0xEDB88320), initial and final XOR 0xFFFFFFFF, reflected input/output. Check value for ASCII 123456789 is 0xCBF43926. The resulting packet P contains 5 through 65,540 bytes. The four checksum bytes use exactly the same geometric vocabulary and tree as payload bytes. CRC-32 detects many accidental corruptions; it is neither encryption nor authentication.
+The supplied original catalog.json and ASCIISuperuser.ttf are byte-identical to the archived Original Library. Their SHA-256 hashes are in references.json and SHA256SUMS. build_references.py independently normalizes each source path to absolute M/L/Q/Z in y-down coordinates on a source lattice of eight ticks per font unit. H/V become L; nonzero implicit closing lines become explicit L before Z. No artwork is simplified or redrawn. The frozen references.json contains each calibrated path, contour count, control-polygon weight and fixed padded viewBox. All 52 normalized source outlines were compared with raw Library renders.
 
-### 2. Original shapes and byte states
+Let the source control polygon of each L or Q segment have positive integer L1 length w in source ticks, and W be their total. All 52 selected outlines have nonzero total weight, and there are no zero-weight individual segments. For N carriers, segment i is assigned floor(N*C_i/W)-floor(N*C_prev/W) inserted endpoints where C_i is cumulative weight. Subdivide that segment into p=k+1 equal parameter subintervals. The number of points assigned and their order depend on N and the immutable artwork, not on any metadata. Simpler glyphs receive more subdivisions per original segment at the same payload.
 
-Reference font: ASCIISuperuser.ttf, SHA-256 acf912f0658b864eb8857197376c7ff1090e86d5364c2e09d72176d070fc032e. All 52 outline definitions and their normalization transforms are derived from G16/glyphs.json, not the G16 executable masks. Shape identity is the exact pair of SVG path data and normalization transform in the catalog. Each path is centered at its original square center and scaled by 0.001, with y inverted. The 52 shapes are distinct as pinned records.
+For line A,B, the endpoint at parameter j/p is ((p-j)A+jB)/p. For quadratic A,B,C, the endpoint is ((p-j)^2 A+2j(p-j)B+j^2 C)/p^2. The exact subcurve control for subinterval j, r=j-1, v=p-r, is (v^2 A+2rvB+r^2 C+v(B-A)+r(C-B))/p^2. These are exact rational de Casteljau-equivalent subdivisions, computed using integer recurrence in both engines.
 
-Let K be ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz, indexed from zero. Let N be the ascending byte values 0..255 excluding the ASCII codes of K. A byte state is (outline, intrinsic angle, incoming-edge placement bit).
+Multiply each rational source coordinate by 125,000,000,000 to convert source ticks to 1e-12-font-unit ticks. Round the quotient to nearest integer, ties away from zero. Python uses arbitrary precision integers; JavaScript uses exact safe-integer recurrence where bounded and BigInt fallback for larger subdivisions, with BigInt rational rounding throughout. Output fixed coordinates fit JavaScript exact integer representation for all Library glyphs. No payload is decoded from the floating-point rendered image.
 
-- For i from 0 through 51, ASCII K[i] maps to (K[i], 0, i mod 2). N[i] maps to (K[i], 0, 1 minus i mod 2).
-- For j from 0 through 151, N[52+j] maps to (K[floor(j/2) mod 52], 72 times (1+floor(floor(j/2)/52)), j mod 2).
-- Every one of the 128 occupied outline/angle combinations has exactly two byte values. The leaf placement bit disambiguates them. The intrinsic rotation of ASCII letters is zero; enclosing branches may rotate them.
+## Frame and capacity
 
-Thus the leaf state and its physical placement together distinguish all 256 byte values. Placement contributes one nonredundant bit per packet byte. No semantic claim is made about which letter represents another byte. The byte assignment is a design convention.
+For nonempty valid UTF-8 D, construct this frame:
+- bytes 0..2: ASCII M52 discriminator.
+- byte 3: padding count p in 0..5.
+- bytes 4..11: big-endian CRC-64/ECMA-182 of D.
+- bytes 12 onwards: D followed by p zero bytes, chosen to make frame length divisible by 6.
 
-### 3. Balanced recursive fold
+The CRC polynomial is 0x42F0E1EBA9EA3693, init 0, xorout 0, nonreflected, check value 0x6C40DF5F0B497347 for ASCII 123456789. No fixed-size length field: derive message length from six times the recovered carrier count minus 12 and padding. No arbitrary point-count, SVG-size or payload cap in the codec. Empty input is rejected. Integer, string, memory and storage limits of actual runtimes still apply; this is not a claim of physically unlimited capacity.
 
-For P[a:z] of length n, if n=1 the node is a leaf. Otherwise split at m = a + ceil(n/2), with role 0 containing P[a:m] and role 1 containing P[m:z]. The encoder emits left then right; the decoder derives order from the geometry, not sibling order. At every internal node the left count equals the right count or is one larger. Maximum depth is 17 because ceil(log2(65,540)) = 17.
+For each of the N six-byte words, the first three bytes are an unsigned 24-bit big-endian x value, the last three an analogous y value. A scalar state v in 0..16,777,215 has displacement 2*v-16,777,215 integer ticks. Add these residuals to the reference endpoint of each subinterval j<p, in source contour/command order. All original terminal endpoints, M and Z commands, and computed Q controls are exact fixed guards, not extra independent data. There is no free geometric decoration.
 
-Select arrangement family f from the actual packet bytes in the node, including integrity bytes where present:
+N=ceil((L+12)/6) for L payload bytes; for a specified point budget N, net payload is at most 6N-12. Without a point budget, this is a capacity formula, not a maximum. The decoder counts commands minus the calibrated original command count and reconstructs the same exact plan. Read six-byte words from the residuals; every residual must be odd and within the specified range. Validate all fixed coordinates, frame discriminator, padding, CRC and strict UTF-8. Require all expected coordinates and contour commands, no additions or omissions.
 
-```text
-h = 2166136261
-for byte in P[a:z]:
-    h = ((h XOR byte) * 16777619) mod 2^32
-h = ((h XOR (h >> 16)) * 0x85EBCA6B) mod 2^32
-h = ((h XOR (h >> 13)) * 0xC2B2AE35) mod 2^32
-f = (h XOR (h >> 16)) AND 63
-```
+## Geometry and preservation
 
-All shifts are unsigned. This is a deterministic noncryptographic arrangement selector. The family is redundant because it is recalculated from the decoded bytes. Families may collide; they are not payload identifiers. Internal node arrangement is visible and content-dependent at every recursive level.
+Each axis has 2^24 distinguishable exact states at spacing 2e-12 font units, and each added point carries 48 bits (6 bytes). Maximum displacement relative to rounded reference is 0.000016777215 font units per axis. With half-tick reference rounding included, the maximum Euclidean deviation from the exact subdivided source control polygon is sqrt(2)*(16,777,215+0.5)*1e-12 = 0.000023726566 font units. Bernstein basis coefficients are nonnegative and sum to one, so this bound also applies to corresponding parameters on the curve. This is a geometric proximity bound, not a universal topology, pixel-identity or perceptual proof. At extreme densities, some source subdivision endpoints can approach or coincide, especially near stationary tangents; recovery depends on exact ordered path structure, not distinguishing spatially separate points at a given display resolution.
 
-### 4. Quantized edge transforms
+The supported SVG wrapper has fixed namespace, calibrated viewBox, width and height 1024, fill #cb963b, and exact profile tag, in the generated order. Exactly one self-closing path with d, no other attributes/elements. Absolute M/L/Q/Z; exactly 12 fractional decimal digits, canonical integer part, no negative zero. ASCII whitespace inside the path token stream and around the wrapper is permitted. Arbitrary equivalent vector reserialization is not guaranteed. The exact integer inverse proves injectivity of the supported serialized path structure; raster silhouettes and arbitrary equivalent geometric renderings need not be unique.
 
-The normative `catalog.json` has 64 families, each with two roles and two bit positions. Every table entry is a distinct **physical** similarity transform, not just a differently spelled string. Its tuple (translation x, translation y, rotation modulo 360, positive isotropic scale) uniquely identifies (family, role, bit). No identical numeric tuple occurs twice.
+### Fragility
 
-The encoder assigns an internal child bit 0 and a leaf child its byte state's bit. At each node use the same family for both edges, distinct roles. Its group carries this exact canonical SVG transform:
+A single tick change can make an axis off-grid. A legal-state alteration changes the recovered frame; integrity and structural checks reject the tested mutations. CRC-64 detects nonzero contiguous bursts up to 64 bits within the checked payload (a 48-bit carrier word); broader coordinated changes can collide or be intentionally valid re-encodings. CRC is not authentication or error correction. Rounding, ordinary SVG editing or optimization, tracing, simplifying, deletion, or converting to pixels can destroy the data even if the glyph looks the same. Rasterizing/printing/scanning does not preserve the required exact ordered numerical path. Retain the original SVG bytes; lossless archive/extraction is acceptable. The supported decoder cannot reconstruct from the rendered image.
 
-```text
-translate(tx ty) rotate(angle) scale(s)
-```
+## Demonstrated capacity versus theoretical extension
 
-For reproducibility the table is generated by build_catalog.py. It contains eight base templates (coordinates in hundredths, angles in degrees):
-
-| Template | Role 0 (x,y,s,twist) | Role 1 (x,y,s,twist) |
-|---:|---|---|
-| 0 | (-40, -3, 76, -18) | (40, 3, 76, 18) |
-| 1 | (-27, -19, 82, 22) | (24, 15, 75, -24) |
-| 2 | (-37, 14, 84, -33) | (30, -10, 65, 27) |
-| 3 | (-30, -10, 65, 30) | (36, 17, 84, -29) |
-| 4 | (-16, -29, 77, -42) | (31, 22, 78, 39) |
-| 5 | (-32, 24, 74, 53) | (21, -28, 82, -48) |
-| 6 | (-42, -9, 68, -8) | (25, 7, 85, 11) |
-| 7 | (-23, 12, 85, 10) | (41, -19, 68, -13) |
-
-For family f, template = floor(f/8), direction d = f mod 8. The integer direction pairs (u,v) are (10,0), (7,7), (0,10), (-7,7), (-10,0), (-7,-7), (0,-10), (7,-7). For role r and bit b, from template (x,y,s,twist) compute:
-
-```text
-xx = x + (9 if role == 1 else -9) * b
-yy = y + 7*b
-tx = (xx*u - yy*v)*65 / 100000
-ty = (xx*v + yy*u)*65 / 100000
-angle = (45*d + twist) mod 360
-scale = s / 100
-```
-
-Coordinates are exact decimal fractions with trailing zeroes removed, zero spelled 0. All transforms are canonical strings from this finite table. The scaling factor 0.65 on the placement vectors brings branches closer together. The exported viewport is an invisible safety envelope, not a data carrier. All normalized and rotated font paths fit a circle of radius 0.72. Every permitted edge satisfies hypot(tx,ty) + 2.1*scale <= 2.1, so by induction all ink lies inside the root's radius-2.1 circle. The browser may visually crop the preview for inspection; the saved vector retains the canonical viewport.
-
-### 5. SVG grammar
-
-The encoder emits UTF-8 XML in the default namespace http://www.w3.org/2000/svg. No XML declarations, DTDs, comments, processing instructions, CDATA, scripts, styles, external references, metadata or other elements/attributes are allowed. A constant profile selector is allowed and contains no payload. Insignificant XML whitespace, attribute order, renamed internal IDs, and sibling reorderings are accepted. Equivalent but differently serialized transforms and outlines are not accepted. Use the literal catalog strings.
-
-```xml
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.1 -2.1 4.2 4.2"
-     width="1024" height="1024" fill="#cb963b"
-     data-serix="SERIX-MORPH-1.5">
-  <defs>
-    <path id="p0" d="CATALOG_PATH" transform="CATALOG_NORMALIZATION"/>
-    ...
-  </defs>
-  <g>
-    <!-- two child groups, recursively; comments not actually allowed -->
-  </g>
-</svg>
-```
-
-Exactly one defs and one root g. The root g has no attributes. Each nonroot g has exactly one transform attribute from the edge catalog. An internal group has two g children. A leaf g has exactly one use child with href="#local_id" and transform="rotate(0)", "rotate(72)" or "rotate(144)" as permitted by the byte table. No extra attributes or content. defs contains 1..52 unique catalog path records, each with exactly id, d and transform attributes. IDs match [A-Za-z_][A-Za-z0-9_-]{0,63}; every definition is used, no duplicate glyph identities, no unknown IDs, and no external URI. Encoder sorts used keys in ASCII order and names p0, p1, etc. This naming is not semantic. XML input is bounded to 24,000,000 UTF-8 bytes. The decoder permits a single default namespace declaration; it does not accept alternate namespaces or noncanonical XML syntax as general SVG.
-
-### 6. Reconstruction and validation
-
-1. Validate the root, namespace, profile, size, grammar, allowed catalog paths, and local references. Never display an unvalidated uploaded SVG as executable page content.
-2. At each pair identify each child's family, role and bit by the exact transform. Check that the families agree and roles are 0 and 1. Recurse role 0 then role 1.
-3. At each leaf identify the normalized outline by its referenced path record, then read its intrinsic rotation and incoming edge bit. Invert the table to recover exactly one byte.
-4. Check internal bit zero, balanced child counts, depth and byte count bounds. Recompute each family's selector from the reconstructed subtree bytes and compare it with both incoming child transforms.
-5. Verify all definitions are used. Separate the final four bytes, compare CRC, and validate payload UTF-8. Return the original bytes only if every condition succeeds.
-
-Decoding deliberately does not trust file name, SVG ID text, sibling order, any user-supplied checksum metadata, or original message. The browser's preview is generated from validated/reconstructed data.
-
-### 7. Injectivity and scope
-
-Define a valid geometry as the original labeled-by-transform nested vector tree with recognized outline identities and intrinsic angles. For each valid leaf the unique edge bit and outline/angle pair invert to exactly one byte. Each internal node has a unique role-0 child and role-1 child; by induction their uniquely reconstructed sequences concatenate to one ordered packet. Packet length fixes where CRC appears. Therefore if two inputs produce the same recoverable structure they have the same packet and identical original bytes. Deterministic encoding and this inverse establish byte-level injectivity over the profile domain. The arrangement selector need not itself be injective.
-
-A visual silhouette is a projection of that structure, not the structure itself. The inverse is not established from flattened paths, screenshot pixels, arbitrary affine changes, resaved SVG, or print. Occlusion, finite resolution and overlapping transformed paths can erase distinctions. Silhouette diversity is an empirical secondary criterion, not a proof that every visible outline is unique. No storage density or compression advantage, encryption, authentication, quantum operation, or G16 execution is claimed. A compliant folded object is a classical data representation, not a G16 program.
-
-### 8. Verification and archives
-
-Run build_catalog.py, build_studio.py --check, test_morphology.py, test_cross_engine.py, test_native_dom.py, test_browser.py and measure_silhouette.py as described in README.md. The original 1.4 and 1.3 decoders remain separate in legacy-1.4 and legacy-1.3. The old formats are not transparently converted. Use the appropriate old decoder to recover text and re-encode it to 1.5. G16 is unchanged and independently verified.
+See the per-glyph validation.csv and validation.json. Every glyph's tested payload is recorded with actual SVG byte size, carrier points, source segments, exact SHA-256, both engines' round-trip outcomes and sampled large-file damage tests. A higher successful load is a new demonstrated capacity, not a new profile cap. At increased density, practical memory, runtime, file size, geometric spacing and renderer limits still matter; the codec cannot promise recovery from infinitely precise physical shape. The 52-glyph suite is finite empirical evidence, not a proof for every larger load. No native binary glyph compression format has been implemented.

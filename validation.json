@@ -1,0 +1,4252 @@
+{
+  "summary": {
+    "glyphs": 52,
+    "large_payload_bytes_sum": 333446544,
+    "small_roundtrips_per_engine": 17368,
+    "large_roundtrips_per_engine": 52,
+    "small_rejections_per_engine": 200372,
+    "small_rejection_breakdown_per_engine": {
+      "command_deleted": 24572,
+      "coordinate_deleted": 79780,
+      "fixed_coordinate_mutated": 75620,
+      "contour_deleted": 1056,
+      "carrier_endpoint_deleted": 2080,
+      "carrier_axis_off_grid": 4160,
+      "carrier_axis_adjacent": 4160,
+      "carrier_axis_extreme": 4160,
+      "both_axes_mutated": 2080,
+      "whole_glyph_deleted": 208,
+      "round_to_3_decimals": 208,
+      "round_to_6_decimals": 208,
+      "wrong_carrier": 208,
+      "old_A_profile": 208,
+      "extra_metadata": 208,
+      "extra_path": 208,
+      "extra_transform": 208,
+      "truncated": 208,
+      "script": 208,
+      "precision_loss": 208,
+      "source_substitution": 208,
+      "fill_changed": 208
+    },
+    "max_rejections_per_engine": 156,
+    "formatting_positive_per_engine": 156,
+    "invalid_input_rejections_per_engine": 208,
+    "additional_A_9000000_intermediate": {
+      "glyph": "A",
+      "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-A",
+      "payload_bytes": 9000000,
+      "carrier_points": 1500002,
+      "payload_sha256": "e22a61556f3afd3607c951d14aa59628efc3d9263c4e8a94fcbda2009eaa64b3",
+      "min_chord_bound_font_units": 0.0013328104878229546,
+      "max_pieces_one_segment": 119132,
+      "coordinate_pairs": 2764803,
+      "python_fold_seconds": 6.2993,
+      "svg_bytes": 99347593,
+      "svg_sha256": "22c9dc074c2aa9d81d6342d75f7513ee98cbccc8909bcee95bdaa643004220ac",
+      "path_count": 1,
+      "contours": 7,
+      "python_unfold_seconds": 8.6578,
+      "python_damage_rejections": 3,
+      "javascript": {
+        "glyph": "A",
+        "payload_bytes": 9000000,
+        "svg_sha256": "22c9dc074c2aa9d81d6342d75f7513ee98cbccc8909bcee95bdaa643004220ac",
+        "svg_bytes": 99347593,
+        "fold_seconds": 4.921768839,
+        "unfold_seconds": 6.303458152999999,
+        "damage_cases": 3
+      }
+    },
+    "scalar_states_per_engine": 16777216,
+    "retained_maximum_samples": [
+      "A",
+      "R",
+      "l"
+    ],
+    "g16_regression": {
+      "unique_masks": 52,
+      "basis_tests": 6656,
+      "random_tests": 3328,
+      "letter_pairs": 676,
+      "short_programs": 18278,
+      "boundary_programs": 26,
+      "cross_engine_comparisons": 18304,
+      "order_sensitive_comparisons": 7021
+    }
+  },
+  "per_glyph": [
+    {
+      "large": {
+        "glyph": "A",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-A",
+        "payload_bytes": 12582900,
+        "carrier_points": 2097152,
+        "payload_sha256": "1b798b0c5cfc4022a668887a324b27b1bda0f45fab7110cdc5d311b90331ee7c",
+        "min_chord_bound_font_units": 0.0009533093818885066,
+        "max_pieces_one_segment": 166558,
+        "coordinate_pairs": 3865379,
+        "python_fold_seconds": 12.1283,
+        "svg_bytes": 138894482,
+        "svg_sha256": "998b0ea186b34bf130ea78451841ded848b459732f8367811dda68566c4a30fc",
+        "path_count": 1,
+        "contours": 7,
+        "python_unfold_seconds": 15.256,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "A",
+          "payload_bytes": 12582900,
+          "svg_sha256": "998b0ea186b34bf130ea78451841ded848b459732f8367811dda68566c4a30fc",
+          "svg_bytes": 138894482,
+          "fold_seconds": 9.083898342000001,
+          "unfold_seconds": 10.856506857000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "A",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 564,
+          "coordinate_deleted": 1834,
+          "fixed_coordinate_mutated": 1754,
+          "contour_deleted": 28,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4552,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4552,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "A",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999840166,
+          "changed_binary_pixels": 4,
+          "changed_rgba_pixels": 419
+        }
+      },
+      "max_visual": {
+        "iou": 0.99806478,
+        "changed_binary_pixels": 194,
+        "changed_rgba_pixels": 8953
+      }
+    },
+    {
+      "large": {
+        "glyph": "B",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-B",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "7d21013c16c3386492c663cfda4733f81933bc842acaff867ee0fa494d31a9a6",
+        "min_chord_bound_font_units": 0.001727073293980539,
+        "max_pieces_one_segment": 37542,
+        "coordinate_pairs": 1899379,
+        "python_fold_seconds": 4.1801,
+        "svg_bytes": 68423767,
+        "svg_sha256": "7d2194cddb69ce14ea3c6ceb16cc447230cd25abfec8ea987c06bb5c8a5a8119",
+        "path_count": 1,
+        "contours": 8,
+        "python_unfold_seconds": 5.9641,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "B",
+          "payload_bytes": 6291444,
+          "svg_sha256": "7d2194cddb69ce14ea3c6ceb16cc447230cd25abfec8ea987c06bb5c8a5a8119",
+          "svg_bytes": 68423767,
+          "fold_seconds": 3.5886310569999997,
+          "unfold_seconds": 4.200206484000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "B",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 512,
+          "coordinate_deleted": 1528,
+          "fixed_coordinate_mutated": 1448,
+          "contour_deleted": 32,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3892,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3892,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "B",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 202
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "C",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-C",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "50f28633ec601f55e39f947fdc3a990b77c97fe8266621f8d9e8ac1bf28b9905",
+        "min_chord_bound_font_units": 0.0006594131223211342,
+        "max_pieces_one_segment": 89058,
+        "coordinate_pairs": 1937523,
+        "python_fold_seconds": 3.8855,
+        "svg_bytes": 69494552,
+        "svg_sha256": "f80714ed1820ba3aa98534f56c4f2f2259da6895e58a014cd545b9961137bb29",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 5.5226,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "C",
+          "payload_bytes": 6291444,
+          "svg_sha256": "f80714ed1820ba3aa98534f56c4f2f2259da6895e58a014cd545b9961137bb29",
+          "svg_bytes": 69494552,
+          "fold_seconds": 3.1491567130000004,
+          "unfold_seconds": 4.472550649,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "C",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 368,
+          "coordinate_deleted": 1188,
+          "fixed_coordinate_mutated": 1108,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "contour_deleted": 20,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3056,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3056,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "C",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999921765,
+          "changed_binary_pixels": 2,
+          "changed_rgba_pixels": 184
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "D",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-D",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "20af4441607d16fefab3c544fb35e705e8fa4a76c2860c90732d3ad56e4bc2dc",
+        "min_chord_bound_font_units": 0.0012599253248640674,
+        "max_pieces_one_segment": 103599,
+        "coordinate_pairs": 1888623,
+        "python_fold_seconds": 4.0572,
+        "svg_bytes": 68034647,
+        "svg_sha256": "b1fc4c79c8e024ba0695d2e7b21952318efbb144732bc94f3462235f2db18932",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 5.9402,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "D",
+          "payload_bytes": 6291444,
+          "svg_sha256": "b1fc4c79c8e024ba0695d2e7b21952318efbb144732bc94f3462235f2db18932",
+          "svg_bytes": 68034647,
+          "fold_seconds": 3.359108226,
+          "unfold_seconds": 4.229281165000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "D",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 408,
+          "coordinate_deleted": 1336,
+          "fixed_coordinate_mutated": 1256,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3388,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3388,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "D",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999791254,
+          "changed_binary_pixels": 6,
+          "changed_rgba_pixels": 498
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "E",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-E",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "c2d9a4ee9da1cfe834aff5dde3528f69567d30f27cdd46c5a992a886a2faab44",
+        "min_chord_bound_font_units": 0.004015874351816961,
+        "max_pieces_one_segment": 58492,
+        "coordinate_pairs": 1970336,
+        "python_fold_seconds": 4.1648,
+        "svg_bytes": 70783473,
+        "svg_sha256": "cfc59571a8c80539e85337eda7273195f55cf3e16a7788ab0ae380c9e01fc637",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 5.6508,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "E",
+          "payload_bytes": 6291444,
+          "svg_sha256": "cfc59571a8c80539e85337eda7273195f55cf3e16a7788ab0ae380c9e01fc637",
+          "svg_bytes": 70783473,
+          "fold_seconds": 3.566543707,
+          "unfold_seconds": 4.390016467000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "E",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 288,
+          "coordinate_deleted": 896,
+          "fixed_coordinate_mutated": 816,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 2388,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 2388,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "E",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999787007,
+          "changed_binary_pixels": 5,
+          "changed_rgba_pixels": 531
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "F",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-F",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "6d9568aff8b0da5659174e212449a1b83744bde05a45e2e80e8b727c7f24b4d6",
+        "min_chord_bound_font_units": 0.0,
+        "max_pieces_one_segment": 53589,
+        "coordinate_pairs": 1971741,
+        "python_fold_seconds": 5.1447,
+        "svg_bytes": 70590116,
+        "svg_sha256": "2a762d3ddcc6cdfc7cf8a314033e346ba60babe124e5ed3a69b4c98d459b1b2e",
+        "path_count": 1,
+        "contours": 8,
+        "python_unfold_seconds": 6.3423,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "F",
+          "payload_bytes": 6291444,
+          "svg_sha256": "2a762d3ddcc6cdfc7cf8a314033e346ba60babe124e5ed3a69b4c98d459b1b2e",
+          "svg_bytes": 70590116,
+          "fold_seconds": 3.533959442,
+          "unfold_seconds": 4.272826037000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "F",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 628,
+          "coordinate_deleted": 2046,
+          "fixed_coordinate_mutated": 1966,
+          "contour_deleted": 32,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 5044,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 5044,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "F",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999963078,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 192
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "G",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-G",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "1a0daf56bed96cb0cfd3b26a18ab27f9ef9e55a140cdb6bd813a9f033a3d7d79",
+        "min_chord_bound_font_units": 0.0011089696627116998,
+        "max_pieces_one_segment": 34800,
+        "coordinate_pairs": 1929968,
+        "python_fold_seconds": 4.9588,
+        "svg_bytes": 69456823,
+        "svg_sha256": "24c5c29c1b3db759d33bbd8815ddf94171b7a0dc17d53115ecac42b2526980a5",
+        "path_count": 1,
+        "contours": 8,
+        "python_unfold_seconds": 5.9324,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "G",
+          "payload_bytes": 6291444,
+          "svg_sha256": "24c5c29c1b3db759d33bbd8815ddf94171b7a0dc17d53115ecac42b2526980a5",
+          "svg_bytes": 69456823,
+          "fold_seconds": 3.451179657,
+          "unfold_seconds": 4.3126480449999995,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "G",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 576,
+          "coordinate_deleted": 1836,
+          "fixed_coordinate_mutated": 1756,
+          "contour_deleted": 32,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4572,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4572,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "G",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999972667,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 104
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "H",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-H",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "13d98464f557057ffd6fbdaf83b0eba939360593f80088fceebfccca006b1b90",
+        "min_chord_bound_font_units": 0.002314134589811937,
+        "max_pieces_one_segment": 60695,
+        "coordinate_pairs": 2007425,
+        "python_fold_seconds": 5.4221,
+        "svg_bytes": 72031599,
+        "svg_sha256": "079c4f7292649903db7e08a33da74189d979cd57e346a846d395082e921c7a6c",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 6.1083,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "H",
+          "payload_bytes": 6291444,
+          "svg_sha256": "079c4f7292649903db7e08a33da74189d979cd57e346a846d395082e921c7a6c",
+          "svg_bytes": 72031599,
+          "fold_seconds": 3.3118100559999997,
+          "unfold_seconds": 4.384454976000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "H",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 428,
+          "coordinate_deleted": 1484,
+          "fixed_coordinate_mutated": 1404,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3704,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3704,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "H",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999938746,
+          "changed_binary_pixels": 2,
+          "changed_rgba_pixels": 316
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "I",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-I",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "644c35a640440a5dfa25df91300e01d35e372011b1a1d57f118b7ca572f2da1a",
+        "min_chord_bound_font_units": 0.0011228059138839014,
+        "max_pieces_one_segment": 50014,
+        "coordinate_pairs": 1868832,
+        "python_fold_seconds": 5.0289,
+        "svg_bytes": 67010350,
+        "svg_sha256": "e0a3ed144d5c83d2c2235cf9141973d5275fb7c86c84fee549e52421e26f8868",
+        "path_count": 1,
+        "contours": 6,
+        "python_unfold_seconds": 5.7458,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "I",
+          "payload_bytes": 6291444,
+          "svg_sha256": "e0a3ed144d5c83d2c2235cf9141973d5275fb7c86c84fee549e52421e26f8868",
+          "svg_bytes": 67010350,
+          "fold_seconds": 3.537938188,
+          "unfold_seconds": 4.108795307,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "I",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 564,
+          "coordinate_deleted": 1772,
+          "fixed_coordinate_mutated": 1692,
+          "contour_deleted": 24,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4424,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4424,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "I",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999958465,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 182
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "J",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-J",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "c2ae7f72fbb68b8caf6d52a93afb2f2fb10ab458876fbe7dca5a37da9f903551",
+        "min_chord_bound_font_units": 0.0007927070947284979,
+        "max_pieces_one_segment": 56211,
+        "coordinate_pairs": 1975693,
+        "python_fold_seconds": 4.7253,
+        "svg_bytes": 70996786,
+        "svg_sha256": "dda7f9d4070a4e4ef1527858239345c36d3e2d6ba8abc86a6764290ec2a2c089",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 5.7173,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "J",
+          "payload_bytes": 6291444,
+          "svg_sha256": "dda7f9d4070a4e4ef1527858239345c36d3e2d6ba8abc86a6764290ec2a2c089",
+          "svg_bytes": 70996786,
+          "fold_seconds": 3.101768098,
+          "unfold_seconds": 4.859607351,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "J",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 424,
+          "coordinate_deleted": 1416,
+          "fixed_coordinate_mutated": 1336,
+          "contour_deleted": 20,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3568,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3568,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "J",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999954853,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 238
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "K",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-K",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "cd36f86cf96c7a3ae3aea121566c2d7050b42644abd16f0598031ac48f8f4965",
+        "min_chord_bound_font_units": 0.0007044397818381633,
+        "max_pieces_one_segment": 55913,
+        "coordinate_pairs": 1855965,
+        "python_fold_seconds": 4.421,
+        "svg_bytes": 66671413,
+        "svg_sha256": "4623d4723d72b2f088896ed04fec9f94c6d8c7c01f8163f4e6a86051fcbf8861",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 6.7224,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "K",
+          "payload_bytes": 6291444,
+          "svg_sha256": "4623d4723d72b2f088896ed04fec9f94c6d8c7c01f8163f4e6a86051fcbf8861",
+          "svg_bytes": 66671413,
+          "fold_seconds": 4.899329875,
+          "unfold_seconds": 5.0607495469999995,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "K",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 412,
+          "coordinate_deleted": 1266,
+          "fixed_coordinate_mutated": 1186,
+          "contour_deleted": 20,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3256,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3256,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "K",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999877575,
+          "changed_binary_pixels": 4,
+          "changed_rgba_pixels": 381
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "L",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-L",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "fab8adb561bd65f7f0f5d8b370ce4a314e5a1276cac83f24efb93803abb66f1f",
+        "min_chord_bound_font_units": 0.0029217137391313796,
+        "max_pieces_one_segment": 103339,
+        "coordinate_pairs": 1968353,
+        "python_fold_seconds": 4.7152,
+        "svg_bytes": 70753999,
+        "svg_sha256": "f5af3fb963307ceb3749c2199650a93e3301b701d0911d0b27ddebfa8bfee5ed",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 7.2969,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "L",
+          "payload_bytes": 6291444,
+          "svg_sha256": "f5af3fb963307ceb3749c2199650a93e3301b701d0911d0b27ddebfa8bfee5ed",
+          "svg_bytes": 70753999,
+          "fold_seconds": 6.650211281999999,
+          "unfold_seconds": 4.876892042,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "L",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 256,
+          "coordinate_deleted": 772,
+          "fixed_coordinate_mutated": 692,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "contour_deleted": 16,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 2108,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 2108,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "L",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 221
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "M",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-M",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "ad3fe2e72707c7844bc56fb9d7b479cec2adb9619f3a23f285811e91a2bf3c62",
+        "min_chord_bound_font_units": 0.0010933502923470035,
+        "max_pieces_one_segment": 52410,
+        "coordinate_pairs": 2018592,
+        "python_fold_seconds": 4.8385,
+        "svg_bytes": 72047589,
+        "svg_sha256": "cd4e81f651bbe0edc8ba0542136e58454af667112f0800c6c19a2476c9378298",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 7.0015,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "M",
+          "payload_bytes": 6291444,
+          "svg_sha256": "cd4e81f651bbe0edc8ba0542136e58454af667112f0800c6c19a2476c9378298",
+          "svg_bytes": 72047589,
+          "fold_seconds": 5.795430657,
+          "unfold_seconds": 4.913346850999999,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "M",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 508,
+          "coordinate_deleted": 1774,
+          "fixed_coordinate_mutated": 1694,
+          "contour_deleted": 20,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4368,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4368,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "M",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999966816,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 371
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "N",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-N",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "65625baa4abbb99d03173b0b442f541ed273aad95b0a58a013868ca5ec30aa53",
+        "min_chord_bound_font_units": 0.0006284335572671661,
+        "max_pieces_one_segment": 43152,
+        "coordinate_pairs": 1917555,
+        "python_fold_seconds": 4.5956,
+        "svg_bytes": 68810090,
+        "svg_sha256": "fbbec41bfd8f0f49107d61c53599b0ecc0cbe9243eaa5d32c62ab4d60d65b4dd",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 7.2105,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "N",
+          "payload_bytes": 6291444,
+          "svg_sha256": "fbbec41bfd8f0f49107d61c53599b0ecc0cbe9243eaa5d32c62ab4d60d65b4dd",
+          "svg_bytes": 68810090,
+          "fold_seconds": 4.699606353999999,
+          "unfold_seconds": 4.798837638000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "N",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 456,
+          "coordinate_deleted": 1552,
+          "fixed_coordinate_mutated": 1472,
+          "contour_deleted": 20,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3872,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3872,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "N",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 83
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "O",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-O",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "bfc1055e4a77d29a0ff9e401a6580869873526f4b9e0f3ef599fb3c49a4c7f44",
+        "min_chord_bound_font_units": 0.001387009354627358,
+        "max_pieces_one_segment": 46867,
+        "coordinate_pairs": 1941730,
+        "python_fold_seconds": 7.2474,
+        "svg_bytes": 69800445,
+        "svg_sha256": "3c5e80338e0a62919e965f7a9f7509fe3ffda5c5a839aa0ebd570a6eae1fc5cd",
+        "path_count": 1,
+        "contours": 6,
+        "python_unfold_seconds": 7.087,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "O",
+          "payload_bytes": 6291444,
+          "svg_sha256": "3c5e80338e0a62919e965f7a9f7509fe3ffda5c5a839aa0ebd570a6eae1fc5cd",
+          "svg_bytes": 69800445,
+          "fold_seconds": 5.243489412,
+          "unfold_seconds": 5.842478292000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "O",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 508,
+          "coordinate_deleted": 1660,
+          "fixed_coordinate_mutated": 1580,
+          "contour_deleted": 24,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4144,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4144,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "O",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999962858,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 405
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "P",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-P",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "1277cde7a009cceaddab3ddd0506ecbe6948fd03051169ec518c431739e449f0",
+        "min_chord_bound_font_units": 0.000977198697068404,
+        "max_pieces_one_segment": 91535,
+        "coordinate_pairs": 1937124,
+        "python_fold_seconds": 5.8946,
+        "svg_bytes": 69455403,
+        "svg_sha256": "834bbe696b965c9e329d3cc5fd60b8b99f46ded44ff54616a2c9d55230eaa5bf",
+        "path_count": 1,
+        "contours": 3,
+        "python_unfold_seconds": 7.3939,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "P",
+          "payload_bytes": 6291444,
+          "svg_sha256": "834bbe696b965c9e329d3cc5fd60b8b99f46ded44ff54616a2c9d55230eaa5bf",
+          "svg_bytes": 69455403,
+          "fold_seconds": 4.527498122999999,
+          "unfold_seconds": 5.910688550999999,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "P",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 316,
+          "coordinate_deleted": 1048,
+          "fixed_coordinate_mutated": 968,
+          "contour_deleted": 12,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 2716,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 2716,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "P",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999880311,
+          "changed_binary_pixels": 2,
+          "changed_rgba_pixels": 451
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "Q",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-Q",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "4f1fe4ed1ba484decc3b8164e0f94b0c79ed27766c4c3d72b14bf5a8cfa91939",
+        "min_chord_bound_font_units": 0.0009727607977416067,
+        "max_pieces_one_segment": 58403,
+        "coordinate_pairs": 1955404,
+        "python_fold_seconds": 6.0972,
+        "svg_bytes": 70141921,
+        "svg_sha256": "4f97fc4211ad693b57dbd0a83b8de8b4ed4d76664e1864be84751435183c61a6",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 7.3682,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "Q",
+          "payload_bytes": 6291444,
+          "svg_sha256": "4f97fc4211ad693b57dbd0a83b8de8b4ed4d76664e1864be84751435183c61a6",
+          "svg_bytes": 70141921,
+          "fold_seconds": 5.490275448999999,
+          "unfold_seconds": 5.924061228,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "Q",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 424,
+          "coordinate_deleted": 1374,
+          "fixed_coordinate_mutated": 1294,
+          "contour_deleted": 20,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3484,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3484,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "Q",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 92
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "R",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-R",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "1c2fd569526e055c5692b960f66ed545051070196c70e416b3a4c997fe24bf92",
+        "min_chord_bound_font_units": 0.00017810132389309177,
+        "max_pieces_one_segment": 35090,
+        "coordinate_pairs": 1863768,
+        "python_fold_seconds": 5.3434,
+        "svg_bytes": 67115582,
+        "svg_sha256": "ea556172e6b44bf9e48c07bc4b3640b2e8d8881064dc2b899b33bebf61c10df4",
+        "path_count": 1,
+        "contours": 6,
+        "python_unfold_seconds": 7.4078,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "R",
+          "payload_bytes": 6291444,
+          "svg_sha256": "ea556172e6b44bf9e48c07bc4b3640b2e8d8881064dc2b899b33bebf61c10df4",
+          "svg_bytes": 67115582,
+          "fold_seconds": 3.582636902,
+          "unfold_seconds": 5.647894298,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "R",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 756,
+          "coordinate_deleted": 2448,
+          "fixed_coordinate_mutated": 2368,
+          "contour_deleted": 24,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 5968,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 5968,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "R",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 207
+        }
+      },
+      "max_visual": {
+        "iou": 0.998280727,
+        "changed_binary_pixels": 262,
+        "changed_rgba_pixels": 10821
+      }
+    },
+    {
+      "large": {
+        "glyph": "S",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-S",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "8264ef7c1c83341af1371ceb5eec3706770df977e6320417a1dd0776271c6677",
+        "min_chord_bound_font_units": 0.0021753750145926546,
+        "max_pieces_one_segment": 61229,
+        "coordinate_pairs": 1931537,
+        "python_fold_seconds": 6.9057,
+        "svg_bytes": 69246315,
+        "svg_sha256": "ddaccf90fc5f84fb1657ba4d750d169f8806f9cf219436aac59eb7b14ac5abd9",
+        "path_count": 1,
+        "contours": 7,
+        "python_unfold_seconds": 6.6347,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "S",
+          "payload_bytes": 6291444,
+          "svg_sha256": "ddaccf90fc5f84fb1657ba4d750d169f8806f9cf219436aac59eb7b14ac5abd9",
+          "svg_bytes": 69246315,
+          "fold_seconds": 3.893387059,
+          "unfold_seconds": 5.665967773,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "S",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 484,
+          "coordinate_deleted": 1562,
+          "fixed_coordinate_mutated": 1482,
+          "contour_deleted": 28,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3928,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3928,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "S",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 164
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "T",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-T",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "5c00878fcd0d63686c40b4c4833903dd3afcdf385762744de406897b28e5b852",
+        "min_chord_bound_font_units": 0.0006212227376995805,
+        "max_pieces_one_segment": 34137,
+        "coordinate_pairs": 1897578,
+        "python_fold_seconds": 6.1687,
+        "svg_bytes": 68092341,
+        "svg_sha256": "7592643bd9d78cc587efc7df3611fb9bdafd8fb963b9b79566433f58e7beaa06",
+        "path_count": 1,
+        "contours": 10,
+        "python_unfold_seconds": 7.5058,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "T",
+          "payload_bytes": 6291444,
+          "svg_sha256": "7592643bd9d78cc587efc7df3611fb9bdafd8fb963b9b79566433f58e7beaa06",
+          "svg_bytes": 68092341,
+          "fold_seconds": 4.650967947,
+          "unfold_seconds": 6.591347739000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "T",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 708,
+          "coordinate_deleted": 2204,
+          "fixed_coordinate_mutated": 2124,
+          "contour_deleted": 40,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 5448,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 5448,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "T",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999971053,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 141
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "U",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-U",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "b6d120d63913e27399df2ecbe41a299f8f9d5c64c42c55f400d68fd1f4c15ec5",
+        "min_chord_bound_font_units": 0.0012584143166825398,
+        "max_pieces_one_segment": 38631,
+        "coordinate_pairs": 1945458,
+        "python_fold_seconds": 7.0058,
+        "svg_bytes": 69944713,
+        "svg_sha256": "05d16a44dbb75ff67fa4d9f84df64622d1d1d72a62bd98dab3766b5bf4cf494c",
+        "path_count": 1,
+        "contours": 7,
+        "python_unfold_seconds": 7.2109,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "U",
+          "payload_bytes": 6291444,
+          "svg_sha256": "05d16a44dbb75ff67fa4d9f84df64622d1d1d72a62bd98dab3766b5bf4cf494c",
+          "svg_bytes": 69944713,
+          "fold_seconds": 5.0289932660000005,
+          "unfold_seconds": 5.453921477000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "U",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 492,
+          "coordinate_deleted": 1596,
+          "fixed_coordinate_mutated": 1516,
+          "contour_deleted": 28,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4004,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4004,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "U",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 108
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "V",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-V",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "0f5d47052253722399c0c5ee47b481fb55cb9f4ac24bb0e33ad60db1e13b1484",
+        "min_chord_bound_font_units": 0.0012779038214214714,
+        "max_pieces_one_segment": 44708,
+        "coordinate_pairs": 1950680,
+        "python_fold_seconds": 7.1189,
+        "svg_bytes": 69883644,
+        "svg_sha256": "f666730b95e29647a65d182dbb11c7998dcf10e14f9d29bc162f3aa09a6e099c",
+        "path_count": 1,
+        "contours": 9,
+        "python_unfold_seconds": 8.2218,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "V",
+          "payload_bytes": 6291444,
+          "svg_sha256": "f666730b95e29647a65d182dbb11c7998dcf10e14f9d29bc162f3aa09a6e099c",
+          "svg_bytes": 69883644,
+          "fold_seconds": 4.538534543,
+          "unfold_seconds": 4.6390217840000005,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "V",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 648,
+          "coordinate_deleted": 2086,
+          "fixed_coordinate_mutated": 2006,
+          "contour_deleted": 36,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 5148,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 5148,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "V",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999921581,
+          "changed_binary_pixels": 3,
+          "changed_rgba_pixels": 235
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "W",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-W",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "661f7d913cfb2db10f77824b1b386d4c3aa338f0d54eacd3939c632b6124b7bf",
+        "min_chord_bound_font_units": 0.0004192642367823055,
+        "max_pieces_one_segment": 54153,
+        "coordinate_pairs": 1929971,
+        "python_fold_seconds": 6.4011,
+        "svg_bytes": 69394733,
+        "svg_sha256": "26e035a1dcf588bfaca5ad642ea3b6c3a04a6888fe9ec0423af9f125b41126ad",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 7.4928,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "W",
+          "payload_bytes": 6291444,
+          "svg_sha256": "26e035a1dcf588bfaca5ad642ea3b6c3a04a6888fe9ec0423af9f125b41126ad",
+          "svg_bytes": 69394733,
+          "fold_seconds": 4.114686441,
+          "unfold_seconds": 4.809422204999999,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "W",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 684,
+          "coordinate_deleted": 2354,
+          "fixed_coordinate_mutated": 2274,
+          "contour_deleted": 20,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 5704,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 5704,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "W",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999959465,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 134
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "X",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-X",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "eb904d49cb3ceee44fcc276c682846b198a9231010a13a394349513285cc9651",
+        "min_chord_bound_font_units": 0.0007622729969268476,
+        "max_pieces_one_segment": 49688,
+        "coordinate_pairs": 1846863,
+        "python_fold_seconds": 6.6421,
+        "svg_bytes": 66263828,
+        "svg_sha256": "cffc666bfe688ce3335db66b8c2c28e173e4fe2964e9a62e3ac6a030cb644f4c",
+        "path_count": 1,
+        "contours": 7,
+        "python_unfold_seconds": 8.0808,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "X",
+          "payload_bytes": 6291444,
+          "svg_sha256": "cffc666bfe688ce3335db66b8c2c28e173e4fe2964e9a62e3ac6a030cb644f4c",
+          "svg_bytes": 66263828,
+          "fold_seconds": 4.09385542,
+          "unfold_seconds": 5.111802713,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "X",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 528,
+          "coordinate_deleted": 1608,
+          "fixed_coordinate_mutated": 1528,
+          "contour_deleted": 28,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4064,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4064,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "X",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999971076,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 244
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "Y",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-Y",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "ec4dd0cee79deb1095827b9a9e22e6c3525899ed40fdc78f9f6d73fa4c08091f",
+        "min_chord_bound_font_units": 0.00047996160307175426,
+        "max_pieces_one_segment": 42635,
+        "coordinate_pairs": 1926683,
+        "python_fold_seconds": 5.8129,
+        "svg_bytes": 69233458,
+        "svg_sha256": "db1a2a5a33130086f9db275cc8a37a731f46ce397b59f86c8bd6d440d63df41e",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 6.2127,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "Y",
+          "payload_bytes": 6291444,
+          "svg_sha256": "db1a2a5a33130086f9db275cc8a37a731f46ce397b59f86c8bd6d440d63df41e",
+          "svg_bytes": 69233458,
+          "fold_seconds": 4.859239287,
+          "unfold_seconds": 5.60432535,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "Y",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 500,
+          "coordinate_deleted": 1652,
+          "fixed_coordinate_mutated": 1572,
+          "contour_deleted": 20,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4116,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4116,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "Y",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999890134,
+          "changed_binary_pixels": 4,
+          "changed_rgba_pixels": 189
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "Z",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-Z",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "ca714947729885491cb291c37a6569b55ad33c790f085263a22a34c40316592c",
+        "min_chord_bound_font_units": 0.0006326852875432666,
+        "max_pieces_one_segment": 52475,
+        "coordinate_pairs": 1918635,
+        "python_fold_seconds": 5.9555,
+        "svg_bytes": 68861244,
+        "svg_sha256": "9b2bde507a544332fd596bc973e05414a310cfeb44285cd706b2e624f0e4be32",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 6.7032,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "Z",
+          "payload_bytes": 6291444,
+          "svg_sha256": "9b2bde507a544332fd596bc973e05414a310cfeb44285cd706b2e624f0e4be32",
+          "svg_bytes": 68861244,
+          "fold_seconds": 3.150078721,
+          "unfold_seconds": 5.159443301000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "Z",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 460,
+          "coordinate_deleted": 1486,
+          "fixed_coordinate_mutated": 1406,
+          "contour_deleted": 20,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3744,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3744,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "Z",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 165
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "a",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-a",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "4a6a6441cc92c2c9f4da5af5f5e42db71292cf1562d68a65c09656b0700fe1df",
+        "min_chord_bound_font_units": 0.0016325646154715433,
+        "max_pieces_one_segment": 58836,
+        "coordinate_pairs": 1976505,
+        "python_fold_seconds": 5.5865,
+        "svg_bytes": 70126725,
+        "svg_sha256": "544fd5f0aed50730346fd3c7084f3dda634d64111be55f1ea8267789e7ca2f69",
+        "path_count": 1,
+        "contours": 2,
+        "python_unfold_seconds": 6.4522,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "a",
+          "payload_bytes": 6291444,
+          "svg_sha256": "544fd5f0aed50730346fd3c7084f3dda634d64111be55f1ea8267789e7ca2f69",
+          "svg_bytes": 70126725,
+          "fold_seconds": 3.879391835,
+          "unfold_seconds": 5.314801457000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "a",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 320,
+          "coordinate_deleted": 1100,
+          "fixed_coordinate_mutated": 1020,
+          "contour_deleted": 8,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 2820,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 2820,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "a",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999940565,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 338
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "b",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-b",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "a3149b81af6e833139a2ff11ab78ded44c5c02cd9fc1e69d65f3bdb3d9a63e5f",
+        "min_chord_bound_font_units": 0.0009428090415820633,
+        "max_pieces_one_segment": 28551,
+        "coordinate_pairs": 1981737,
+        "python_fold_seconds": 5.8159,
+        "svg_bytes": 70746075,
+        "svg_sha256": "a00530b175a6c8851bf7f6b7816d29b1b20598f5e9c9ec24c5490bde4324df22",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 5.9694,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "b",
+          "payload_bytes": 6291444,
+          "svg_sha256": "a00530b175a6c8851bf7f6b7816d29b1b20598f5e9c9ec24c5490bde4324df22",
+          "svg_bytes": 70746075,
+          "fold_seconds": 3.9637568809999997,
+          "unfold_seconds": 5.204032376000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "b",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 464,
+          "coordinate_deleted": 1584,
+          "fixed_coordinate_mutated": 1504,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3940,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3940,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "b",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999971002,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 138
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "c",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-c",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "b89d59fbc21044faa9473426cdb340e515f93ea0dc178cf758abd0b97cc92814",
+        "min_chord_bound_font_units": 0.0010562437305147803,
+        "max_pieces_one_segment": 56239,
+        "coordinate_pairs": 1881601,
+        "python_fold_seconds": 5.0359,
+        "svg_bytes": 67352511,
+        "svg_sha256": "00989d8982384c8b7f4e7b1b88ada71853467c6c83b40b1c24b74717c2acc3af",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 7.0449,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "c",
+          "payload_bytes": 6291444,
+          "svg_sha256": "00989d8982384c8b7f4e7b1b88ada71853467c6c83b40b1c24b74717c2acc3af",
+          "svg_bytes": 67352511,
+          "fold_seconds": 4.490635541,
+          "unfold_seconds": 4.568816569,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "c",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 372,
+          "coordinate_deleted": 1182,
+          "fixed_coordinate_mutated": 1102,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3044,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3044,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "c",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999891454,
+          "changed_binary_pixels": 3,
+          "changed_rgba_pixels": 174
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "d",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-d",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "947bc2e0f57207435dea5f302b147013edd3d4e7c9d5d4d32dc44e39182bde1d",
+        "min_chord_bound_font_units": 0.0013559688574266825,
+        "max_pieces_one_segment": 40158,
+        "coordinate_pairs": 1897636,
+        "python_fold_seconds": 5.0624,
+        "svg_bytes": 68029451,
+        "svg_sha256": "e2405201fef7803083362a92147dd391cc68fa3de17f3172005d86918f6b78bf",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 6.2898,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "d",
+          "payload_bytes": 6291444,
+          "svg_sha256": "e2405201fef7803083362a92147dd391cc68fa3de17f3172005d86918f6b78bf",
+          "svg_bytes": 68029451,
+          "fold_seconds": 3.8243932099999998,
+          "unfold_seconds": 4.769856828,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "d",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 432,
+          "coordinate_deleted": 1340,
+          "fixed_coordinate_mutated": 1260,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3420,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3420,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "d",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 282
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "e",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-e",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "09333e3b28af8685000dee632b1223bdab16a17ea1c7786e84a1ecff9b2162ad",
+        "min_chord_bound_font_units": 0.002265883464329577,
+        "max_pieces_one_segment": 82384,
+        "coordinate_pairs": 1848947,
+        "python_fold_seconds": 4.9533,
+        "svg_bytes": 66133435,
+        "svg_sha256": "006794747e66db499596572edc459de3e7cb2ea6be1275120ba0fcaa341cf09b",
+        "path_count": 1,
+        "contours": 1,
+        "python_unfold_seconds": 6.0036,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "e",
+          "payload_bytes": 6291444,
+          "svg_sha256": "006794747e66db499596572edc459de3e7cb2ea6be1275120ba0fcaa341cf09b",
+          "svg_bytes": 66133435,
+          "fold_seconds": 3.6884978339999996,
+          "unfold_seconds": 4.527305994999999,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "e",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 232,
+          "coordinate_deleted": 730,
+          "fixed_coordinate_mutated": 650,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "contour_deleted": 4,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 1988,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 1988,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "e",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.99985759,
+          "changed_binary_pixels": 3,
+          "changed_rgba_pixels": 427
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "f",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-f",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "e4bf1aab11f38679d9332bed9b623f7529f87613ffac137ae44a87b30fc07413",
+        "min_chord_bound_font_units": 0.0,
+        "max_pieces_one_segment": 50822,
+        "coordinate_pairs": 1940206,
+        "python_fold_seconds": 5.3258,
+        "svg_bytes": 68987915,
+        "svg_sha256": "b67ec13fe5ffa0b57a61a7c8354cab8df53483675fc62b81c777d4954277202f",
+        "path_count": 1,
+        "contours": 6,
+        "python_unfold_seconds": 5.8281,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "f",
+          "payload_bytes": 6291444,
+          "svg_sha256": "b67ec13fe5ffa0b57a61a7c8354cab8df53483675fc62b81c777d4954277202f",
+          "svg_bytes": 68987915,
+          "fold_seconds": 3.4102347760000002,
+          "unfold_seconds": 4.350405799,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "f",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 492,
+          "coordinate_deleted": 1588,
+          "fixed_coordinate_mutated": 1508,
+          "contour_deleted": 24,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3984,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3984,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "f",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 117
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "g",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-g",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "5647fa80b6c8a150c5373425aff5561bfa9b287eeb99b3b36cde3de07c405076",
+        "min_chord_bound_font_units": 0.0010762331838565023,
+        "max_pieces_one_segment": 68725,
+        "coordinate_pairs": 1962803,
+        "python_fold_seconds": 5.139,
+        "svg_bytes": 69761741,
+        "svg_sha256": "57dfcf447a17540f31c1761500af202b3fa1a97c0eff6dcad3240f50615b240c",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 5.5484,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "g",
+          "payload_bytes": 6291444,
+          "svg_sha256": "57dfcf447a17540f31c1761500af202b3fa1a97c0eff6dcad3240f50615b240c",
+          "svg_bytes": 69761741,
+          "fold_seconds": 3.779384997,
+          "unfold_seconds": 4.8374452119999996,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "g",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 516,
+          "coordinate_deleted": 1734,
+          "fixed_coordinate_mutated": 1654,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4292,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4292,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "g",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999943359,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 253
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "h",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-h",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "2f8d40904e9593ce537ddbda7bd63f41abde90887fe00cdac7dcca5b343c92a0",
+        "min_chord_bound_font_units": 0.0017148072422231934,
+        "max_pieces_one_segment": 56150,
+        "coordinate_pairs": 1817665,
+        "python_fold_seconds": 4.8554,
+        "svg_bytes": 64863988,
+        "svg_sha256": "428761a851b573b91abdbf7fc0fe4b5006bdb90222532bf062faed1c508c9cc1",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 5.1516,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "h",
+          "payload_bytes": 6291444,
+          "svg_sha256": "428761a851b573b91abdbf7fc0fe4b5006bdb90222532bf062faed1c508c9cc1",
+          "svg_bytes": 64863988,
+          "fold_seconds": 2.994864012,
+          "unfold_seconds": 3.9359383719999994,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "h",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 508,
+          "coordinate_deleted": 1592,
+          "fixed_coordinate_mutated": 1512,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "contour_deleted": 20,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4004,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4004,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "h",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999936265,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 233
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "i",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-i",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "76b33e20b08b879c4f9d03f2825fe8fafca89f2d9088440e166e19cf9005c94a",
+        "min_chord_bound_font_units": 0.0012173371431464552,
+        "max_pieces_one_segment": 39328,
+        "coordinate_pairs": 1970057,
+        "python_fold_seconds": 4.8623,
+        "svg_bytes": 70095799,
+        "svg_sha256": "9d76e4d6b48e895e376b6a50202e4d45d751ab37e2b5988e548b9fe34dc53786",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 7.1899,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "i",
+          "payload_bytes": 6291444,
+          "svg_sha256": "9d76e4d6b48e895e376b6a50202e4d45d751ab37e2b5988e548b9fe34dc53786",
+          "svg_bytes": 70095799,
+          "fold_seconds": 3.283368033,
+          "unfold_seconds": 4.317802158,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "i",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 376,
+          "coordinate_deleted": 1256,
+          "fixed_coordinate_mutated": 1176,
+          "contour_deleted": 20,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3200,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3200,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "i",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999943551,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 194
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "j",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-j",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "2e430c65d560cbb644787c3b9a445854fff5de56247396b1c8c298ff7a1b47c3",
+        "min_chord_bound_font_units": 0.0013201320132013201,
+        "max_pieces_one_segment": 53580,
+        "coordinate_pairs": 2001505,
+        "python_fold_seconds": 5.0762,
+        "svg_bytes": 71225911,
+        "svg_sha256": "ab6e18b091c695c69b4a2c0f6f3b7cc933e0a63360cfedafec2dd903f4cf7ce3",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 5.8263,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "j",
+          "payload_bytes": 6291444,
+          "svg_sha256": "ab6e18b091c695c69b4a2c0f6f3b7cc933e0a63360cfedafec2dd903f4cf7ce3",
+          "svg_bytes": 71225911,
+          "fold_seconds": 3.025734951,
+          "unfold_seconds": 4.865654823999999,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "j",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 432,
+          "coordinate_deleted": 1424,
+          "fixed_coordinate_mutated": 1344,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3588,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3588,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "j",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 156
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "k",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-k",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "da8a6b91cd35567d36b3aa207860f2a876a952b349850b9e203a54fc13115cdf",
+        "min_chord_bound_font_units": 0.0004202563563773902,
+        "max_pieces_one_segment": 39451,
+        "coordinate_pairs": 1823975,
+        "python_fold_seconds": 4.916,
+        "svg_bytes": 64797277,
+        "svg_sha256": "da5cb7a4984fd05e50bdebdb0d1c4e111c872208eaaf108e733e8bac24ebc44b",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 6.2307,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "k",
+          "payload_bytes": 6291444,
+          "svg_sha256": "da5cb7a4984fd05e50bdebdb0d1c4e111c872208eaaf108e733e8bac24ebc44b",
+          "svg_bytes": 64797277,
+          "fold_seconds": 2.738307683,
+          "unfold_seconds": 4.708771615,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "k",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 544,
+          "coordinate_deleted": 1790,
+          "fixed_coordinate_mutated": 1710,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4432,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4432,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "k",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 94
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "l",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-l",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "c9c9011e769c13b32f72c17612e450bd0b47857b2b5f726f83ff95efc9da48d9",
+        "min_chord_bound_font_units": 0.0027943658690521987,
+        "max_pieces_one_segment": 165268,
+        "coordinate_pairs": 1944723,
+        "python_fold_seconds": 4.5926,
+        "svg_bytes": 68985715,
+        "svg_sha256": "cd16c2ec52a3be4c351c941cf507d253c4d88ace7551d640b334f87677258eea",
+        "path_count": 1,
+        "contours": 2,
+        "python_unfold_seconds": 5.777,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "l",
+          "payload_bytes": 6291444,
+          "svg_sha256": "cd16c2ec52a3be4c351c941cf507d253c4d88ace7551d640b334f87677258eea",
+          "svg_bytes": 68985715,
+          "fold_seconds": 3.657984797,
+          "unfold_seconds": 5.117690085,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "l",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 192,
+          "coordinate_deleted": 626,
+          "fixed_coordinate_mutated": 546,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "contour_deleted": 8,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 1744,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 1744,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "l",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999436302,
+          "changed_binary_pixels": 8,
+          "changed_rgba_pixels": 498
+        }
+      },
+      "max_visual": {
+        "iou": 0.997492495,
+        "changed_binary_pixels": 142,
+        "changed_rgba_pixels": 5239
+      }
+    },
+    {
+      "large": {
+        "glyph": "m",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-m",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "eb9ca568a3f63741e96ef4807588079f03111c02727d689209be8d3e5292be36",
+        "min_chord_bound_font_units": 0.002210542907319266,
+        "max_pieces_one_segment": 47281,
+        "coordinate_pairs": 2008882,
+        "python_fold_seconds": 4.8371,
+        "svg_bytes": 71590861,
+        "svg_sha256": "b9d7096460fedccea2dc8b8cb6d5321488b203b912d87cfe8f386a1af8859da0",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 6.1625,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "m",
+          "payload_bytes": 6291444,
+          "svg_sha256": "b9d7096460fedccea2dc8b8cb6d5321488b203b912d87cfe8f386a1af8859da0",
+          "svg_bytes": 71590861,
+          "fold_seconds": 3.618244633,
+          "unfold_seconds": 5.082213651,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "m",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 360,
+          "coordinate_deleted": 1236,
+          "fixed_coordinate_mutated": 1156,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3140,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3140,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "m",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999967825,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 244
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "n",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-n",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "b6728846c2968afaa8e4030ea442fc0d40a0a75a18e01f52777b04778e31bb30",
+        "min_chord_bound_font_units": 0.00032562683165092806,
+        "max_pieces_one_segment": 42645,
+        "coordinate_pairs": 1876372,
+        "python_fold_seconds": 4.2287,
+        "svg_bytes": 66762793,
+        "svg_sha256": "d016a950e891308d470ada9aa2a57f8dd8c429dc457b00d47f9d4c5dda73271f",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 5.7734,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "n",
+          "payload_bytes": 6291444,
+          "svg_sha256": "d016a950e891308d470ada9aa2a57f8dd8c429dc457b00d47f9d4c5dda73271f",
+          "svg_bytes": 66762793,
+          "fold_seconds": 3.080794857,
+          "unfold_seconds": 4.153755655,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "n",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 468,
+          "coordinate_deleted": 1500,
+          "fixed_coordinate_mutated": 1420,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "contour_deleted": 16,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3776,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3776,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "n",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.99995505,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 157
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "o",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-o",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "0237f242c59b4d6949d707335df5db3b87634f85b76158b8ee0b213478e9c84f",
+        "min_chord_bound_font_units": 0.0016515398369416035,
+        "max_pieces_one_segment": 90133,
+        "coordinate_pairs": 1971352,
+        "python_fold_seconds": 4.6359,
+        "svg_bytes": 70090609,
+        "svg_sha256": "df963540ffda20d772caa2da6def76c5d6d06932ce420840ce1d9368378bc58b",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 5.9352,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "o",
+          "payload_bytes": 6291444,
+          "svg_sha256": "df963540ffda20d772caa2da6def76c5d6d06932ce420840ce1d9368378bc58b",
+          "svg_bytes": 70090609,
+          "fold_seconds": 3.094787084,
+          "unfold_seconds": 4.4072076,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "o",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 372,
+          "coordinate_deleted": 1238,
+          "fixed_coordinate_mutated": 1158,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3156,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3156,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "o",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999960726,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 204
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "p",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-p",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "9a1383e37422a1120e236a0c107a845dbac5c2493dbdc7e81a737f59cbb7e49d",
+        "min_chord_bound_font_units": 0.0004811161895597787,
+        "max_pieces_one_segment": 56463,
+        "coordinate_pairs": 1914030,
+        "python_fold_seconds": 4.8881,
+        "svg_bytes": 67273324,
+        "svg_sha256": "178166e72ee933f7bb406c9fdffb098afd52ce63786331e4438edc1cdb1aeca7",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 5.658,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "p",
+          "payload_bytes": 6291444,
+          "svg_sha256": "178166e72ee933f7bb406c9fdffb098afd52ce63786331e4438edc1cdb1aeca7",
+          "svg_bytes": 67273324,
+          "fold_seconds": 3.029731451,
+          "unfold_seconds": 4.131026576,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "p",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 508,
+          "coordinate_deleted": 1706,
+          "fixed_coordinate_mutated": 1626,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "contour_deleted": 16,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4228,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4228,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "p",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999884279,
+          "changed_binary_pixels": 2,
+          "changed_rgba_pixels": 322
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "q",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-q",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "be3399fd28a58bfe0ee8c010534e2ae488817f66e12cc4c76c67b8069aef0c0a",
+        "min_chord_bound_font_units": 0.0008160691565681835,
+        "max_pieces_one_segment": 60717,
+        "coordinate_pairs": 1965342,
+        "python_fold_seconds": 4.8634,
+        "svg_bytes": 69393333,
+        "svg_sha256": "525ec7fa772a13795ff40c62a091ea435aedbedb4c4ceb888e2133b809697908",
+        "path_count": 1,
+        "contours": 3,
+        "python_unfold_seconds": 5.5696,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "q",
+          "payload_bytes": 6291444,
+          "svg_sha256": "525ec7fa772a13795ff40c62a091ea435aedbedb4c4ceb888e2133b809697908",
+          "svg_bytes": 69393333,
+          "fold_seconds": 3.4949894209999997,
+          "unfold_seconds": 3.988352751,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "q",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 344,
+          "coordinate_deleted": 1134,
+          "fixed_coordinate_mutated": 1054,
+          "contour_deleted": 12,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 2916,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 2916,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "q",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 153
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "r",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-r",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "6eb5d9f057d37577da0d7ea6d00b665f1edd537438904070fb685cc94bb81a85",
+        "min_chord_bound_font_units": 0.0007421745276164236,
+        "max_pieces_one_segment": 28750,
+        "coordinate_pairs": 1850640,
+        "python_fold_seconds": 4.3764,
+        "svg_bytes": 65950233,
+        "svg_sha256": "ccfca52922e5721ca9ba33b361de7133a3c900137112ce60b538b1f874e4d4c1",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 5.3644,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "r",
+          "payload_bytes": 6291444,
+          "svg_sha256": "ccfca52922e5721ca9ba33b361de7133a3c900137112ce60b538b1f874e4d4c1",
+          "svg_bytes": 65950233,
+          "fold_seconds": 2.728595326,
+          "unfold_seconds": 3.770755764,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "r",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 592,
+          "coordinate_deleted": 1892,
+          "fixed_coordinate_mutated": 1812,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4684,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4684,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "r",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.99997044,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 115
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "s",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-s",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "171c47c8155aa6e3e84f3429702f5b3a99a869fba4284dde8451511e32cf91c7",
+        "min_chord_bound_font_units": 0.0014419870771401639,
+        "max_pieces_one_segment": 40090,
+        "coordinate_pairs": 1918175,
+        "python_fold_seconds": 4.5959,
+        "svg_bytes": 68279910,
+        "svg_sha256": "d1c56b18dc8df17b700e945876971b8970550d89772f258d85cae43a44336254",
+        "path_count": 1,
+        "contours": 6,
+        "python_unfold_seconds": 5.3646,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "s",
+          "payload_bytes": 6291444,
+          "svg_sha256": "d1c56b18dc8df17b700e945876971b8970550d89772f258d85cae43a44336254",
+          "svg_bytes": 68279910,
+          "fold_seconds": 3.378937914,
+          "unfold_seconds": 4.3719216649999995,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "s",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 468,
+          "coordinate_deleted": 1502,
+          "fixed_coordinate_mutated": 1422,
+          "contour_deleted": 24,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3788,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3788,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "s",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999976932,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 285
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "t",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-t",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "b5d58d123c5ce57ae9f8cd73fb95167c667bc9daa8a1873a242492d241061da2",
+        "min_chord_bound_font_units": 0.0012071818714238967,
+        "max_pieces_one_segment": 29839,
+        "coordinate_pairs": 1819712,
+        "python_fold_seconds": 4.3665,
+        "svg_bytes": 64924478,
+        "svg_sha256": "669b9ae9cbfcd5ecf35deada99151239a1e9d706f77af5e5d5753fd02fb793af",
+        "path_count": 1,
+        "contours": 7,
+        "python_unfold_seconds": 5.1564,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "t",
+          "payload_bytes": 6291444,
+          "svg_sha256": "669b9ae9cbfcd5ecf35deada99151239a1e9d706f77af5e5d5753fd02fb793af",
+          "svg_bytes": 64924478,
+          "fold_seconds": 3.118089316,
+          "unfold_seconds": 4.538800017000001,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "t",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 568,
+          "coordinate_deleted": 1724,
+          "fixed_coordinate_mutated": 1644,
+          "contour_deleted": 28,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4336,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4336,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "t",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999891646,
+          "changed_binary_pixels": 3,
+          "changed_rgba_pixels": 64
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "u",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-u",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "ffab294ea89a390418112d9835b038bce18d6e2025320950104cbe177963b8b8",
+        "min_chord_bound_font_units": 0.0007760962359332557,
+        "max_pieces_one_segment": 46858,
+        "coordinate_pairs": 1966398,
+        "python_fold_seconds": 4.5622,
+        "svg_bytes": 70192276,
+        "svg_sha256": "db54a8205484a6f70f5e64d10ccc5132d9051b1243591f2abedca4831d6ce931",
+        "path_count": 1,
+        "contours": 7,
+        "python_unfold_seconds": 5.6474,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "u",
+          "payload_bytes": 6291444,
+          "svg_sha256": "db54a8205484a6f70f5e64d10ccc5132d9051b1243591f2abedca4831d6ce931",
+          "svg_bytes": 70192276,
+          "fold_seconds": 3.834811076,
+          "unfold_seconds": 4.599330528,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "u",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 436,
+          "coordinate_deleted": 1414,
+          "fixed_coordinate_mutated": 1334,
+          "contour_deleted": 28,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3584,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3584,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "u",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999961784,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 301
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "v",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-v",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "ad5a4aadbffcfec4ccf4159f0a499a2bdcd920ec777e77cc1c461a1ccb7858f3",
+        "min_chord_bound_font_units": 0.0017355862904967416,
+        "max_pieces_one_segment": 30709,
+        "coordinate_pairs": 1926148,
+        "python_fold_seconds": 4.6378,
+        "svg_bytes": 68636280,
+        "svg_sha256": "fc5f6c2ed5f6fb9f67880636398537f919d446470aadc90bfa639fae7dc6871e",
+        "path_count": 1,
+        "contours": 7,
+        "python_unfold_seconds": 5.3935,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "v",
+          "payload_bytes": 6291444,
+          "svg_sha256": "fc5f6c2ed5f6fb9f67880636398537f919d446470aadc90bfa639fae7dc6871e",
+          "svg_bytes": 68636280,
+          "fold_seconds": 2.90738796,
+          "unfold_seconds": 4.477099014999999,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "v",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 572,
+          "coordinate_deleted": 1804,
+          "fixed_coordinate_mutated": 1724,
+          "contour_deleted": 28,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4500,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4500,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "v",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999961266,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 182
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "w",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-w",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "4e3d076851993c22bc1acdc986769f783d00e00affcc4fd58d84fba44b705eba",
+        "min_chord_bound_font_units": 0.00022799817601459188,
+        "max_pieces_one_segment": 41297,
+        "coordinate_pairs": 1885302,
+        "python_fold_seconds": 4.5516,
+        "svg_bytes": 67398409,
+        "svg_sha256": "00667b512b898dab208a4da0cd8f46793cef8009c313e6968db0d22a45cc5368",
+        "path_count": 1,
+        "contours": 5,
+        "python_unfold_seconds": 5.547,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "w",
+          "payload_bytes": 6291444,
+          "svg_sha256": "00667b512b898dab208a4da0cd8f46793cef8009c313e6968db0d22a45cc5368",
+          "svg_bytes": 67398409,
+          "fold_seconds": 3.0547738570000003,
+          "unfold_seconds": 4.281642724999999,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "w",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 724,
+          "coordinate_deleted": 2470,
+          "fixed_coordinate_mutated": 2390,
+          "contour_deleted": 20,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 5976,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 5976,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "w",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 81
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "x",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-x",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "06a4ac571019dbd3ccae2ad8eda3d6982b5075695f16cba29fd6f2aa050047e0",
+        "min_chord_bound_font_units": 0.0006869025100903008,
+        "max_pieces_one_segment": 67497,
+        "coordinate_pairs": 1759028,
+        "python_fold_seconds": 4.8686,
+        "svg_bytes": 62536835,
+        "svg_sha256": "7a258b5d7ae5183cb9560acaae912d0cbbaa7bf03b1bc81fdf467a01de4bc4ae",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 4.9543,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "x",
+          "payload_bytes": 6291444,
+          "svg_sha256": "7a258b5d7ae5183cb9560acaae912d0cbbaa7bf03b1bc81fdf467a01de4bc4ae",
+          "svg_bytes": 62536835,
+          "fold_seconds": 4.581070387,
+          "unfold_seconds": 5.084425015,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "x",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 444,
+          "coordinate_deleted": 1354,
+          "fixed_coordinate_mutated": 1274,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3460,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3460,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "x",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 108
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "y",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-y",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "c9aef553114ca1184aea526b480bc323638a1765395f347328cad9a17dc6c79b",
+        "min_chord_bound_font_units": 0.0004854368932038835,
+        "max_pieces_one_segment": 47154,
+        "coordinate_pairs": 1948433,
+        "python_fold_seconds": 4.3288,
+        "svg_bytes": 69050879,
+        "svg_sha256": "0d14439c5fcc6f4640d6387a6957916b3d601054963d9a5f7e4ef55205a59335",
+        "path_count": 1,
+        "contours": 3,
+        "python_unfold_seconds": 6.4359,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "y",
+          "payload_bytes": 6291444,
+          "svg_sha256": "0d14439c5fcc6f4640d6387a6957916b3d601054963d9a5f7e4ef55205a59335",
+          "svg_bytes": 69050879,
+          "fold_seconds": 3.971607671,
+          "unfold_seconds": 5.046166774,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "y",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 388,
+          "coordinate_deleted": 1278,
+          "fixed_coordinate_mutated": 1198,
+          "contour_deleted": 12,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 3248,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 3248,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "y",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.99991574,
+          "changed_binary_pixels": 2,
+          "changed_rgba_pixels": 195
+        }
+      },
+      "max_visual": null
+    },
+    {
+      "large": {
+        "glyph": "z",
+        "profile": "SERIX-MORPH-1.6-PARAM-MICRO-52-z",
+        "payload_bytes": 6291444,
+        "carrier_points": 1048576,
+        "payload_sha256": "ec758ba64019953c9d5352c0110078b250e545389185a0123918c926fe797657",
+        "min_chord_bound_font_units": 0.0016750418760469012,
+        "max_pieces_one_segment": 38408,
+        "coordinate_pairs": 1928076,
+        "python_fold_seconds": 4.9459,
+        "svg_bytes": 68827626,
+        "svg_sha256": "4bac7d4f82f9f287237c3ee94059f7de484845ae52598d0ed6a7691f2b3327db",
+        "path_count": 1,
+        "contours": 4,
+        "python_unfold_seconds": 6.481,
+        "python_damage_rejections": 3,
+        "javascript": {
+          "glyph": "z",
+          "payload_bytes": 6291444,
+          "svg_sha256": "4bac7d4f82f9f287237c3ee94059f7de484845ae52598d0ed6a7691f2b3327db",
+          "svg_bytes": 68827626,
+          "fold_seconds": 4.224647531,
+          "unfold_seconds": 4.671389078,
+          "damage_cases": 3
+        }
+      },
+      "small": {
+        "glyph": "z",
+        "roundtrips": 334,
+        "distinct_payloads": 332,
+        "negative_cases": {
+          "command_deleted": 548,
+          "coordinate_deleted": 1804,
+          "fixed_coordinate_mutated": 1724,
+          "contour_deleted": 16,
+          "carrier_endpoint_deleted": 40,
+          "carrier_axis_off_grid": 80,
+          "carrier_axis_adjacent": 80,
+          "carrier_axis_extreme": 80,
+          "both_axes_mutated": 40,
+          "whole_glyph_deleted": 4,
+          "round_to_3_decimals": 4,
+          "round_to_6_decimals": 4,
+          "wrong_carrier": 4,
+          "old_A_profile": 4,
+          "extra_metadata": 4,
+          "extra_path": 4,
+          "extra_transform": 4,
+          "truncated": 4,
+          "script": 4,
+          "precision_loss": 4,
+          "source_substitution": 4,
+          "fill_changed": 4
+        },
+        "negative_total": 4464,
+        "formatting_cases": 3,
+        "invalid_cases": 4,
+        "javascript": {
+          "roundtrips": 334,
+          "negative": 4464,
+          "formatting": 3,
+          "invalid": 4
+        }
+      },
+      "visual": {
+        "glyph": "z",
+        "reference_parity": {
+          "iou": 1.0,
+          "changed_binary_pixels": 0,
+          "changed_rgba_pixels": 0
+        },
+        "sentence_vs_library": {
+          "iou": 0.999960336,
+          "changed_binary_pixels": 1,
+          "changed_rgba_pixels": 136
+        }
+      },
+      "max_visual": null
+    }
+  ]
+}

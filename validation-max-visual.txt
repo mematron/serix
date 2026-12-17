@@ -1,0 +1,3 @@
+A {'iou': 0.99806478, 'changed_binary_pixels': 194, 'changed_rgba_pixels': 8953}
+R {'iou': 0.998280727, 'changed_binary_pixels': 262, 'changed_rgba_pixels': 10821}
+l {'iou': 0.997492495, 'changed_binary_pixels': 142, 'changed_rgba_pixels': 5239}

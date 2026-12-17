@@ -1,10 +1,7 @@
-"""Usage: python unfold.py glyph.svg recovered.txt"""
-from morphology import unfold,MAX_SVG
+"""Recover exact UTF-8 from any MICRO-52 Library glyph."""
 from pathlib import Path
-import sys
-if __name__=='__main__':
-    if len(sys.argv)!=3: sys.exit(__doc__)
-    try:
-        with open(sys.argv[1],'rb') as f: raw=f.read(MAX_SVG+1)
-        Path(sys.argv[2]).write_bytes(unfold(raw))
-    except (OSError,ValueError) as e: sys.exit(str(e))
+import argparse
+from micro52 import unfold
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('svg');p.add_argument('output');a=p.parse_args()
+try:Path(a.output).write_bytes(unfold(Path(a.svg).read_bytes()))
+except (OSError,ValueError) as e:p.exit(1,str(e)+'\n')

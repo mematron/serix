@@ -1,3 +1,7 @@
+# Design iterations
+
+1.6 note, December 2026: PARAM-MICRO, the single-glyph system, is now the headline. It writes into one Original Library glyph's own outline at microscopic precision instead of composing glyphs. The folding iterations below are the record of how the work got here; the 1.5 system is archived in legacy-1.5/.
+
 # Morphological design iterations
 
 The corpus and thresholds were specified before the experiment. The same 60 originals and single-scalar edits were retained throughout. These are development checks, not an independent held-out study.
