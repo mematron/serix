@@ -1,1 +1,0 @@
-208 cross-engine deterministic SVG and recovery cases passed (Node + xml-js DOM shim); reordered and renamed case passed; 5 invalid cases rejected.
