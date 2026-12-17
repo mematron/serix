@@ -267,9 +267,11 @@ panel.innerHTML=
  '<div id="inspStruct" style="font:13px/1.5 ui-monospace,Menlo,monospace;margin:6px 0"></div>'+
  '<canvas id="inspTime" width="880" height="46" style="width:100%;background:#0b0b10;border:1px solid #393648;border-radius:6px;cursor:grab"></canvas>'+
  '<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><button id="inspPlay" type="button">Play the stream</button><span style="font-size:12px;color:#9a97a8">Drag the pill, click, or roll the wheel on the timeline to move through the stream. Gold is the frame, purple the CRC, mint the message, grey the padding.</span></div>'+
- '<div id="inspHex" style="font:12.5px/1.5 ui-monospace,Menlo,monospace;color:#e8e6df;overflow-x:auto;white-space:pre;margin:8px 0"></div>'+
+ '<div id="inspHexHead" style="font-size:12px;color:#9a97a8;margin:10px 0 4px"></div>'+
+ '<div id="inspHex" style="height:228px;overflow-y:scroll;overflow-x:auto;background:#0b0b10;border:1px solid #393648;border-radius:6px;margin:0 0 8px"><div id="inspHexRows" style="font:12.5px/19px ui-monospace,Menlo,monospace;color:#e8e6df;white-space:pre;padding-left:8px;padding-right:8px"></div></div>'+
  '<div id="inspReadout" style="font:13px/1.55 ui-monospace,Menlo,monospace;color:#e8e6df"></div>';
 const _anchor=document.querySelector('.work');if(_anchor&&_anchor.parentNode)_anchor.parentNode.insertBefore(panel,_anchor.nextSibling);else document.querySelector('main').appendChild(panel);
+const _hexSt=document.createElement('style');_hexSt.textContent='#inspHex::-webkit-scrollbar{width:14px;height:14px}#inspHex::-webkit-scrollbar-thumb{background:#55536a;border-radius:7px;border:3px solid #0b0b10}#inspHex::-webkit-scrollbar-track{background:#14131c}#inspHex{scrollbar-color:#55536a #14131c}';document.head.appendChild(_hexSt);
 
 const AXIS=16777215, CAP=400000;
 const ROLE_COLORS={magic:'#edbd62',padcount:'#e0975a',crc:'#b48ae0',payload:'#79ded0',padding:'#6a6878'};
@@ -394,24 +396,36 @@ function structHtml(){
  }
  return h;
 }
+const HEX_ROW_H=19,HEX_VIEW=36;
+function hexRowHtml(row){
+ const raw=I.raw,selByte=I.sel*6;
+ let h=row.toString(16).padStart(6,'0')+'  ',asc='';
+ for(let k=0;k<16;k++){
+  const b=row+k;
+  if(b>=raw.length){h+='   ';continue}
+  const v=raw[b],r=role(b),sel=b>=selByte&&b<selByte+6;
+  h+='<span data-b="'+b+'" title="'+roleLabel(b)+'" style="cursor:pointer;color:'+ROLE_COLORS[r]+(sel?';background:#2a2f45;font-weight:bold':'')+'">'+v.toString(16).padStart(2,'0')+'</span> ';
+  asc+=(v>=32&&v<127)?String.fromCharCode(v):'·';
+ }
+ return h+' '+asc;
+}
 function hexRender(){
  if(!I)return;
- const raw=I.raw,selByte=I.sel*6;
- const start=Math.max(0,Math.min(raw.length-176,Math.floor(Math.max(0,selByte-80)/16)*16));
- let h='<div style="color:#9a97a8">HEX (click a byte to jump to its carrier) · stream bytes '+start+' to '+(Math.min(raw.length,start+176)-1)+' of '+(raw.length-1)+'</div>';
- for(let row=start;row<Math.min(raw.length,start+176);row+=16){
-  h+='\n'+row.toString(16).padStart(6,'0')+'  ';
-  let asc='';
-  for(let k=0;k<16;k++){
-   const b=row+k;
-   if(b>=raw.length){h+='   ';continue}
-   const v=raw[b],r=role(b),sel=b>=selByte&&b<selByte+6;
-   h+='<span data-b="'+b+'" title="'+roleLabel(b)+'" style="cursor:pointer;color:'+ROLE_COLORS[r]+(sel?';background:#2a2f45;font-weight:bold':'')+'">'+v.toString(16).padStart(2,'0')+'</span> ';
-   asc+=(v>=32&&v<127)?String.fromCharCode(v):'·';
-  }
-  h+=' '+asc;
- }
- $('inspHex').innerHTML=h;
+ const box=$('inspHex'),rowsEl=$('inspHexRows');
+ const rows=Math.ceil(I.raw.length/16);
+ $('inspHexHead').textContent='HEX · the whole stream, scrollable · click a byte to jump to its carrier · '+I.raw.length.toLocaleString()+' stream bytes';
+ const first=Math.max(0,Math.floor(box.scrollTop/HEX_ROW_H)-4);
+ const last=Math.min(rows-1,first+HEX_VIEW);
+ let h='';
+ for(let r=first;r<=last;r++)h+=(r>first?'\n':'')+hexRowHtml(r*16);
+ rowsEl.style.paddingTop=(first*HEX_ROW_H+2)+'px';
+ rowsEl.style.paddingBottom=((rows-1-last)*HEX_ROW_H+2)+'px';
+ rowsEl.innerHTML=h;
+}
+function hexEnsureVisible(){
+ if(!I)return;
+ const box=$('inspHex'),top=Math.floor(I.sel*6/16)*HEX_ROW_H;
+ if(top<box.scrollTop||top>box.scrollTop+box.clientHeight-HEX_ROW_H)box.scrollTop=Math.max(0,top-5*HEX_ROW_H);
 }
 function timeDraw(){
  if(!I)return;
@@ -459,7 +473,7 @@ function readout(){
  $('inspReadout').innerHTML=h;
  $('inspTotal').textContent=(I.n-1).toLocaleString();
  $('inspIdx').max=I.n-1;$('inspIdx').value=i;
- hexRender();timeDraw();
+ hexEnsureVisible();hexRender();timeDraw();
 }
 function escapeHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'\\n').replace(/\r/g,'\\r').replace(/\t/g,'\\t')}
 function select(i,fromGo){
@@ -493,10 +507,7 @@ $('inspStruct').addEventListener('click',ev=>{
 $('inspHex').addEventListener('click',ev=>{
  const sp=ev.target.closest('[data-b]');if(!sp||!I)return;stopPlay();select(Math.floor(Number(sp.dataset.b)/6));
 });
-$('inspHex').addEventListener('wheel',ev=>{
- if(!I)return;ev.preventDefault();stopPlay();
- select(I.sel+(ev.deltaY>0?10:-10));
-},{passive:false});
+$('inspHex').addEventListener('scroll',()=>hexRender());
 function timeSeek(ev){
  if(!I)return;
  const cv=$('inspTime'),r=cv.getBoundingClientRect();
