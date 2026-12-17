@@ -487,6 +487,10 @@ $('inspStruct').addEventListener('click',ev=>{
 $('inspHex').addEventListener('click',ev=>{
  const sp=ev.target.closest('[data-b]');if(!sp||!I)return;stopPlay();select(Math.floor(Number(sp.dataset.b)/6));
 });
+$('inspHex').addEventListener('wheel',ev=>{
+ if(!I)return;ev.preventDefault();stopPlay();
+ select(I.sel+(ev.deltaY>0?10:-10));
+},{passive:false});
 function timeSeek(ev){
  if(!I)return;
  const cv=$('inspTime'),r=cv.getBoundingClientRect();
