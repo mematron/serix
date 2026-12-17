@@ -9,8 +9,8 @@
 <div class="work"><section class="edit">
 <label for="carrier">Original Library carrier</label><select id="carrier" style="display:block;width:100%;margin:8px 0 18px;padding:10px;background:#101116;color:#f0eee9;border:1px solid #535058;border-radius:6px;font:inherit">__OPTIONS__</select><label for="source">Text to fold</label><textarea id="source" rows="4" dir="auto" spellcheck="false">shape</textarea>
 <div id="inputCount" class="count"></div>
-<div class="row"><button id="word">shape</button><button id="name">Jason German</button><button id="sentence">Sentence</button><button id="size64">64 KiB sample</button></div>
-<div class="row"><button class="primary" id="fold">Fold text</button><button id="fileIn">Fold UTF-8 file</button><input type="file" id="raw" hidden></div>
+<div class="row"><button id="size64">64 KiB sample</button></div>
+<div class="row"><button class="primary" id="fold">Fold text</button><button id="fileIn">Fold UTF-8 file</button><button id="textIn">Fold text file</button><input type="file" id="raw" hidden><input type="file" id="textFile" hidden accept=".txt,.md,.markdown,.json,.csv,.log,.rtf,.docx"></div>
 <div class="rule"></div><span class="small">Encoded glyph</span><p class="count" id="stats">No glyph yet.</p>
 <div class="row"><button id="save" disabled>Download SVG</button><button id="open">Open SVG</button><input id="svgFile" type="file" hidden accept=".svg,image/svg+xml"><button id="unfold" disabled>Unfold</button></div>
 <div class="rule"></div><label for="output">Recovered text</label><textarea id="output" readonly rows="4" placeholder="Unfold to recover exact UTF-8."></textarea><p class="count" id="recoveredStats"></p><button id="saveText" disabled>Download recovered bytes</button>
@@ -24,7 +24,7 @@ const REF=__REFERENCE__,$=id=>document.getElementById(id);let C=makeMicro52(REF,
 let svg=null,recovered=null,sourceBytes=null,url=null,ticket=0,busy=false;
 let refURL=null;function reference(){if(refURL)URL.revokeObjectURL(refURL);refURL=URL.createObjectURL(new Blob([C.original()],{type:"image/svg+xml"}));$("ref").src=refURL}reference();
 function status(s,e=false){$('status').textContent=s;$('status').className='status'+(e?' err':'')}
-function setBusy(v){busy=v;for(const id of ['carrier','fold','fileIn','open','word','name','sentence','size64'])$(id).disabled=v;$('save').disabled=v||!svg;$('unfold').disabled=v||!svg;$('saveText').disabled=v||!recovered}
+function setBusy(v){busy=v;for(const id of ['carrier','fold','fileIn','textIn','open','size64'])$(id).disabled=v;$('save').disabled=v||!svg;$('unfold').disabled=v||!svg;$('saveText').disabled=v||!recovered}
 function count(){const b=C.enc.encode($('source').value);$('inputCount').textContent=b.length.toLocaleString()+' UTF-8 bytes typed'}
 function updatePreview(force=false){
  if(url)URL.revokeObjectURL(url);url=null;$('view').hidden=true;$('view').removeAttribute('src');const large=svg&&svg.length>2000000&&!force;
@@ -43,15 +43,53 @@ async function foldBytes(b){
  finally{if(t===ticket)setBusy(false)}
 }
 $('source').oninput=count;$('carrier').onchange=()=>{C=makeMicro52(REF,$('carrier').value);reference();svg=null;sourceBytes=null;recovered=null;$('output').value='';$('recoveredStats').textContent='';$('stats').textContent='No glyph yet.';updatePreview();setBusy(false);status('Carrier '+C.glyph+' selected. Fold your text.')};
-for(const [id,v] of [['word','shape'],['name','Jason German'],['sentence','The shape of things holds information.']])$(id).onclick=()=>{$('source').value=v;count()};
+
 $('size64').onclick=()=>{$('source').value='x'.repeat(65536);count()};
 $('fold').onclick=()=>{try{const s=$('source').value,b=C.enc.encode(s);if(C.dec.decode(b)!==s)throw Error('Invalid Unicode input');return foldBytes(b)}catch(e){status(e.message,true)}};
 $('fileIn').onclick=()=>$('raw').click();$('open').onclick=()=>$('svgFile').click();
-$('raw').onchange=async()=>{const f=$('raw').files[0];$('raw').value='';if(!f)return;try{const b=new Uint8Array(await f.arrayBuffer());C.dec.decode(b);showSource(b);await foldBytes(b)}catch(e){status(e.message,true)}};
+$('raw').onchange=async()=>{const f=$('raw').files[0];$('raw').value='';if(!f)return;try{const b=new Uint8Array(await f.arrayBuffer());C.dec.decode(b);if(!guardSize(b.length))return;showSource(b);await foldBytes(b)}catch(e){status(e.message,true)}};
 $('svgFile').onchange=async()=>{const f=$('svgFile').files[0];$('svgFile').value='';if(!f)return;const t=++ticket;setBusy(true);status('Checking SVG geometry…');await defer();
  try{const s=C.dec.decode(new Uint8Array(await f.arrayBuffer()));if(t!==ticket)return;const m=/data-serix="SERIX-MORPH-1\.6-PARAM-MICRO-52-([A-Za-z])"/.exec(s.slice(0,1024));if(!m)throw Error('Unknown profile');const codec=makeMicro52(REF,m[1]),b=codec.unfold(s);C=codec;$('carrier').value=C.glyph;reference();setGlyph(s,b);showSource(b);showRecovered(b)}catch(e){status(e.message,true)}finally{if(t===ticket)setBusy(false)}};
 $('unfold').onclick=async()=>{if(!svg||busy)return;const t=++ticket;setBusy(true);status('Recovering exact vector data…');await defer();try{const b=C.unfold(svg);if(sourceBytes&&(b.length!==sourceBytes.length||!b.every((v,i)=>v===sourceBytes[i])))throw Error('Byte mismatch');showRecovered(b)}catch(e){status(e.message,true)}finally{if(t===ticket)setBusy(false)}};
 $('save').onclick=()=>{if(svg)download(svg,'SERIX-PARAM-MICRO-52-'+C.glyph+'.svg','image/svg+xml')};
 $('saveText').onclick=()=>{if(recovered)download(recovered,'SERIX-recovered.txt','text/plain;charset=utf-8')};$('renderLarge').onclick=()=>updatePreview(true);
+
+const MAXWEB=2000000;
+function guardSize(n){if(n>MAXWEB){status('That is '+n.toLocaleString()+' bytes. A fold this size builds an SVG about eleven times larger in memory and can crash the browser, so the web studio stops at 2,000,000 bytes. The package under Downloads folds files of any size on a computer; the 12,582,900-byte specimens were made with it.',true);return false}return true}
+function rtfText(t){
+ let out='';let i=0;const n=t.length;
+ const DEST={fonttbl:1,colortbl:1,stylesheet:1,info:1,pict:1,object:1,themedata:1,colorschememapping:1,latentstyles:1,listtable:1,listoverridetable:1,rsidtbl:1,generator:1,filetbl:1,datastore:1};
+ const SYM={emdash:'\u2014',endash:'\u2013',bullet:'\u2022',lquote:'\u2018',rquote:'\u2019',ldblquote:'\u201C',rdblquote:'\u201D'};
+ function skipGroup(pos){let d=0;while(pos<n){const c=t[pos];if(c==='\\')pos+=2;else if(c==='{'){d++;pos++}else if(c==='}'){d--;pos++;if(!d)return pos}else pos++}return pos}
+ while(i<n){const c=t[i];
+  if(c==='{'){let dest=false;const j=i+1;if(t[j]==='\\'){if(t[j+1]==='*')dest=true;else{const m=/^\\([a-zA-Z]+)/.exec(t.slice(j));if(m&&DEST[m[1]])dest=true}}
+   if(dest){i=skipGroup(i);continue}i++;continue}
+  if(c==='}'){i++;continue}
+  if(c==='\\'){const nx=t[i+1];
+   if(nx==='\''){out+=String.fromCharCode(parseInt(t.substr(i+2,2),16));i+=4;continue}
+   const m=/^\\([a-zA-Z]+)(-?\d+)? ?/.exec(t.slice(i));
+   if(m){const w=m[1];const arg=m[2]===undefined?null:parseInt(m[2]);
+    if(w==='par'||w==='line')out+='\n';
+    else if(w==='tab')out+='\t';
+    else if(SYM[w])out+=SYM[w];
+    else if(w==='u'&&arg!==null){out+=String.fromCharCode(arg<0?arg+65536:arg);i+=m[0].length;if(t[i]==='\\'&&t[i+1]==='\'')i+=4;else if(i<n&&t[i]!=='\\'&&t[i]!=='{'&&t[i]!=='}')i++;continue}
+    i+=m[0].length;continue}
+   if(nx==='~')out+=' ';else if(nx==='-'||nx==='_')out+='-';else if(nx==='\\'||nx==='{'||nx==='}')out+=nx;
+   i+=2;continue}
+  out+=c;i++}
+ return out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim()}
+async function inflateRaw(data){if(typeof DecompressionStream==='undefined')throw Error('This browser cannot open DOCX files here. Save the document as .txt or .md and fold that instead.');const ds=new DecompressionStream('deflate-raw');const buf=await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();return new Uint8Array(buf)}
+async function unzipEntry(u8,path){const v=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);let eocd=-1;for(let i=u8.byteLength-22;i>=0;i--){if(v.getUint32(i,true)===0x06054b50){eocd=i;break}}if(eocd<0)throw Error('That DOCX file could not be read as a ZIP archive.');
+ let off=v.getUint32(eocd+16,true);const total=v.getUint16(eocd+10,true);
+ for(let k=0;k<total;k++){if(v.getUint32(off,true)!==0x02014b50)break;const method=v.getUint16(off+10,true),csize=v.getUint32(off+20,true),nlen=v.getUint16(off+28,true),elen=v.getUint16(off+30,true),clen=v.getUint16(off+32,true),lhoff=v.getUint32(off+42,true);const name=new TextDecoder().decode(u8.subarray(off+46,off+46+nlen));
+  if(name===path){const ln=v.getUint16(lhoff+26,true),le=v.getUint16(lhoff+28,true);const start=lhoff+30+ln+le;const data=u8.subarray(start,start+csize);if(method===0)return data;if(method===8)return await inflateRaw(data);throw Error('Unsupported compression inside that DOCX file.')}
+  off+=46+nlen+elen+clen}
+ throw Error('word/document.xml was not found in that DOCX file.')}
+async function docxText(buf){const xml=new TextDecoder().decode(await unzipEntry(new Uint8Array(buf),'word/document.xml'));return xml.replace(/<w:tab[^>]*\/>/g,'\t').replace(/<w:br[^>]*\/>/g,'\n').replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim()}
+$('textIn').onclick=()=>$('textFile').click();
+$('textFile').onchange=async()=>{const f=$('textFile').files[0];$('textFile').value='';if(!f)return;try{const name=f.name.toLowerCase();let text;
+ if(name.endsWith('.docx'))text=await docxText(await f.arrayBuffer());
+ else{const t=await f.text();text=name.endsWith('.rtf')?rtfText(t):t}
+ const b=C.enc.encode(text);if(!guardSize(b.length))return;showSource(b);await foldBytes(b)}catch(e){status(e.message,true)}};
 count();foldBytes(C.enc.encode($('source').value));
 </script></body></html>
