@@ -31,7 +31,7 @@ function grid(s,gold=false){
  let path='';s.forEach((b,i)=>{if(b==='1')path+='M'+(i%16*10+1)+' '+(Math.floor(i/16)*10+1)+'h8v8h-8Z'});
  return '<svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#100f17"/><path fill="'+(gold?'#e8b353':'#7edaca')+'" d="'+path+'"/></svg>'
 }
-function outline(k){let g=G[k],[x,y,w]=g.square;return '<svg viewBox="'+[x-w/2,-y-w/2,w,w].join(' ')+'"><path fill="#e8b353" transform="scale(1 -1)" d="'+g.path+'"/></svg>'}
+function outline(k){let g=G[k],[x,y,w]=g.square;return '<svg viewBox="'+[x-w/2,-y-w/2,w,w].join(' ')+'"><rect x="'+(x-w/2)+'" y="'+(-y-w/2)+'" width="'+w+'" height="'+w+'" fill="#100f17"/><path fill="#e8b353" transform="scale(1 -1)" d="'+g.path+'"/></svg>'}
 let expression='ABa';
 function run(x,reverse=false){
  exp.value=x;el('steps').innerHTML='';el('hex').textContent='';
