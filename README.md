@@ -18,6 +18,10 @@ Site: https://mematron.github.io/serix/
 
 Open index.html, or serve the folder: `python3 -m http.server` and visit the page. Choose a Library glyph, fold text, save the SVG, unfold it back. The studio is self-contained and needs no network.
 
+## Limits and requirements
+
+The web studio folds up to 2,000,000 bytes from a file; pasting into its box stops at 262,144 bytes. Reading glyphs on the web has no size limit. The downloadable package, run on your own computer, folds any size: its studio page carries no fold limit, and its codec (micro52.js, micro52.py) folds files directly. Memory grows with the load, measured on a server processor: about 320 MB at 2,000,000 bytes, about 865 MB at 12,582,900 bytes, about 1.42 GB at 22,083,465 bytes. The package README states the same figures with instructions for large folds.
+
 ## Reproduce the results
 
 Python 3 (standard library only) or Node for the JavaScript codec.
