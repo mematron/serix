@@ -265,8 +265,8 @@ panel.innerHTML=
  '<button id="inspNext" type="button">Next carrier &rarr;</button>'+
  '<span id="inspStatus" style="font-size:13px;color:#9a97a8"></span></div>'+
  '<div id="inspStruct" style="font:13px/1.5 ui-monospace,Menlo,monospace;margin:6px 0"></div>'+
- '<canvas id="inspTime" width="880" height="46" style="width:100%;background:#0b0b10;border:1px solid #393648;border-radius:6px;cursor:crosshair"></canvas>'+
- '<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><button id="inspPlay" type="button">Play the stream</button><span style="font-size:12px;color:#9a97a8">Drag on the timeline to scrub. Gold is the frame, purple the CRC, mint the message, grey the padding.</span></div>'+
+ '<canvas id="inspTime" width="880" height="46" style="width:100%;background:#0b0b10;border:1px solid #393648;border-radius:6px;cursor:grab"></canvas>'+
+ '<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><button id="inspPlay" type="button">Play the stream</button><span style="font-size:12px;color:#9a97a8">Drag the pill, click, or roll the wheel on the timeline to move through the stream. Gold is the frame, purple the CRC, mint the message, grey the padding.</span></div>'+
  '<div id="inspHex" style="font:12.5px/1.5 ui-monospace,Menlo,monospace;color:#e8e6df;overflow-x:auto;white-space:pre;margin:8px 0"></div>'+
  '<div id="inspReadout" style="font:13px/1.55 ui-monospace,Menlo,monospace;color:#e8e6df"></div>';
 const _anchor=document.querySelector('.work');if(_anchor&&_anchor.parentNode)_anchor.parentNode.insertBefore(panel,_anchor.nextSibling);else document.querySelector('main').appendChild(panel);
@@ -426,6 +426,12 @@ function timeDraw(){
  for(let x=0;x<W;x+=2)ctx.fillRect(x,0,1,H);
  const selByte=I.sel*6,px=selByte/raw.length*W;
  ctx.fillStyle='#ffffff';ctx.fillRect(Math.max(0,px-1),0,2,H);
+ const pw=16,ph=30,tx=Math.max(2,Math.min(W-pw-2,px-pw/2)),ty=(H-ph)/2;
+ ctx.beginPath();
+ if(ctx.roundRect)ctx.roundRect(tx,ty,pw,ph,8);else ctx.rect(tx,ty,pw,ph);
+ ctx.fillStyle='#e8e6df';ctx.fill();
+ ctx.lineWidth=2;ctx.strokeStyle='#0b0b10';ctx.stroke();
+ ctx.fillStyle='#0b0b10';ctx.fillRect(tx+pw/2-1,ty+8,2,ph-16);
 }
 function readout(){
  if(!I)return;
