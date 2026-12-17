@@ -235,4 +235,188 @@ function refuseBig(){status('That is too much text for this box. A very large pa
 $('source').addEventListener('paste',e=>{const p=(e.clipboardData||window.clipboardData).getData('text');const el=$('source');const next=el.value.slice(0,el.selectionStart)+p+el.value.slice(el.selectionEnd);if(C.enc.encode(next).length>PASTEMAX){e.preventDefault();refuseBig()}});
 $('source').addEventListener('drop',e=>{const p=e.dataTransfer?e.dataTransfer.getData('text'):'';if(p&&pasteTooBig(p)){e.preventDefault();refuseBig()}});
 count();foldBytes(C.enc.encode($('source').value));
-</script></body></html>
+</script><script>
+/* SERIX Microscopic Inspection Mode: local prototype.
+   Read-only viewer over the existing PARAM-MICRO format. The codec is not
+   touched: everything shown is derived from the encoded SVG itself, diffed
+   against the pristine Library outline from the page's own plan(). */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const panel=document.createElement('section');
+panel.id='inspector';
+panel.style.cssText='margin:28px 0;padding:20px;border:1px solid #535058;border-radius:10px;background:#101116';
+panel.innerHTML=
+ '<h2 style="margin:0 0 6px;color:var(--gold)">Microscopic inspection</h2>'+
+ '<p style="margin:0 0 12px;max-width:83ch">The encoded outline and the original outline, overlaid. At actual size they are identical; that invisibility is the design. Dial the magnification up and the offsets grow around each point\'s true position, with the factor always printed. Select a carrier point to read the six bytes it carries. Works on any glyph the studio is holding, folded here or opened from a file. Inspection covers up to 400,000 carrier points.</p>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">'+
+ '<button id="inspLoad" type="button">Inspect current glyph</button>'+
+ '<label style="font-size:13px">Magnification <input id="inspMag" type="range" min="0" max="6" step="1" value="5" style="vertical-align:middle"> <strong id="inspMagLabel"></strong></label>'+
+ '<button id="inspAnim" type="button">Animate magnification</button></div>'+
+ '<div id="inspActual" style="font-size:13px;color:#edbd62;margin-bottom:8px" hidden>Actual size: the two outlines coincide. The largest possible offset is 0.000016777215 font units, far below what an eye or a screen can show. Magnify to see where the information lives.</div>'+
+ '<canvas id="inspCanvas" width="880" height="600" style="width:100%;background:#0b0b10;border:1px solid #393648;border-radius:8px"></canvas>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0">'+
+ '<button id="inspPrev" type="button">&larr; Prev carrier</button>'+
+ '<label style="font-size:13px">Carrier <input id="inspIdx" type="number" min="0" value="0" style="width:110px"> of <span id="inspTotal">0</span></label>'+
+ '<button id="inspGo" type="button">Go</button>'+
+ '<button id="inspNext" type="button">Next carrier &rarr;</button>'+
+ '<span id="inspStatus" style="font-size:13px;color:#9a97a8"></span></div>'+
+ '<div id="inspReadout" style="font:13px/1.55 ui-monospace,Menlo,monospace;color:#e8e6df"></div>';
+const _anchor=document.querySelector('.work');if(_anchor&&_anchor.parentNode)_anchor.parentNode.insertBefore(panel,_anchor.nextSibling);else document.querySelector('main').appendChild(panel);
+
+const AXIS=16777215, CAP=400000;
+let I=null; // {M,glyph,n,yields:[{cmd,coords,ord}],raw,payload,sel,view:{x,y,w,h}}
+function parseTok(t){return Number(t.replace('.',''))}
+function countCmds(body){let c=0;for(let i=0;i<body.length;i++){const ch=body.charCodeAt(i);if(ch===77||ch===76||ch===81||ch===90)c++}return c}
+
+function inspExtract(svgStr){
+ const m=/data-serix="SERIX-MORPH-1\.6-PARAM-MICRO-52-([A-Za-z])"/.exec(svgStr.slice(0,1024));
+ if(!m)throw Error('Not a PARAM-MICRO glyph.');
+ const M=makeMicro52(REF,m[1]);
+ const body=svgStr.slice(M.PREFIX.length,-M.SUFFIX.length);
+ let rowsCount=0;for(const _ of M.plan(0))rowsCount++;
+ const n=countCmds(body)-rowsCount;
+ if(n<3)throw Error('Carrier point count out of bounds.');
+ if(n>CAP)throw Error('This glyph carries '+n.toLocaleString()+' points; inspection covers up to '+CAP.toLocaleString()+'.');
+ const tokens=body.split(/\s+/).filter(t=>t.length);
+ const yields=[];const raw=new Uint8Array(n*6);let ti=0,bad=0;
+ for(const [cmd,coords,ord] of M.plan(n)){
+  if(tokens[ti++]!==cmd)throw Error('Path structure mismatch.');
+  const vals=coords.map(()=>parseTok(tokens[ti++]));
+  yields.push({cmd,coords,ord});
+  if(ord!==null){
+   const z=vals.length,dx=vals[z-2]-coords[z-2],dy=vals[z-1]-coords[z-1];
+   try{const vx=M.axis(dx),vy=M.axis(dy);
+    raw[6*ord]=vx>>>16;raw[6*ord+1]=(vx>>>8)&255;raw[6*ord+2]=vx&255;
+    raw[6*ord+3]=vy>>>16;raw[6*ord+4]=(vy>>>8)&255;raw[6*ord+5]=vy&255;
+   }catch(e){bad++}
+  }
+ }
+ let payload=null;try{payload=M.unfold(svgStr)}catch(e){}
+ return {M,glyph:m[1],n,yields,raw,payload,sel:0,bad};
+}
+
+function font(v){return v/1e12}
+function magVal(){return 10**Number($('inspMag').value)}
+function viewBox(){const vb=REF.glyphs[I.glyph].viewBox.split(/\s+/).map(Number);return{x:vb[0],y:vb[1],w:vb[2],h:vb[3]}}
+function endpoint(y){const c=y.coords;return[c[c.length-2],c[c.length-1]]}
+function dispOf(y){
+ if(y.ord===null)return[0,0];
+ const i=y.ord,vx=I.raw[6*i]*65536+I.raw[6*i+1]*256+I.raw[6*i+2],vy=I.raw[6*i+3]*65536+I.raw[6*i+4]*256+I.raw[6*i+5];
+ return[2*vx-AXIS,2*vy-AXIS];
+}
+function buildPath(mag,fromYield,toYield){
+ let d='',started=false;
+ for(let k=fromYield;k<=toYield&&k<I.yields.length;k++){
+  const y=I.yields[k],[dx,dy]=dispOf(y),c=y.coords;
+  const adj=(idx)=>{const isEnd=idx>=c.length-2;const ox=isEnd?dx*mag:0,oy=isEnd?dy*mag:0;return font(c[idx]+ox).toFixed(4)+' '+font(c[idx+1]+oy).toFixed(4)};
+  if(y.cmd==='M'){d+='M'+adj(0);started=true}
+  else if(y.cmd==='L'){d+='L'+adj(0)}
+  else if(y.cmd==='Q'){d+='Q'+font(c[0]).toFixed(4)+' '+font(c[1]).toFixed(4)+' '+adj(2)}
+  else if(y.cmd==='Z'){d+='Z'}
+ }
+ return d;
+}
+function draw(){
+ if(!I)return;
+ const cv=$('inspCanvas'),ctx=cv.getContext('2d'),vb=viewBox();
+ const W=cv.width,H=cv.height,pad=30;
+ const sc=Math.min((W-2*pad)/vb.w,(H-2*pad)/vb.h);
+ const ox=pad-vb.x*sc+(W-2*pad-vb.w*sc)/2, oy=pad-vb.y*sc+(H-2*pad-vb.h*sc)/2;
+ ctx.clearRect(0,0,W,H);
+ const mag=magVal();
+ const FULL=20000;
+ const selYield=I.yields.findIndex(y=>y.ord===I.sel);
+ let winFrom=0,winTo=I.yields.length-1,full=I.n<=FULL;
+ if(!full){winFrom=Math.max(0,selYield-500);winTo=Math.min(I.yields.length-1,selYield+500)}
+ ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);ctx.lineWidth=1.1/sc+0.6;
+ ctx.strokeStyle='#5b587a';ctx.beginPath();
+ const orig=new Path2D(buildPath(0,0,I.yields.length-1));ctx.stroke(orig);
+ ctx.strokeStyle='#edbd62';ctx.beginPath();
+ const mag2=new Path2D(buildPath(mag,full?0:winFrom,full?I.yields.length-1:winTo));ctx.stroke(mag2);
+ // selected marker
+ const y=I.yields[selYield],[ex,ey]=endpoint(y),[dx,dy]=dispOf(y);
+ const mx=font(ex+dx*mag),my=font(ey+dy*mag);
+ ctx.strokeStyle='#79ded0';ctx.lineWidth=1.6/sc+0.8;
+ ctx.beginPath();ctx.setLineDash([4/sc+2,4/sc+2]);ctx.moveTo(font(ex),font(ey));ctx.lineTo(mx,my);ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();ctx.arc(font(ex),font(ey),5/sc+2,0,7);ctx.stroke();
+ ctx.fillStyle='#79ded0';ctx.beginPath();ctx.arc(mx,my,4/sc+2,0,7);ctx.fill();
+ ctx.restore();
+ $('inspActual').hidden=mag!==1;
+ if(!full)$('inspStatus').textContent='Large fold: showing the magnified outline in a window around the selected carrier. The full original outline is underneath.';
+ else $('inspStatus').textContent='';
+}
+function role(b){
+ const L=I.payload?I.payload.length:0;
+ if(b<3)return "frame magic 'M52'";
+ if(b===3)return 'padding count';
+ if(b<12)return 'CRC-64 byte '+(b-3)+' of 8';
+ if(b<12+L)return 'payload byte '+(b-12);
+ return 'zero padding';
+}
+function readout(){
+ if(!I)return;
+ const i=I.sel,bytes=I.raw.slice(6*i,6*i+6);
+ const vx=bytes[0]*65536+bytes[1]*256+bytes[2],vy=bytes[3]*65536+bytes[4]*256+bytes[5];
+ const dxf=(2*vx-AXIS)/1e12,dyf=(2*vy-AXIS)/1e12,mag=magVal();
+ let h='<div>Carrier <strong>'+i+'</strong> of '+(I.n-1)+' &middot; glyph '+I.glyph+' &middot; x value '+vx+' (0x'+vx.toString(16).padStart(6,'0')+'), y value '+vy+' (0x'+vy.toString(16).padStart(6,'0')+')</div>';
+ h+='<div>True displacement: dx '+dxf.toExponential(3)+' , dy '+dyf.toExponential(3)+' font units &middot; at &times;'+mag.toLocaleString()+' it appears as '+(dxf*mag).toFixed(4)+', '+(dyf*mag).toFixed(4)+' font units.</div>';
+ h+='<table style="border-collapse:collapse;margin-top:8px"><tr><th style="text-align:left;padding:2px 10px 2px 0">stream byte</th><th style="text-align:left;padding:2px 10px 2px 0">role</th><th style="text-align:left;padding:2px 10px 2px 0">hex</th><th style="text-align:left;padding:2px 10px 2px 0">binary</th><th style="text-align:left">char</th></tr>';
+ for(let k=0;k<6;k++){const b=bytes[k],bi=6*i+k;
+  h+='<tr><td style="padding:2px 10px 2px 0">'+bi+'</td><td style="padding:2px 10px 2px 0">'+role(bi)+'</td><td style="padding:2px 10px 2px 0">0x'+b.toString(16).padStart(2,'0')+'</td><td style="padding:2px 10px 2px 0">'+b.toString(2).padStart(8,'0')+'</td><td>'+(b>=32&&b<127?("'"+String.fromCharCode(b)+"'"):'&middot;')+'</td></tr>'}
+ h+='</table>';
+ if(I.payload){
+  const L=I.payload.length,start=6*i-12;
+  if(start+6>0&&start<L){
+   const lo=Math.max(0,start-24),hi=Math.min(L,start+30);
+   const dec=new TextDecoder('utf-8',{fatal:false});
+   const before=dec.decode(I.payload.slice(lo,Math.max(lo,start)));
+   const mine=dec.decode(I.payload.slice(Math.max(0,start),Math.min(L,start+6)));
+   const after=dec.decode(I.payload.slice(Math.min(L,start+6),hi));
+   h+='<div style="margin-top:8px">Payload context: &hellip;'+escapeHtml(before)+'<strong style="color:#79ded0">['+escapeHtml(mine)+']</strong>'+escapeHtml(after)+'&hellip; (bracketed bytes are this carrier\'s)</div>';
+  } else h+='<div style="margin-top:8px">This carrier holds frame or padding bytes, not message text.</div>';
+ }
+ if(I.bad)h+='<div style="color:#e08a8a;margin-top:6px">'+I.bad+' carrier(s) did not decode on the grid; the glyph may be damaged.</div>';
+ $('inspReadout').innerHTML=h;
+ $('inspTotal').textContent=(I.n-1).toLocaleString();
+ $('inspIdx').max=I.n-1;$('inspIdx').value=i;
+}
+function escapeHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'\\n').replace(/\r/g,'\\r').replace(/\t/g,'\\t')}
+function select(i,fromGo){if(!I)return;const want=i;I.sel=Math.max(0,Math.min(I.n-1,i));draw();readout();if(fromGo&&want!==I.sel)$('inspStatus').textContent='Carrier '+want.toLocaleString()+' is beyond this glyph: it has '+I.n.toLocaleString()+' carriers, numbered 0 to '+(I.n-1).toLocaleString()+'. Showing carrier '+I.sel.toLocaleString()+'.';}
+function inspLoad(svgStr){
+ try{I=inspExtract(svgStr);I.sel=0;$('inspMagLabel').textContent='x'+magVal().toLocaleString();draw();readout();
+  $('inspStatus').textContent='Inspecting glyph '+I.glyph+': '+I.n.toLocaleString()+' carrier points extracted from the SVG itself.';}
+ catch(e){$('inspStatus').textContent=e.message;$('inspReadout').innerHTML=''}
+}
+window.inspLoad=inspLoad;
+$('inspLoad').addEventListener('click',()=>{if(typeof svg==='string'&&svg)inspLoad(svg);else $('inspStatus').textContent='The studio is not holding a glyph yet. Fold or open one first.'});
+$('inspMag').addEventListener('input',()=>{$('inspMagLabel').textContent='x'+magVal().toLocaleString();draw()});
+$('inspPrev').addEventListener('click',()=>select(I.sel-1));
+$('inspNext').addEventListener('click',()=>select(I.sel+1));
+$('inspGo').addEventListener('click',()=>select(Number($('inspIdx').value)||0,true));
+$('inspAnim').addEventListener('click',()=>{
+ if(!I)return;const target=Number($('inspMag').value),t0=performance.now();
+ const step=t=>{const p=Math.min(1,(t-t0)/1400),v=p*target;$('inspMag').value=v;$('inspMagLabel').textContent='x'+Math.round(10**v).toLocaleString();draw();if(p<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+});
+$('inspCanvas').addEventListener('click',ev=>{
+ if(!I)return;
+ const cv=$('inspCanvas'),r=cv.getBoundingClientRect(),vb=viewBox();
+ const px=(ev.clientX-r.left)*(cv.width/r.width),py=(ev.clientY-r.top)*(cv.height/r.height);
+ const pad=30,W=cv.width,H=cv.height,sc=Math.min((W-2*pad)/vb.w,(H-2*pad)/vb.h);
+ const ox=pad-vb.x*sc+(W-2*pad-vb.w*sc)/2,oy=pad-vb.y*sc+(H-2*pad-vb.h*sc)/2;
+ const gx=(px-ox)/sc+vb.x,gy=(py-oy)/sc+vb.y,mag=magVal();
+ let best=-1,bd=1e18;
+ for(const y of I.yields){if(y.ord===null)continue;const[ex,ey]=endpoint(y),[dx,dy]=dispOf(y);
+  const mx=font(ex+dx*mag),my=font(ey+dy*mag),d=(mx-gx)**2+(my-gy)**2;
+  if(d<bd){bd=d;best=y.ord}}
+ if(best>=0)select(best);
+});
+// Follow the studio: whenever it takes hold of a glyph, inspect that glyph.
+const _setGlyph=setGlyph;
+setGlyph=function(s,b){_setGlyph(s,b);setTimeout(()=>{if(svg===s)inspLoad(s)},30)};
+$('inspMagLabel').textContent='x'+magVal().toLocaleString();
+})();
+
+</script>
+</body></html>
