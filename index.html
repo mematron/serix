@@ -501,6 +501,11 @@ function timeSeek(ev){
 let timeDrag=false;
 $('inspTime').addEventListener('pointerdown',ev=>{timeDrag=true;stopPlay();timeSeek(ev)});
 $('inspTime').addEventListener('pointermove',ev=>{if(timeDrag)timeSeek(ev)});
+$('inspTime').addEventListener('wheel',ev=>{
+ if(!I)return;ev.preventDefault();stopPlay();
+ const step=Math.max(1,Math.round(I.n/200));
+ select(I.sel+(ev.deltaY>0?step:-step));
+},{passive:false});
 window.addEventListener('pointerup',()=>{timeDrag=false});
 $('inspPlay').addEventListener('click',()=>{
  if(!I)return;
