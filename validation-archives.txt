@@ -1,2 +1,0 @@
-Legacy 1.3 sample: exact recovery, 5335 bytes.
-Legacy 1.4 cat: exact recovery, 3 bytes.
