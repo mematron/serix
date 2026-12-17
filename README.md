@@ -6,7 +6,7 @@ Site: https://mematron.github.io/serix/
 
 ## The systems
 
-**PARAM-MICRO (1.6), the single glyph.** One glyph from the Original Library carries text inside its own outline: the original curves are subdivided, and the added endpoints hold data in microscopic coordinate offsets, at most 0.000016777215 font units per axis, invisible at any rendering size. The file must survive intact and exact; rounding, optimizing, or rasterizing destroys the data. Every one of the 52 glyphs has been demonstrated carrying 12,582,900 bytes in a single writing with the package under downloads/, independently reproduced from this repository (see verify-12m.log). There is no fixed cap; the file grows with the load. The web studio folds up to 2,000,000 bytes, a limit set so a fold cannot crash a browser.
+**PARAM-MICRO (1.6), the single glyph.** One glyph from the Original Library carries text inside its own outline: the original curves are subdivided, and the added endpoints hold data in microscopic coordinate offsets, at most 0.000016777215 font units per axis, invisible at any rendering size. The file must survive intact and exact; rounding, optimizing, or rasterizing destroys the data. Every one of the 52 glyphs has been demonstrated carrying 12,582,900 bytes in a single writing, independently reproduced from this repository (see verify-12m.log). There is no fixed cap; the file grows with the load.
 
 **PARAM-HD.** The visible counterpart: data as bends in the glyph itself. The letter w is the recommended carrier at 175 bytes, R the tested maximum at 196 bytes.
 
