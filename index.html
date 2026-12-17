@@ -138,5 +138,5 @@ $('svgFile').onchange=async()=>{const f=$('svgFile').files[0];$('svgFile').value
 $('unfold').onclick=async()=>{if(!svg||busy)return;const t=++ticket;setBusy(true);status('Recovering exact vector data…');await defer();try{const b=C.unfold(svg);if(sourceBytes&&(b.length!==sourceBytes.length||!b.every((v,i)=>v===sourceBytes[i])))throw Error('Byte mismatch');showRecovered(b)}catch(e){status(e.message,true)}finally{if(t===ticket)setBusy(false)}};
 $('save').onclick=()=>{if(svg)download(svg,'SERIX-PARAM-MICRO-52-'+C.glyph+'.svg','image/svg+xml')};
 $('saveText').onclick=()=>{if(recovered)download(recovered,'SERIX-recovered.txt','text/plain;charset=utf-8')};$('renderLarge').onclick=()=>updatePreview(true);
-count();
+count();foldBytes(C.enc.encode($('source').value));
 </script></body></html>
