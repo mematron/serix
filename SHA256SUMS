@@ -14,7 +14,7 @@ b4e090b47842aca11bb81fd828e77f4875df169b0738a3712c4152deaeb0b641  ./build_refere
 ca50d9f949084ebba47f1021e81554575d681e9b901f53e64e5ca5e1246999db  ./calibration.txt
 0a91f4e0c9074198440dbaa81741620c74f1b1373cacfabf3d1751076b228ab0  ./catalog.json
 8b4bad07bc2898df03e07460e7ab8b3acbd02e2263bd8e0e0f7b6bebd3c8f91b  ./demo.template.html
-b0337c3c23a74f855132d51e2ad02b1c64a90d82442530657ed0fdcc3258866e  ./downloads/SERIX_v1.6_PARAM_MICRO_52_Core.zip
+37c1e0c907bc7040f6ff6e20ccddeb2dbaf4c6419f0e87f2d77fd356997d9918  ./downloads/SERIX_v1.6_PARAM_MICRO_52_Core.zip
 88495c6a0c53ea756f20ad0b02d4dccfc87f12b76d8277365db07d2bb162cbb1  ./examples/41-A-max.png
 1e5535cc5e7ca0c5b587ef2db95b4744a8ff837f8464de0b0d0ab852e734a13f  ./examples/41-A-name.svg
 cf3a93c75e6c8049c39fb2fdbbf1591a29215f4a5229c4f314d91cfd3180d467  ./examples/41-A-original.png
@@ -43,7 +43,7 @@ fb0a2ebf2db0cb9db6503c77b4581ba5d2e5e1895febe4254aaa2a838a798f7a  ./examples/77-
 4dc5c0dbb93d7735e53bd2658827ad08fc18d6576958735fd631efc80c833b11  ./generate_sample.py
 e2324247e1f7bef6b42efddaa8b5101ece49bb393387386dc99efcbdc646d192  ./icon-192.png
 43a34c6324169d0da64bd4b14bdeb32ea6e62c2f846a8b7e4035052e16ac870d  ./icon-512.png
-e26f8c38f140f087931b271fabc0c01bab778f49e18d23f53622999f76133f3b  ./index.html
+01ba8df1cc1d29a0dfa2fe7b149b635c8890233b841cf7273036a190fdecb779  ./index.html
 7feb3a74eb861e0365bdafa5e14d0f0796693bf01e8a059c826f6556efa61693  ./legacy-1.5/README.md
 ea625d2945f67a367a7a363ad9b30af7fec977fd6401666cffb2659f8c321b47  ./legacy-1.5/SPECIFICATION.md
 f6678b9e0abf819d108d99107f7c7eed392e9d81f1b41c749ae5afb6f7ba603a  ./legacy-1.5/apple-touch-icon.png
