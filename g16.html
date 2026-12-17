@@ -7,6 +7,7 @@ article{padding:22px;border:1px solid #393648;border-radius:12px;background:#191
 </style>
 <header><small>MEMATRON &nbsp; / &nbsp; SERIX</small><small>G16 &nbsp; · &nbsp; COMPUTATIONAL ALPHABET</small><nav style="display:flex;gap:8px;flex-wrap:wrap;font:bold 12px monospace;letter-spacing:1.6px"><a href="index.html">STUDIO</a><a href="white-paper.html">WHITE PAPER</a><a href="https://github.com/mematron/serix">GITHUB</a></nav></header>
 <h1>SERIX computational alphabet</h1>
+<p>SERIX is a quantum computer language drawn as glyphs. G16 is its computational alphabet: glyph programs run on a 16 by 16 grid, and every program reverses exactly.</p>
 <p>Each <em>lowercase</em> drawing supplies a pattern. Each <strong>uppercase</strong> drawing chooses which cells can move. Its contour count sets the distance. Try the same letters in different orders.</p>
 <article><div class=row><label>EXPRESSION &nbsp; <input value="ABa" id=exp spellcheck=false autocapitalize=off autocomplete=off></label><div><button onclick="run('Aa')">Aa</button> <button onclick="run('ABa')">ABa</button> <button onclick="run('BAa')">BAa</button> <button onclick="undo()">Reverse</button></div></div>
 <p id=status aria-live=polite></p><div id=steps></div><code id=hex></code>
